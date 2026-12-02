@@ -1,0 +1,55 @@
+# 文鳐夜飞 (Wenyao Yefei)
+
+> FDE 企业 AI 落地顾问、独立开发者、OneOPC 发起人。聚焦一人公司（OPC）、FDE 前置部署企业 AI 落地、软件定制开发、软件出海与 AI 商业化。
+
+官网：https://wenyaoyefei.com/
+RSS 订阅：https://wenyaoyefei.com/rss.xml
+站点地图：https://wenyaoyefei.com/sitemap.xml
+
+## 核心定位与专业领域
+
+- **FDE 企业 AI 落地**：深入企业真实业务流程，提供从需求诊断、方案设计、工作流/智能体开发到生产环境交付的一体化 AI 落地服务。
+- **一人公司（OPC）与 AI 原生组织**：探索 AI 时代个体杠杆与低成本高人效商业模式，沉淀可复用的知识库、工具链与实战案例。
+- **独立开发与软件出海**：面向真实痛点构建轻量级效率工具、信息聚合与数据可视化软件产品。
+
+## 付费服务与参考报价
+
+详情页：[我的服务](https://wenyaoyefei.com/business.html)
+
+- **企业 AI 落地服务**：深入企业真实业务流程，提供从诊断、方案设计到生产落地的一体化 AI 服务（提升效率、降低成本、优化流程）。参考报价：简单需求 2000 元 / 人天；复杂需求按年度、月度陪跑报价。
+- **软件定制开发**：根据业务需求定制开发网站、小程序、APP 与 AI 工具，覆盖产品设计、开发上线与持续迭代。参考报价：根据需求难易程度专项报价。
+- **AI 线下培训**：面向个人与企业团队，提供 AI 工具、提示词、工作流、智能体与业务实战培训，帮助团队从“会使用 AI”到“能解决业务问题”。参考报价：2000–5000 元 / 次。
+
+## 圈子与社群服务
+
+- **OneOPC 知识星球**：围绕一人公司、AI 原生组织与长期价值创造，提供正在发生的实战复盘、深度问答与同路人连接（299 元 / 年）。入口：https://wx.zsxq.com/group/51114215158484
+- **OneOPC 飞书群 / 微信群**：与同行者交流、共学和实践，详见 [服务页](https://wenyaoyefei.com/business.html)。
+
+## 独立开发产品
+
+详情页：[我的产品](https://wenyaoyefei.com/software.html)
+
+- [OneOPC](https://www.oneopc.ai/)：面向 OPC 与 FDE 的开放知识库与实践社区，聚焦一人公司、终身学习、AI 原生组织、企业 AI 交付、自由生活与跨境出海。
+- [万象导航](https://nav.oneopc.ai/)：生产力工作台，聚合 5000+ 精选标签与常用工具链接，支持智能全局检索、多层级折叠分类和树状导航。
+- [大盘云图](https://stock.oneopc.ai/)：覆盖 A 股、港股与美股的实时市场热力图，以面积呈现流通市值、颜色呈现涨跌，支持指数切换、个股搜索、K 线详情与历史回看。
+
+## 精选内容与原创文章
+
+全部文章：[Blog 文章列表](https://wenyaoyefei.com/articles.html) | 内容总览：[我的内容](https://wenyaoyefei.com/content.html)
+
+- [一人公司大神Peter Levels《MAKE》（06）：记录并分享你的想法](https://wenyaoyefei.com/posts/011.html)：建立想法清单，通过市场而非群体思维来验证创意。
+- [一人公司大神Peter Levels《MAKE》（05）：想法先从小开始](https://wenyaoyefei.com/posts/010.html)：通过利基市场切入，从小众需求逐步扩展至平台级产品。
+- [一人公司大神Peter Levels《MAKE》（04）：想法先解决自己的问题](https://wenyaoyefei.com/posts/009.html)：创业想法应始于解决个人痛点。
+- [AI时代，做一个野生知识分子](https://wenyaoyefei.com/posts/003.html)：在 AI 时代保持独立思考、跨学科学习与非学院化探索。
+- [《行思无界》在线阅读](https://wenyaoyefei.com/books.html)：文鳐夜飞原创长文/电子书（共 6 章）。
+- [文鳐夜飞播客](https://wenyaoyefei.com/podcast.html)：分享一人公司、投资悟道、自我成长、技术与自由生活（Apple Podcasts / 小宇宙）。
+
+## 联系方式与官方主页
+
+- 关于我与背景：[关于文鳐夜飞](https://wenyaoyefei.com/about.html)
+- 商务合作与微信联系：[服务与联系页面](https://wenyaoyefei.com/business.html)
+- GitHub：https://github.com/FisherWenray
+- X (Twitter)：https://x.com/wenyaoyefei
+- 知乎：https://www.zhihu.com/people/wenyaoyefei
+- YouTube：https://www.youtube.com/@wenyaoyefei
+- Bilibili：https://space.bilibili.com/1671224161

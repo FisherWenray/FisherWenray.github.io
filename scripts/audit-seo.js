@@ -46,6 +46,7 @@ for (const file of htmlFiles) {
   if (!noindex && h1Count !== 1) errors.push(`${relative}: expected one h1, found ${h1Count}`);
   if (!noindex && !/<meta\s+property=["']og:title["']/i.test(html)) errors.push(`${relative}: missing og:title`);
   if (!noindex && !/<meta\s+name=["']twitter:card["']/i.test(html)) errors.push(`${relative}: missing twitter:card`);
+  if (!noindex && !html.includes('analytics.js')) errors.push(`${relative}: missing analytics.js`);
   if (/fonts\.googleapis|fonts\.gstatic|font-awesome/i.test(html)) errors.push(`${relative}: remote font dependency remains`);
   if (/javascript:void/i.test(html)) errors.push(`${relative}: javascript:void link remains`);
 
@@ -88,6 +89,9 @@ const articleIndex = fs.readFileSync(path.join(root, 'articles.html'), 'utf8');
 const staticCardBlock = articleIndex.match(/SEO_ARTICLE_CARDS_START -->([\s\S]*?)<!-- SEO_ARTICLE_CARDS_END/)?.[1] || '';
 const staticCards = (staticCardBlock.match(/<a\s+class=["']article-card["']/g) || []).length;
 if (staticCards !== 11) errors.push(`articles.html: expected 11 static article cards, found ${staticCards}`);
+
+if (!fs.existsSync(path.join(root, 'llms.txt'))) errors.push('llms.txt: missing');
+if (!fs.existsSync(path.join(root, 'rss.xml'))) errors.push('rss.xml: missing');
 
 console.log(`Audited ${htmlFiles.length} HTML files.`);
 if (warnings.length) {

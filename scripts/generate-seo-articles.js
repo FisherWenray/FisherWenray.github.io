@@ -268,13 +268,14 @@ function articleTemplate(article, htmlContent, navigation = {}) {
   <meta name="twitter:description" content="${escapeHtml(desc)}">
   <meta name="twitter:image" content="${imageUrl}">
   <link rel="canonical" href="${canonical}">
+  <link rel="alternate" type="application/rss+xml" title="文鳐夜飞 RSS" href="https://wenyaoyefei.com/rss.xml">
   ${relLinks}
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="../js/theme.js?v=6" defer></script>
   <link rel="icon" type="image/jpeg" href="../avatar.jpg">
   <link rel="stylesheet" href="../css/site.css?v=3">
   <link rel="stylesheet" href="../css/article.css?v=1">
-  <link rel="stylesheet" href="../css/elevated-design.css?v=21">
+  <link rel="stylesheet" href="../css/elevated-design.css?v=22">
   <link rel="stylesheet" href="../css/blue-hour-theme.css?v=3">
 </head>
 <body>
@@ -296,6 +297,9 @@ function articleTemplate(article, htmlContent, navigation = {}) {
 
   <main class="page">
     <div class="container">
+      <nav class="article-breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span aria-hidden="true">/</span><a href="../articles.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(title)}</span>
+      </nav>
       <div class="article-header">
         <h1 class="article-title">${escapeHtml(title)}</h1>
         <div class="article-meta">
@@ -312,6 +316,9 @@ function articleTemplate(article, htmlContent, navigation = {}) {
   </main>
 
   <div class="footer"></div>
+
+  <script src="../js/umami-config.js"></script>
+  <script src="../js/analytics.js"></script>
 
     <script>
         function toggleMobileMenu() {
@@ -397,6 +404,54 @@ function generateSitemap(articles, { refreshStatic = false } = {}) {
   console.log(`Successfully generated sitemap.xml (${refreshStatic ? 'refreshed static dates' : 'preserved static dates'})`);
 }
 
+function toRssDate(dateStr) {
+  const parsed = dateStr ? new Date(`${dateStr}T00:00:00+08:00`) : new Date();
+  return Number.isNaN(parsed.getTime()) ? new Date().toUTCString() : parsed.toUTCString();
+}
+
+function generateRssFeed(articles) {
+  const domain = 'https://wenyaoyefei.com';
+  const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const lastBuildDate = sorted.length ? toRssDate(sorted[0].updated || sorted[0].date) : new Date().toUTCString();
+
+  const items = sorted.map((article) => {
+    const link = `${domain}/posts/${article.id}.html`;
+    const title = escapeHtml(article.title || `文章 ${article.id}`);
+    const description = escapeHtml(article.description || article.title || '');
+    const pubDate = toRssDate(article.date);
+    const categories = [article.category, ...(Array.isArray(article.tags) ? article.tags : [])]
+      .filter(Boolean)
+      .filter((value, index, list) => list.indexOf(value) === index)
+      .map((cat) => `      <category>${escapeHtml(cat)}</category>`)
+      .join('\n');
+
+    return `    <item>
+      <title>${title}</title>
+      <link>${link}</link>
+      <guid isPermaLink="true">${link}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <description>${description}</description>${categories ? `\n${categories}` : ''}
+    </item>`;
+  }).join('\n');
+
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>文鳐夜飞｜一人公司、FDE 企业 AI 落地、软件出海</title>
+    <link>${domain}/</link>
+    <description>文鳐夜飞的原创文章与实践笔记，关注一人公司、FDE 企业 AI 落地、软件出海、AI 商业化与自我成长。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
+    <atom:link href="${domain}/rss.xml" rel="self" type="application/rss+xml"/>
+${items}
+  </channel>
+</rss>
+`;
+
+  fs.writeFileSync(path.join(repoRoot, 'rss.xml'), rssXml, 'utf8');
+  console.log(`Successfully generated rss.xml (${sorted.length} items)`);
+}
+
 function main() {
   const raw = fs.readFileSync(articlesJsonPath, 'utf8');
   const data = JSON.parse(raw);
@@ -437,6 +492,7 @@ function main() {
   const safeArticles = prepared.map((entry) => entry.article);
   updateArticleIndex(safeArticles);
   generateSitemap(safeArticles, { refreshStatic });
+  generateRssFeed(safeArticles);
 }
 
 main();
