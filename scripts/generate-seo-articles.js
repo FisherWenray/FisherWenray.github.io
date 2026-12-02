@@ -276,7 +276,7 @@ function articleTemplate(article, htmlContent, navigation = {}) {
   <link rel="stylesheet" href="../css/site.css?v=3">
   <link rel="stylesheet" href="../css/article.css?v=1">
   <link rel="stylesheet" href="../css/elevated-design.css?v=22">
-  <link rel="stylesheet" href="../css/blue-hour-theme.css?v=4">
+  <link rel="stylesheet" href="../css/blue-hour-theme.css?v=5">
 </head>
 <body>
   <nav class="top-nav">
