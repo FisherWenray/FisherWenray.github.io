@@ -178,6 +178,42 @@ def download_image(url,directory,index):
  path.write_bytes(data)
  return path,image.size
 
+def cover_metadata(article,relative,size):
+ updated=dict(article)
+ updated.pop('imageSmall',None)
+ updated.update(image=relative,imageOriginal=relative,imageWidth=size[0],imageHeight=size[1])
+ return updated
+
+def refresh_covers(repo,sources,browser,apply=False):
+ import tempfile,shutil
+ catalog=repo/'articles.json';data=json.loads(catalog.read_text())
+ result={'updated':[],'skipped':[],'excluded':[],'failed':[]}
+ for source in sources:
+  if not eligible(source):result['excluded'].append(source.get('title',''));continue
+  try:
+   a=read_article(browser,canonical_url(source['url']))
+   existing=find_existing({**source,'title':a['title'],'date':parse_date(a['date'])},data['articles'])
+   if not existing:
+    result['excluded'].append(source['title']);continue
+   if not a['cover']:raise ValueError('No source cover; existing cover retained')
+   with tempfile.TemporaryDirectory() as tmp:
+    image,size=download_image(a['cover'],Path(tmp),0)
+    old=repo/existing.get('image','')
+    if old.is_file() and old.read_bytes()==image.read_bytes():
+     result['skipped'].append({'id':existing['id'],'title':existing['title']});continue
+    relative=Path('images/wechat-covers')/(existing['id']+'-'+image.name)
+    updated=cover_metadata(existing,str(relative),size)
+    if apply:
+     destination=repo/relative;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(image,destination)
+     data['articles'][data['articles'].index(existing)]=updated
+     temporary=catalog.with_suffix('.json.tmp');temporary.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');temporary.replace(catalog)
+    result['updated'].append({'id':existing['id'],'title':existing['title'],'image':str(relative),'sourceUrl':canonical_url(source['url'])})
+    print('Cover refreshed: '+existing['title'],flush=True)
+  except Exception as exc:
+   result['failed'].append({'title':source.get('title',''),'reason':str(exc)})
+   print('Cover refresh failed: '+source.get('title','')+' — '+str(exc),flush=True)
+ return result
+
 def category_for(title):
  if re.search(r'MAKE|OPC|FDE',title,re.I):return '一人公司'
  if re.search(r'A股|交易|投资|手续费',title):return '投资悟道'
@@ -232,6 +268,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parent.parent)
  p.add_argument('--source',type=Path,required=True,help='Public long-article manifest from the article filter')
+ p.add_argument('--refresh-covers',action='store_true',help='Update only existing website covers; never replace article text or add articles')
  p.add_argument('--collect',action='store_true',help='Read complete published long-article history through OpenCLI')
  p.add_argument('--account',help='Exact expected WeChat account name; required for --collect')
  p.add_argument('--opencli',default='opencli');p.add_argument('--profile');p.add_argument('--apply',action='store_true')
@@ -245,7 +282,7 @@ def main():
    args.source.parent.mkdir(parents=True,exist_ok=True);args.source.write_text(json.dumps(source,ensure_ascii=False,indent=2)+'\n')
   else:source=json.loads(args.source.read_text())
   if not source.get('complete') or source.get('filter')!='文章':raise ValueError('Require a complete article-only manifest')
-  result=import_articles(args.repo.resolve(),source['articles'],browser,args.apply)
+  result=(refresh_covers if args.refresh_covers else import_articles)(args.repo.resolve(),source['articles'],browser,args.apply)
  finally:browser.close()
  args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps({k:len(v) for k,v in result.items()},ensure_ascii=False))

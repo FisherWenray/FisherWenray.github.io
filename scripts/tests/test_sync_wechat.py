@@ -35,4 +35,14 @@ class SyncTests(unittest.TestCase):
  def test_existing_title_prefix_matches_same_date(self):
   source={'title':'通识教育——什么是通识教育（一）','date':'2023-04-12','url':'https://mp.weixin.qq.com/s/test'}
   self.assertEqual(m.find_existing(source,[{'id':'001','title':'什么是通识教育（一）','date':'2023-04-12'}])['id'],'001')
+ def test_refresh_cover_removes_stale_responsive_sources_without_changing_content(self):
+  self.assertTrue(hasattr(m,'cover_metadata'),'cover refresh support is missing')
+  old={'id':'001','title':'原题','markdown':'articles/old.md','image':'old.webp','imageSmall':'old-704.webp','imageOriginal':'old.png','imageWidth':1700,'imageHeight':900}
+  updated=m.cover_metadata(old,'images/wechat-covers/001-new.jpg',(1280,544))
+  self.assertEqual(updated['markdown'],old['markdown'])
+  self.assertEqual(updated['title'],old['title'])
+  self.assertEqual(updated['image'],'images/wechat-covers/001-new.jpg')
+  self.assertNotIn('imageSmall',updated)
+  self.assertEqual(updated['imageWidth'],1280)
+  self.assertEqual(old['image'],'old.webp')
 if __name__=='__main__':unittest.main()
