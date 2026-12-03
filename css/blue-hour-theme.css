@@ -586,3 +586,31 @@ html[data-theme='dark'] {
         border-color: rgba(197, 179, 88, 0.2) !important;
     }
 }
+
+/* Article cards sit on pale surfaces in both themes. Keep brand-blue titles. */
+body .articles-grid .article-card .article-title,
+body .articles-grid .article-card:hover .article-title,
+body .blog-layout .content-action {
+    color: var(--primary) !important;
+    text-shadow: none !important;
+}
+
+/* All article recommendations preserve the entire landscape cover. */
+body .blog-layout .blog-feature {
+    grid-template-rows: auto auto;
+}
+body .blog-layout :is(.blog-feature-media, .blog-compact-media) {
+    aspect-ratio: 2.35 / 1;
+    min-height: 0;
+    overflow: hidden;
+}
+body .blog-layout .blog-feature-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+body .blog-layout .content-card img,
+body .blog-layout .content-card:hover img {
+    object-fit: contain;
+    transform: none;
+}

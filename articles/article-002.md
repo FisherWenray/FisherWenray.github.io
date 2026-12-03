@@ -6,7 +6,7 @@ author: "文鳐夜飞"
 date: "2023-06-23"
 category: "自我成长"
 tags: ["通识教育"]
-image: "images/article-cover-002.png"
+image: "images/wechat-covers/002-000-40214b17462c.jpg"
 ---
 # 什么是通识教育（二）
 

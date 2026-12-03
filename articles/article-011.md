@@ -6,7 +6,7 @@ author: "文鳐夜飞"
 date: "2026-03-02"
 category: "软件出海"
 tags: ["MAKE", "一人公司"]
-image: "images/article-cover-011.png"
+image: "images/wechat-covers/011-000-6b3db91b29fa.jpg"
 ---
 # 一人公司大神Peter Levels《MAKE》（06）：记录并分享你的想法
 

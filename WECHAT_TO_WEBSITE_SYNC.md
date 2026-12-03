@@ -19,6 +19,7 @@ python3 scripts/sync_wechat_articles.py \
 
 ```bash
 node scripts/generate-seo-articles.js
+node scripts/tests/test_article_surfaces.js
 python3 scripts/tests/test_sync_wechat.py
 node scripts/audit-seo.js
 ```
@@ -38,3 +39,9 @@ node scripts/audit-seo.js
 用户明确要求校正已有文章封面时，在同一命令增加 `--refresh-covers --apply`。此模式只处理已匹配的本站文章，更新封面路径与真实尺寸，并移除旧的响应式缩略图引用；不新增文章、不修改正文。相同图片跳过。
 
 文章卡片按横版比例显示并使用 `object-fit: contain`，保留封面两侧的标题与人物，避免固定高度配合裁切导致缺字。
+
+## 跨页面展示一致性
+
+生成器同时更新文章列表、首页静态兜底、内容页最新三篇文章，以及文章/内容页的社交预览。不要再在推荐区手工维护单独的旧文章数据。卡片标题沿用当前主题主色，并以实际 computed color 检查，避免旧深色规则将浅色卡片标题改成白色。
+
+用户明确要求清理的旧封面，必须先确认所有 HTML、srcset、元数据和 Markdown frontmatter 引用已替换，再仅删除这些未引用资产；保留文章正文及 Git 历史。

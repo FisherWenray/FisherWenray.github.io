@@ -6,7 +6,7 @@ author: "文鳐夜飞"
 date: "2024-06-30"
 category: "随笔"
 tags: ["音乐", "随笔", "黄家驹"]
-image: "images/article-cover-005.png"
+image: "images/wechat-covers/005-000-0bde157c5916.jpg"
 readTime: 4
 ---
 # 怀念黄家驹：何日君再来

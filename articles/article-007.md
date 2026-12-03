@@ -6,7 +6,7 @@ author: "文鳐夜飞"
 date: "2025-08-31"
 category: "软件出海"
 tags: ["MAKE", "一人公司"]
-image: "images/article-cover-007.png"
+image: "images/wechat-covers/007-000-a3c0e05cc588.jpg"
 ---
 # 一人公司大神Peter Levels《MAKE》（02）：序言
 

@@ -452,6 +452,61 @@ ${items}
   console.log(`Successfully generated rss.xml (${sorted.length} items)`);
 }
 
+function updateSocialPreview(html, article) {
+  return html.replace(/(<meta (?:property|name)="(?:og:image|twitter:image)" content=")[^"]+("[^>]*>)/g,
+    (_, start, end) => start + escapeHtml(absoluteSiteUrl(article.image)) + end);
+}
+
+function hubImage(article, eager) {
+  return `<picture><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" width="${Number(article.imageWidth) || 1280}" height="${Number(article.imageHeight) || 544}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}></picture>`;
+}
+
+function updateArticleSurfaces(articles) {
+  const latest = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+  if (!latest.length) return;
+  const lead = latest[0];
+  const hubPath = path.join(repoRoot, 'content.html');
+  if (fs.existsSync(hubPath)) {
+    let html = fs.readFileSync(hubPath, 'utf8');
+    const cards = latest.map((article, index) => {
+      const featured = index === 0;
+      const kind = featured ? 'feature' : 'compact';
+      const category = featured ? `<span><i class="fas fa-tag"></i>${escapeHtml(article.category || '')}</span>` : '';
+      return `<a class="content-card blog-${kind}" href="posts/${escapeHtml(article.id)}.html" data-umami-event="content_recent_click" data-umami-props='${escapeHtml(JSON.stringify({type: 'blog', id: article.id}))}'>
+                        <div class="blog-${kind}-media">${hubImage(article, featured)}</div>
+                        <div class="content-card-copy"><div class="content-meta"><span>${escapeHtml(article.date || '')}</span>${category}</div><h3>${escapeHtml(article.title)}</h3><p>${escapeHtml(article.description || '')}</p>${featured ? '<span class="content-action">阅读文章 <i class="fas fa-arrow-right"></i></span>' : ''}</div>
+                    </a>`;
+    });
+    const marker = '            <div class="blog-layout">';
+    const start = html.indexOf(marker);
+    const end = html.indexOf('\n        </section>', start);
+    if (start < 0 || end < 0) throw new Error('Content hub article region changed; inspect before generating');
+    html = html.slice(0, start) + `${marker}\n                ${cards[0]}\n                <div class="blog-rail">${cards.slice(1).join('\n')}\n                </div>\n            </div>` + html.slice(end);
+    fs.writeFileSync(hubPath, updateSocialPreview(html, lead), 'utf8');
+  }
+  const indexPath = path.join(repoRoot, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    let html = fs.readFileSync(indexPath, 'utf8');
+    const start = html.indexOf('<div class="home-content-lead" id="latestArticleList">');
+    const cardStart = html.indexOf('<a class="product-card showcase-card"', start);
+    const cardEnd = html.indexOf('</a>', cardStart);
+    if (start < 0 || cardStart < 0 || cardEnd < 0) throw new Error('Homepage latest article region changed');
+    const card = `<a class="product-card showcase-card" href="posts/${escapeHtml(lead.id)}.html">
+                        <div class="product-info">
+                            <span class="home-content-label"><i class="fas fa-pen-nib"></i>LATEST / BLOG</span>
+                            <div class="showcase-meta"><span><i class="far fa-calendar"></i>${escapeHtml(lead.date || '')}</span><span><i class="fas fa-tag"></i>${escapeHtml(lead.category || '')}</span></div>
+                            <h3 class="product-name">${escapeHtml(lead.title)}</h3>
+                            <p class="product-desc">${escapeHtml(lead.description || '')}</p>
+                            <span class="home-content-action">阅读文章 <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </a>`;
+    html = html.slice(0, cardStart) + card + html.slice(cardEnd + 4);
+    fs.writeFileSync(indexPath, html, 'utf8');
+  }
+  const articleIndex = path.join(repoRoot, 'articles.html');
+  if (fs.existsSync(articleIndex)) fs.writeFileSync(articleIndex, updateSocialPreview(fs.readFileSync(articleIndex, 'utf8'), lead), 'utf8');
+}
+
 function main() {
   const raw = fs.readFileSync(articlesJsonPath, 'utf8');
   const data = JSON.parse(raw);
@@ -491,6 +546,7 @@ function main() {
 
   const safeArticles = prepared.map((entry) => entry.article);
   updateArticleIndex(safeArticles);
+  updateArticleSurfaces(safeArticles);
   generateSitemap(safeArticles, { refreshStatic });
   generateRssFeed(safeArticles);
 }
