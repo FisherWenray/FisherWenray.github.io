@@ -1,474 +1,107 @@
 /*
- * Architectural Blue-Hour Editorial Theme
- * Loaded last on every page: pairs a nocturnal abyssal-navy masthead & flagship
- * showcase with a luminous pearl-mist canvas, porcelain surfaces, and brushed
- * champagne-gold accents.
+ * Blue-hour night-flight theme
+ * Loaded last on every page so the dark theme keeps its night identity
+ * without using a full-page near-black background.
  */
 
 html[data-theme='dark'] {
-    --primary: #1a4d69;
-    --primary-rgb: 26, 77, 105;
-    --deep: #081e2f;
-    --gold: #c9b05a;
-    --gold-ink: #977d2c;
-    --ink: #0d2536;
-    --ink-soft: #526775;
-    --paper: #f3f6f8;
-    --surface: rgba(255, 255, 255, 0.94);
-    --surface-strong: #ffffff;
-    --line: rgba(13, 37, 54, 0.09);
-    --line-strong: rgba(26, 77, 105, 0.24);
-    --shadow: 0 2px 6px rgba(9, 30, 46, 0.03), 0 14px 36px rgba(9, 30, 46, 0.06);
-    --shadow-hover: 0 6px 16px rgba(9, 30, 46, 0.05), 0 22px 48px rgba(9, 30, 46, 0.11);
-    --radius-lg: 20px;
-    --radius-xl: 24px;
-    background: #eef2f5;
+    --primary: #235b78;
+    --primary-rgb: 35, 91, 120;
+    --deep: #102f43;
+    --gold: #c5b358;
+    --ink: #102f43;
+    --ink-soft: #566c78;
+    --paper: #d7e2e6;
+    --surface: rgba(238, 243, 243, 0.9);
+    --surface-strong: rgba(243, 247, 247, 0.96);
+    --line: rgba(42, 82, 104, 0.18);
+    --line-strong: rgba(42, 82, 104, 0.32);
+    --shadow: 0 18px 42px rgba(29, 60, 77, 0.12);
+    --shadow-hover: 0 24px 54px rgba(29, 60, 77, 0.18);
+    background: #c8d7df;
 }
 
 [data-theme='dark'] body {
     color: var(--ink) !important;
     background:
-        radial-gradient(980px 540px at 86% 6%, rgba(201, 176, 90, 0.07), transparent 64%),
-        radial-gradient(860px 520px at 6% 36%, rgba(26, 77, 105, 0.06), transparent 68%),
-        linear-gradient(180deg, #edf2f5 0%, #f5f7f9 26%, #f8fafb 68%, #eff3f6 100%) !important;
+        radial-gradient(900px 480px at 88% 12%, rgba(255, 255, 255, 0.48), transparent 66%),
+        radial-gradient(760px 460px at 5% 46%, rgba(93, 135, 156, 0.16), transparent 70%),
+        linear-gradient(180deg, #b7cad4 0%, #d7e2e6 34%, #e4ebed 68%, #d4e0e5 100%) !important;
     background-size: auto !important;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
 [data-theme='dark'] body::before {
     background:
-        radial-gradient(840px 260px at 50% 0%, rgba(255, 255, 255, 0.65), transparent 72%) !important;
+        radial-gradient(760px 260px at 50% 4%, rgba(255, 255, 255, 0.24), transparent 72%),
+        linear-gradient(180deg, rgba(17, 48, 68, 0.08), transparent 28%, rgba(255, 255, 255, 0.16)) !important;
     filter: none !important;
-    opacity: 0.75 !important;
+    opacity: 1 !important;
 }
 
 [data-theme='dark'] body::after {
     background-image:
-        radial-gradient(circle at 18% 22%, rgba(13, 37, 54, 0.06) 0 0.55px, transparent 0.9px) !important;
-    background-size: 8px 8px !important;
-    opacity: 0.22 !important;
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.3) 0 0.6px, transparent 0.9px),
+        radial-gradient(circle at 74% 68%, rgba(23, 62, 83, 0.12) 0 0.5px, transparent 0.8px) !important;
+    background-size: 5px 5px, 7px 7px !important;
+    opacity: 0.16 !important;
 }
 
-/* ==========================================================================
-   Architectural Top Navigation
-   ========================================================================== */
+/* Navigation keeps the night horizon on every page. */
 [data-theme='dark'] .top-nav {
-    background: rgba(8, 28, 43, 0.9) !important;
-    backdrop-filter: blur(18px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-    border-bottom: 1px solid rgba(201, 176, 90, 0.22) !important;
-    box-shadow: 0 8px 28px rgba(5, 20, 32, 0.14) !important;
-    transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-[data-theme='dark'] .top-nav.is-scrolled {
-    background: rgba(6, 22, 35, 0.96) !important;
-    border-bottom-color: rgba(201, 176, 90, 0.3) !important;
-    box-shadow: 0 12px 36px rgba(4, 16, 27, 0.26) !important;
-}
-
-[data-theme='dark'] .nav-container {
-    min-height: 66px !important;
-    gap: 24px;
-}
-
-[data-theme='dark'] .nav-brand {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    text-decoration: none;
-    flex-shrink: 0;
-    padding: 4px 0;
-    transition: opacity 0.25s ease;
-}
-
-[data-theme='dark'] .nav-brand:hover {
-    opacity: 0.92;
-}
-
-[data-theme='dark'] .nav-brand-name {
-    font-family: var(--font-serif);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #f8fbfc;
-}
-
-[data-theme='dark'] .nav-brand-en {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: rgba(201, 176, 90, 0.78);
-    padding-left: 10px;
-    border-left: 1px solid rgba(201, 176, 90, 0.32);
-}
-
-[data-theme='dark'] .nav-links {
-    margin-left: auto;
-    gap: 6px !important;
-    padding: 12px 0 !important;
+    background: linear-gradient(90deg, rgba(8, 34, 52, 0.94), rgba(25, 66, 91, 0.92)) !important;
+    border-bottom-color: rgba(197, 179, 88, 0.24) !important;
+    box-shadow: 0 10px 30px rgba(8, 34, 52, 0.18) !important;
 }
 
 [data-theme='dark'] .nav-links a {
-    position: relative;
-    color: rgba(226, 237, 243, 0.76) !important;
-    background: transparent !important;
-    border: 1px solid transparent !important;
-    border-radius: 8px !important;
-    padding: 9px 15px !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.03em !important;
-    box-shadow: none !important;
-    transition: color 0.22s ease, background 0.22s ease !important;
+    color: rgba(225, 236, 241, 0.78) !important;
 }
 
 [data-theme='dark'] .nav-links a:hover,
+[data-theme='dark'] .nav-links a.active,
+[data-theme='dark'] .nav-links a:active,
 [data-theme='dark'] .nav-links a:focus-visible {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border-color: transparent !important;
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(197, 179, 88, 0.26) !important;
     box-shadow: none !important;
-}
-
-[data-theme='dark'] .nav-links a.active {
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    background: rgba(201, 176, 90, 0.1) !important;
-    border-color: rgba(201, 176, 90, 0.24) !important;
-    box-shadow: inset 0 -2px 0 var(--gold) !important;
 }
 
 [data-theme='dark'] .mobile-menu-btn {
     color: var(--gold) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border-color: rgba(201, 176, 90, 0.28) !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(197, 179, 88, 0.28) !important;
     box-shadow: none !important;
 }
 
-/* ==========================================================================
-   Homepage Gallery Hero — Nocturnal Blue-Hour Prestige
-   ========================================================================== */
-[data-theme='dark'] .page.home-gallery {
-    margin-top: clamp(28px, 3.6vw, 44px) !important;
-    gap: clamp(68px, 7.5vw, 104px) !important;
-}
-
-[data-theme='dark'] .panel.hero {
-    isolation: isolate;
-    padding: clamp(42px, 5.5vw, 68px) clamp(34px, 5vw, 64px) !important;
-    border-radius: 26px !important;
-    background:
-        radial-gradient(circle at 9% 16%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.5px),
-        radial-gradient(circle at 24% 11%, rgba(255, 255, 255, 0.5) 0 0.8px, transparent 1.3px),
-        radial-gradient(circle at 41% 21%, rgba(255, 255, 255, 0.65) 0 0.9px, transparent 1.4px),
-        radial-gradient(circle at 60% 12%, rgba(201, 176, 90, 0.68) 0 1px, transparent 1.6px),
-        radial-gradient(circle at 75% 24%, rgba(255, 255, 255, 0.52) 0 0.8px, transparent 1.3px),
-        radial-gradient(ellipse 68% 54% at 88% 12%, rgba(201, 176, 90, 0.14), transparent 62%),
-        radial-gradient(ellipse 64% 50% at 14% 106%, rgba(62, 122, 154, 0.34), transparent 64%),
-        linear-gradient(132deg, #061826 0%, #0d2b40 44%, #18435e 78%, #285a75 100%) !important;
-    border: 1px solid rgba(201, 176, 90, 0.24) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 32px 84px rgba(6, 24, 38, 0.24),
-        0 8px 24px rgba(6, 24, 38, 0.12) !important;
-    backdrop-filter: none !important;
-}
-
-[data-theme='dark'] .panel.hero .name {
-    font-size: clamp(46px, 5.4vw, 68px) !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.04em !important;
-    color: #ffffff !important;
-    text-shadow: 0 12px 36px rgba(3, 15, 26, 0.38) !important;
-}
-
-[data-theme='dark'] .panel.hero .name::after {
-    content: "Follow heart. Build free.";
-    margin-top: 20px !important;
-    padding-top: 16px !important;
-    border-top: 2px solid var(--gold) !important;
-    color: #d9c372 !important;
-    font-size: 12px !important;
-    letter-spacing: 0.16em !important;
-}
-
-[data-theme='dark'] .panel.hero .hero-summary {
-    max-width: 540px;
-    font-size: clamp(16px, 1.45vw, 18.5px) !important;
-    line-height: 1.85 !important;
-    color: rgba(235, 243, 248, 0.9) !important;
-    font-weight: 400;
-}
-
-[data-theme='dark'] .panel.hero .social-label {
-    font-family: var(--font-mono);
-    font-size: 11px !important;
-    letter-spacing: 0.12em;
-    color: rgba(201, 176, 90, 0.78) !important;
-}
-
-[data-theme='dark'] .panel.hero .social-link,
-[data-theme='dark'] .panel.hero .social-pill {
-    padding: 8px 13px !important;
-    border-radius: 10px !important;
-    color: rgba(240, 246, 250, 0.9) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.13) !important;
-    backdrop-filter: blur(8px);
-    box-shadow: none !important;
-    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;
-}
-
-[data-theme='dark'] .panel.hero .social-link:hover,
-[data-theme='dark'] .panel.hero .social-pill:hover {
-    transform: translateY(-2px);
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.13) !important;
-    border-color: rgba(201, 176, 90, 0.45) !important;
-}
-
-[data-theme='dark'] .panel.hero .social-link.special {
-    padding: 10px 18px !important;
-    color: #081e2f !important;
-    font-weight: 700 !important;
-    background: linear-gradient(135deg, #dcc676 0%, #c4aa4e 100%) !important;
-    border-color: rgba(242, 224, 152, 0.65) !important;
-    box-shadow: 0 10px 26px rgba(4, 18, 29, 0.28) !important;
-}
-
-[data-theme='dark'] .panel.hero .social-link.special i {
-    color: #081e2f !important;
-}
-
-[data-theme='dark'] .panel.hero .social-link.special:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #e5d288 0%, #cfb65c 100%) !important;
-    box-shadow: 0 14px 32px rgba(4, 18, 29, 0.36) !important;
-}
-
-[data-theme='dark'] .panel.hero .avatar {
-    border-radius: 22px !important;
-    border: 1.5px solid rgba(217, 195, 114, 0.62) !important;
-    box-shadow:
-        0 30px 70px rgba(3, 16, 28, 0.48),
-        0 0 0 10px rgba(255, 255, 255, 0.045),
-        0 0 0 11px rgba(201, 176, 90, 0.18) !important;
-    filter: saturate(0.96) contrast(1.03) !important;
-}
-
-/* ==========================================================================
-   Homepage Open Editorial Section Headers (Replaces Heavy Dark Banner Boxes)
-   ========================================================================== */
-[data-theme='dark'] .home-section-header {
-    min-height: auto !important;
-    align-items: flex-end !important;
-    padding: 0 0 20px !important;
-    margin-bottom: clamp(28px, 3.6vw, 40px) !important;
-    border: 0 !important;
-    border-bottom: 1px solid rgba(13, 37, 54, 0.12) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-[data-theme='dark'] .home-section-heading {
-    position: relative;
-    padding: 0 !important;
-    border-left: 0 !important;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-[data-theme='dark'] .home-section-heading::before {
-    content: "";
-    display: block;
-    width: 38px;
-    height: 2.5px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--gold-ink), var(--gold));
-}
-
-[data-theme='dark'] .home-section-header .products-title {
-    color: #0b2233 !important;
-    font-size: clamp(32px, 3.8vw, 44px) !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.015em !important;
-    line-height: 1.12 !important;
-    text-shadow: none !important;
-}
-
-[data-theme='dark'] .home-section-header .products-more-link {
-    margin: 0 !important;
-    padding: 9px 18px !important;
-    border-radius: 999px !important;
-    color: #163d56 !important;
-    background: rgba(255, 255, 255, 0.85) !important;
-    border: 1px solid rgba(13, 37, 54, 0.14) !important;
-    box-shadow: 0 2px 8px rgba(9, 30, 46, 0.04) !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    transition: all 0.24s ease !important;
-}
-
-[data-theme='dark'] .home-section-header .products-more-link:hover {
-    color: #ffffff !important;
-    background: #0d2b40 !important;
-    border-color: #0d2b40 !important;
-    box-shadow: 0 10px 24px rgba(13, 43, 64, 0.18) !important;
-}
-
-/* ==========================================================================
-   Homepage Flagship Showcase (OneOPC), Services & Content Grid
-   ========================================================================== */
-[data-theme='dark'] .oneopc-feature {
-    background:
-        radial-gradient(ellipse 56% 64% at 14% 12%, rgba(201, 176, 90, 0.12), transparent 56%),
-        radial-gradient(ellipse 64% 64% at 86% 86%, rgba(56, 114, 146, 0.24), transparent 62%),
-        linear-gradient(134deg, #071926 0%, #0f3047 56%, #1c4c68 100%) !important;
-    border: 1px solid rgba(201, 176, 90, 0.24) !important;
-    border-radius: 26px !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 30px 76px rgba(7, 25, 38, 0.22) !important;
-}
-
-[data-theme='dark'] .oneopc-feature:hover {
-    border-color: rgba(201, 176, 90, 0.45) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 38px 90px rgba(7, 25, 38, 0.28) !important;
-}
-
-[data-theme='dark'] .oneopc-feature-action {
-    border-radius: 10px !important;
-    background: linear-gradient(135deg, #dcc676 0%, #c4aa4e 100%) !important;
-    color: #081e2f !important;
-    box-shadow: 0 12px 28px rgba(4, 18, 29, 0.28) !important;
-}
-
-[data-theme='dark'] .oneopc-feature:hover .oneopc-feature-action {
-    background: linear-gradient(135deg, #e5d288 0%, #cfb65c 100%) !important;
-}
-
-/* Porcelain Service Cards */
-[data-theme='dark'] .home-service-list {
-    gap: 20px !important;
-}
-
-[data-theme='dark'] .home-service-row {
-    padding: 28px 28px 26px !important;
-    border-radius: 20px !important;
-    background: #ffffff !important;
-    border: 1px solid rgba(13, 37, 54, 0.08) !important;
-    box-shadow: 0 2px 6px rgba(9, 30, 46, 0.025), 0 14px 36px rgba(9, 30, 46, 0.055) !important;
-    transition: transform 0.28s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.28s ease, box-shadow 0.28s ease !important;
-}
-
-[data-theme='dark'] .home-service-row:hover {
-    transform: translateY(-4px) !important;
-    background: #ffffff !important;
-    border-color: rgba(201, 176, 90, 0.52) !important;
-    box-shadow: 0 8px 20px rgba(9, 30, 46, 0.05), 0 24px 52px rgba(9, 30, 46, 0.1) !important;
-}
-
-[data-theme='dark'] .home-service-icon {
-    background: linear-gradient(145deg, #f8f5ec, #f2ebd6) !important;
-    border: 1px solid rgba(197, 179, 88, 0.34) !important;
-    color: #8f7426 !important;
-    border-radius: 14px !important;
-}
-
-[data-theme='dark'] .home-service-copy h3 {
-    color: #0c2435 !important;
-    font-family: var(--font-serif) !important;
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.01em;
-}
-
-[data-theme='dark'] .home-service-copy p {
-    color: #546a78 !important;
-}
-
-[data-theme='dark'] .home-service-copy .service-price {
-    color: #8f7426 !important;
-    font-weight: 700 !important;
-}
-
-[data-theme='dark'] .home-service-copy .service-action {
-    color: #1a4d69 !important;
-}
-
-/* Homepage Content Lead & Right Rail */
-[data-theme='dark'] .home-content-lead .showcase-card {
-    border-radius: 22px !important;
-    background:
-        radial-gradient(ellipse 68% 60% at 90% 10%, rgba(201, 176, 90, 0.14), transparent 58%),
-        linear-gradient(140deg, #071b2b 0%, #10324a 58%, #1e4f6d 100%) !important;
-    border: 1px solid rgba(201, 176, 90, 0.24) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 24px 58px rgba(7, 25, 38, 0.2) !important;
-}
-
-[data-theme='dark'] .home-content-lead .showcase-card:hover {
-    border-color: rgba(201, 176, 90, 0.46) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 32px 72px rgba(7, 25, 38, 0.26) !important;
-}
-
-[data-theme='dark'] .home-content-entry {
-    border-radius: 18px !important;
-    background: #ffffff !important;
-    border: 1px solid rgba(13, 37, 54, 0.08) !important;
-    box-shadow: 0 2px 6px rgba(9, 30, 46, 0.025), 0 12px 32px rgba(9, 30, 46, 0.05) !important;
-    transition: transform 0.26s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.26s ease, box-shadow 0.26s ease !important;
-}
-
-[data-theme='dark'] .home-content-entry:hover {
-    transform: translateY(-3px) !important;
-    background: #ffffff !important;
-    border-color: rgba(201, 176, 90, 0.5) !important;
-    box-shadow: 0 8px 18px rgba(9, 30, 46, 0.05), 0 20px 44px rgba(9, 30, 46, 0.09) !important;
-}
-
-[data-theme='dark'] .home-content-entry-icon {
-    background: linear-gradient(145deg, #f8f5ec, #f2ebd6) !important;
-    border: 1px solid rgba(197, 179, 88, 0.32) !important;
-    color: #8f7426 !important;
-}
-
-[data-theme='dark'] .home-content-entry-meta {
-    color: #6a808d !important;
-}
-
-/* ==========================================================================
-   Inner-Page Mastheads (About Intro, Products, Services, Content, Music, etc.)
-   ========================================================================== */
+/* Inner-page mastheads use a compact version of the homepage sky. */
 [data-theme='dark'] :where(
     .standard-page-header,
     .container > .header,
     .business-hero
-),
+) {
+    background:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 34% 13%, rgba(255, 255, 255, 0.42) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 68% 26%, rgba(255, 255, 255, 0.55) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 88% 20%, rgba(235, 226, 188, 0.22), transparent 15%),
+        linear-gradient(125deg, #0d2d44 0%, #1b4a64 58%, #6f95a8 100%) !important;
+    border-color: rgba(198, 219, 228, 0.3) !important;
+    box-shadow: 0 24px 58px rgba(16, 47, 67, 0.2) !important;
+    backdrop-filter: none !important;
+}
+
 [data-theme='dark'] body .standard-page-header,
 [data-theme='dark'] body .container > .header,
 [data-theme='dark'] body .business-hero {
-    border-radius: 24px !important;
     background:
-        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.78) 0 1px, transparent 1.4px),
-        radial-gradient(circle at 34% 13%, rgba(255, 255, 255, 0.45) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 34% 13%, rgba(255, 255, 255, 0.42) 0 0.8px, transparent 1.2px),
         radial-gradient(circle at 68% 26%, rgba(255, 255, 255, 0.55) 0 0.8px, transparent 1.2px),
-        radial-gradient(ellipse 46% 68% at 88% 18%, rgba(201, 176, 90, 0.16), transparent 60%),
-        linear-gradient(128deg, #071b2b 0%, #10324a 54%, #22516d 100%) !important;
-    border: 1px solid rgba(201, 176, 90, 0.24) !important;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 26px 64px rgba(7, 25, 38, 0.2) !important;
+        radial-gradient(circle at 88% 20%, rgba(235, 226, 188, 0.22), transparent 15%),
+        linear-gradient(125deg, #0d2d44 0%, #1b4a64 58%, #6f95a8 100%) !important;
+    border-color: rgba(198, 219, 228, 0.3) !important;
+    box-shadow: 0 24px 58px rgba(16, 47, 67, 0.2) !important;
     backdrop-filter: none !important;
 }
 
@@ -477,30 +110,46 @@ html[data-theme='dark'] {
     .container > .header,
     .business-hero
 )::before {
-    background: linear-gradient(90deg, var(--gold), rgba(216, 229, 235, 0.55)) !important;
+    background: linear-gradient(90deg, var(--gold), rgba(216, 229, 235, 0.72)) !important;
 }
 
 [data-theme='dark'] :where(
     .standard-page-header,
     .container > .header,
     .business-hero
-) :where(h1, h2, .header-title, .products-title),
+) :where(h1, h2, .header-title, .products-title) {
+    color: #fff !important;
+    text-shadow: 0 8px 28px rgba(5, 25, 40, 0.26) !important;
+}
+
 [data-theme='dark'] body .standard-page-header :where(h1, h2, .header-title),
 [data-theme='dark'] body .container > .header :where(h1, h2, .header-title),
 [data-theme='dark'] body .business-hero :where(h1, h2, .header-title) {
-    color: #ffffff !important;
-    text-shadow: 0 8px 28px rgba(4, 18, 29, 0.3) !important;
+    color: #fff !important;
+    text-shadow: 0 8px 28px rgba(5, 25, 40, 0.26) !important;
 }
 
 [data-theme='dark'] :where(
     .standard-page-header,
     .container > .header,
     .business-hero
-) :where(p, .header-subtitle),
+) :where(p, .header-subtitle) {
+    color: rgba(231, 241, 245, 0.82) !important;
+}
+
+[data-theme='dark'] .standard-page-header .header-subtitle,
+[data-theme='dark'] .standard-page-header > p,
+[data-theme='dark'] .container > .header .header-subtitle,
+[data-theme='dark'] .container > .header > p,
+[data-theme='dark'] .business-hero .header-subtitle,
+[data-theme='dark'] .business-hero > p {
+    color: rgba(231, 241, 245, 0.84) !important;
+}
+
 [data-theme='dark'] body .standard-page-header p,
 [data-theme='dark'] body .container > .header p,
 [data-theme='dark'] body .business-hero p {
-    color: rgba(232, 242, 247, 0.86) !important;
+    color: rgba(231, 241, 245, 0.84) !important;
 }
 
 [data-theme='dark'] :where(
@@ -511,33 +160,7 @@ html[data-theme='dark'] {
     color: var(--gold) !important;
 }
 
-/* Platform pills inside dark mastheads (e.g. music.html, podcast.html, video.html) */
-[data-theme='dark'] body :where(.standard-page-header, .container > .header, .business-hero) .platform-link {
-    color: #f3f8fb !important;
-    background: rgba(255, 255, 255, 0.1) !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 6px 18px rgba(4, 18, 29, 0.18) !important;
-}
-
-[data-theme='dark'] body :where(.standard-page-header, .container > .header, .business-hero) .platform-link:hover {
-    color: #ffffff !important;
-    border-color: transparent !important;
-}
-
-[data-theme='dark'] body :where(.standard-page-header, .container > .header, .business-hero) .platform-link.netease:hover {
-    background: #e60026 !important;
-    box-shadow: 0 10px 24px rgba(230, 0, 38, 0.36) !important;
-}
-
-[data-theme='dark'] body :where(.standard-page-header, .container > .header, .business-hero) .platform-link.qishui:hover {
-    background: #00b876 !important;
-    box-shadow: 0 10px 24px rgba(0, 184, 118, 0.36) !important;
-}
-
-/* ==========================================================================
-   Porcelain Surfaces Across Inner Pages
-   ========================================================================== */
+/* Moonlit surfaces across directory, media, product and reading pages. */
 [data-theme='dark'] :where(
     .panel:not(.hero),
     .section:not(.home-editorial-section),
@@ -568,7 +191,7 @@ html[data-theme='dark'] {
     background: var(--surface-strong) !important;
     border-color: var(--line) !important;
     box-shadow: var(--shadow) !important;
-    backdrop-filter: none !important;
+    backdrop-filter: blur(10px) !important;
 }
 
 [data-theme='dark'] :where(
@@ -589,11 +212,11 @@ html[data-theme='dark'] {
     .article-card,
     .tool-card
 ):hover {
-    border-color: rgba(201, 176, 90, 0.42) !important;
+    border-color: var(--line-strong) !important;
     box-shadow: var(--shadow-hover) !important;
 }
 
-/* Section and card typography returns to deep ink-navy on porcelain surfaces. */
+/* Section and card typography returns to ink-blue on light surfaces. */
 [data-theme='dark'] :where(
     .about-section h2,
     .about-section h3,
@@ -615,7 +238,11 @@ html[data-theme='dark'] {
     .book-reader-title,
     .book-sidebar-brand h2,
     .home-content-entry h3
-),
+) {
+    color: #15384d !important;
+    text-shadow: none !important;
+}
+
 [data-theme='dark'] body .about-section :where(h2, h3),
 [data-theme='dark'] body .service-offer .offer-copy h3,
 [data-theme='dark'] body .content-category :where(.category-header h2, .content-card h3, .book-copy h3, .music-copy h3),
@@ -626,7 +253,7 @@ html[data-theme='dark'] {
 [data-theme='dark'] body .podcast-shell :where(.episode-title, .podcast-name strong),
 [data-theme='dark'] body .book-main :where(.book-reader-title, .book-title),
 [data-theme='dark'] body .book-sidebar .book-sidebar-brand h2 {
-    color: #0d2536 !important;
+    color: #15384d !important;
     text-shadow: none !important;
 }
 
@@ -648,7 +275,7 @@ html[data-theme='dark'] {
     .book-main,
     .page > .container
 ) :where(p, li, .description, .card-description, .card-desc, .product-desc, .episode-summary, .channel-desc) {
-    color: #4f6472 !important;
+    color: #586e79 !important;
 }
 
 [data-theme='dark'] :where(
@@ -669,11 +296,11 @@ html[data-theme='dark'] {
     .book-main,
     .page > .container
 ) strong {
-    color: #0f2f44 !important;
+    color: #173e55 !important;
     text-shadow: none !important;
 }
 
-/* Controls and metadata */
+/* Controls and metadata use ocean blue; gold is reserved for active accents. */
 [data-theme='dark'] :where(
     .tag,
     .filter-btn,
@@ -687,9 +314,9 @@ html[data-theme='dark'] {
     .archive-link,
     .category-link
 ) {
-    color: #1c4c68 !important;
-    background: rgba(26, 77, 105, 0.06) !important;
-    border-color: rgba(26, 77, 105, 0.16) !important;
+    color: #285c75 !important;
+    background: rgba(35, 91, 120, 0.08) !important;
+    border-color: rgba(35, 91, 120, 0.17) !important;
     box-shadow: none !important;
 }
 
@@ -703,41 +330,46 @@ html[data-theme='dark'] {
     .category-link
 ):hover,
 [data-theme='dark'] :where(.filter-btn.active, .filter-tab.active) {
-    color: #ffffff !important;
-    background: #0f324a !important;
-    border-color: #0f324a !important;
-    box-shadow: 0 10px 24px rgba(15, 50, 74, 0.18) !important;
+    color: #fff !important;
+    background: #235b78 !important;
+    border-color: #235b78 !important;
+    box-shadow: 0 12px 26px rgba(35, 91, 120, 0.18) !important;
 }
 
 [data-theme='dark'] :where(input, textarea, select, .search-box input) {
-    color: #0d2536 !important;
-    background: #ffffff !important;
-    border-color: rgba(13, 37, 54, 0.16) !important;
+    color: #17384b !important;
+    background: rgba(249, 251, 251, 0.9) !important;
+    border-color: rgba(42, 82, 104, 0.2) !important;
 }
 
 [data-theme='dark'] :where(input, textarea)::placeholder {
-    color: rgba(74, 99, 113, 0.56) !important;
+    color: rgba(74, 99, 113, 0.58) !important;
 }
 
-/* ==========================================================================
-   Article & Book Reading Surfaces
-   ========================================================================== */
-[data-theme='dark'] .article-header,
+/* Article and book reading remain bright and comfortable. */
+[data-theme='dark'] .article-header {
+    background:
+        radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.54) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 76% 26%, rgba(255, 255, 255, 0.4) 0 0.7px, transparent 1.1px),
+        linear-gradient(125deg, #12354b, #235b78 66%, #7096a8) !important;
+    border-bottom-color: rgba(197, 179, 88, 0.3) !important;
+}
+
 [data-theme='dark'] body .article-header {
     background:
         radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.54) 0 0.8px, transparent 1.2px),
         radial-gradient(circle at 76% 26%, rgba(255, 255, 255, 0.4) 0 0.7px, transparent 1.1px),
-        linear-gradient(128deg, #071b2b, #12364f 64%, #22516d) !important;
-    border-bottom-color: rgba(201, 176, 90, 0.3) !important;
+        linear-gradient(125deg, #12354b, #235b78 66%, #7096a8) !important;
+    border-bottom-color: rgba(197, 179, 88, 0.3) !important;
 }
 
 [data-theme='dark'] body .article-header .article-title {
-    color: #ffffff !important;
-    text-shadow: 0 8px 28px rgba(4, 18, 29, 0.28) !important;
+    color: #fff !important;
+    text-shadow: 0 8px 28px rgba(5, 25, 40, 0.24) !important;
 }
 
 [data-theme='dark'] body .article-header :where(.article-meta, .article-meta span, .article-meta a) {
-    color: rgba(229, 239, 243, 0.78) !important;
+    color: rgba(229, 239, 243, 0.76) !important;
 }
 
 [data-theme='dark'] :where(
@@ -750,10 +382,8 @@ html[data-theme='dark'] {
     .book-content h2,
     .book-content h3,
     .book-content h4
-),
-[data-theme='dark'] body .article-content :where(h1, h2, h3, h4),
-[data-theme='dark'] body .book-content :where(h1, h2, h3, h4) {
-    color: #0d2536 !important;
+) {
+    color: #15384d !important;
     text-shadow: none !important;
 }
 
@@ -764,40 +394,49 @@ html[data-theme='dark'] {
     .book-content,
     .book-content p,
     .book-content li
-),
+) {
+    color: #3f5967 !important;
+}
+
 [data-theme='dark'] body .article-content,
 [data-theme='dark'] body .article-content p,
 [data-theme='dark'] body .article-content li,
 [data-theme='dark'] body .book-content,
 [data-theme='dark'] body .book-content p,
 [data-theme='dark'] body .book-content li {
-    color: #364e5c !important;
+    color: #3f5967 !important;
 }
 
-[data-theme='dark'] body :where(.article-content, .book-content) strong {
-    color: #8f7426 !important;
+[data-theme='dark'] body .article-content :where(h1, h2, h3, h4),
+[data-theme='dark'] body .book-content :where(h1, h2, h3, h4) {
+    color: #15384d !important;
     text-shadow: none !important;
 }
 
-[data-theme='dark'] body .article-content blockquote,
-[data-theme='dark'] body .book-content blockquote,
+[data-theme='dark'] body :where(.article-content, .book-content) strong {
+    color: #c5b358 !important;
+    text-shadow: none !important;
+}
+
+[data-theme='dark'] body .article-content blockquote, 
+[data-theme='dark'] body .book-content blockquote, 
 [data-theme='dark'] blockquote {
-    color: #425a68 !important;
-    background: rgba(26, 77, 105, 0.05) !important;
+    color: #4d6673 !important;
+    background: rgba(35, 91, 120, 0.08) !important;
     border-left-color: var(--gold) !important;
 }
 
-[data-theme='dark'] body .article-content code,
+[data-theme='dark'] body .article-content code, 
 [data-theme='dark'] body .book-content code {
-    color: #8f7426 !important;
-    background: rgba(201, 176, 90, 0.14) !important;
+    color: #c5b358 !important;
+    background: rgba(197, 179, 88, 0.12) !important;
 }
 
-[data-theme='dark'] body .article-content pre,
+[data-theme='dark'] body .article-content pre, 
 [data-theme='dark'] body .book-content pre {
-    color: #e4f0f4 !important;
-    background: linear-gradient(145deg, #081e2f, #143b54) !important;
-    border-color: rgba(201, 176, 90, 0.24) !important;
+    color: #dfecef !important;
+    background: linear-gradient(145deg, #102f43, #1e526c) !important;
+    border-color: rgba(197, 179, 88, 0.22) !important;
 }
 
 [data-theme='dark'] .book-shell {
@@ -805,67 +444,62 @@ html[data-theme='dark'] {
 }
 
 [data-theme='dark'] .book-sidebar {
-    background: rgba(244, 247, 249, 0.96) !important;
+    background: rgba(222, 233, 237, 0.94) !important;
 }
 
 [data-theme='dark'] .book-main {
-    background: #ffffff !important;
+    background: rgba(246, 249, 249, 0.97) !important;
 }
 
-/* ==========================================================================
-   Media Players & Modals
-   ========================================================================== */
+/* Players keep one controlled night accent rather than returning the whole page to black. */
 [data-theme='dark'] :where(.mini-player, .custom-player, .music-player, .player-skeleton) {
-    background: linear-gradient(140deg, #081e2f, #163f59) !important;
-    border-color: rgba(201, 176, 90, 0.26) !important;
-    box-shadow: 0 20px 46px rgba(7, 25, 38, 0.2) !important;
+    background: linear-gradient(145deg, #12354b, #235b78) !important;
+    border-color: rgba(197, 179, 88, 0.24) !important;
+    box-shadow: 0 20px 46px rgba(20, 53, 72, 0.22) !important;
 }
 
-[data-theme='dark'] :where(.mini-player, .custom-player, .music-player, .player-skeleton) :where(h2, h3, strong, p, span, .mini-title, .player-title) {
-    color: #ffffff !important;
-}
-
-[data-theme='dark'] :where(.mini-player, .custom-player, .music-player, .player-skeleton) :where(.mini-artist, .player-artist, .progress-time, .lyrics-line) {
-    color: rgba(226, 238, 244, 0.78) !important;
+[data-theme='dark'] :where(.mini-player, .custom-player, .music-player, .player-skeleton) :where(h2, h3, strong, p, span) {
+    color: #eef6f8 !important;
 }
 
 [data-theme='dark'] .aplayer {
-    color: #0d2536 !important;
-    background: #ffffff !important;
-    border-color: var(--line) !important;
+    color: #15384d !important;
+    background: rgba(244, 248, 248, 0.96) !important;
+    border-color: rgba(42, 82, 104, 0.18) !important;
     box-shadow: var(--shadow) !important;
 }
 
 [data-theme='dark'] .aplayer .aplayer-info .aplayer-music .aplayer-title,
 [data-theme='dark'] .aplayer .aplayer-list ol li {
-    color: #244557 !important;
+    color: #294b5d !important;
 }
 
 [data-theme='dark'] .aplayer .aplayer-list ol li:hover,
 [data-theme='dark'] .aplayer .aplayer-list ol li.aplayer-list-light {
-    background: rgba(26, 77, 105, 0.07) !important;
+    background: rgba(35, 91, 120, 0.08) !important;
 }
 
+/* Modal dialogs stay nocturnal so QR and media overlays retain focus. */
 [data-theme='dark'] :where(.modal-content, .contact-modal-panel) {
     color: #e8f1f4 !important;
-    background: linear-gradient(145deg, #081e2f, #153c56) !important;
-    border: 1px solid rgba(201, 176, 90, 0.34) !important;
-    box-shadow: 0 32px 84px rgba(4, 16, 27, 0.45) !important;
+    background: linear-gradient(145deg, #12354b, #1f526d) !important;
+    border-color: rgba(197, 179, 88, 0.28) !important;
+    box-shadow: 0 30px 76px rgba(8, 34, 52, 0.38) !important;
 }
 
 [data-theme='dark'] :where(.modal-content, .contact-modal-panel) :where(h2, h3) {
-    color: #ffffff !important;
+    color: #fff !important;
 }
 
 [data-theme='dark'] :where(.modal-content, .contact-modal-panel) p {
-    color: rgba(224, 236, 241, 0.8) !important;
+    color: rgba(224, 236, 241, 0.78) !important;
 }
 
-/* ==========================================================================
-   Contrast Guardrails for Deliberately Dark Surfaces
-   ========================================================================== */
-[data-theme='dark'] body .mini-player .mini-title,
-[data-theme='dark'] body .custom-player .player-title,
+/*
+ * Contrast guardrails for deliberately dark surfaces.
+ * These rules stay after the light-card typography rules so nested components
+ * cannot accidentally inherit ink-blue text on a night-sky background.
+ */
 [data-theme='dark'] body .home-content-lead .showcase-card .product-name,
 [data-theme='dark'] body .book-cover strong,
 [data-theme='dark'] body :where(
@@ -880,8 +514,8 @@ html[data-theme='dark'] {
     .music-player,
     .player-skeleton
 ) :where(h1, h2, h3, h4, strong) {
-    color: #ffffff !important;
-    text-shadow: 0 6px 22px rgba(4, 18, 29, 0.24) !important;
+    color: #fff !important;
+    text-shadow: 0 6px 22px rgba(5, 25, 40, 0.22) !important;
 }
 
 [data-theme='dark'] body .home-content-lead .showcase-card :where(
@@ -909,23 +543,21 @@ html[data-theme='dark'] {
     .music-player,
     .player-skeleton
 ) :where(p, li, span) {
-    color: rgba(238, 246, 249, 0.85) !important;
+    color: rgba(238, 246, 249, 0.84) !important;
 }
 
 [data-theme='dark'] body .book-cover :where(small, p) {
-    color: var(--gold) !important;
+    color: #c5b358 !important;
 }
 
 [data-theme='dark'] body .book-cover em {
     color: rgba(255, 255, 255, 0.78) !important;
 }
 
-/* ==========================================================================
-   Architectural Footer
-   ========================================================================== */
+/* Footer lands on the moonlit field instead of fading back to black. */
 [data-theme='dark'] .footer {
-    color: #5b707d !important;
-    border-top: 1px solid rgba(13, 37, 54, 0.12) !important;
+    color: #60737d !important;
+    border-top-color: rgba(42, 82, 104, 0.2) !important;
 }
 
 [data-theme='dark'] .footer-name,
@@ -933,628 +565,24 @@ html[data-theme='dark'] {
 [data-theme='dark'] .footer-name:focus-visible,
 [data-theme='dark'] .footer-name:active,
 [data-theme='dark'] .footer-name:visited {
-    color: #0b2233 !important;
-    letter-spacing: 0.04em;
+    color: #15384d !important;
 }
 
 [data-theme='dark'] .footer-nav-group > span {
-    color: #977d2c !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em;
+    color: #c5b358 !important;
 }
 
 [data-theme='dark'] .footer-nav-group a {
-    color: #526775 !important;
-    transition: color 0.2s ease;
+    color: #60737d !important;
 }
 
 [data-theme='dark'] .footer-nav-group a:hover {
-    color: #0d2536 !important;
+    color: #235b78 !important;
 }
 
-/* ==========================================================================
-   Responsive Adjustments
-   ========================================================================== */
 @media (max-width: 760px) {
-    html[data-theme='dark'],
-    [data-theme='dark'] body {
-        overflow-x: clip;
-        max-width: 100%;
-    }
-
-    [data-theme='dark'] .nav-brand-en {
-        display: none;
-    }
-
     [data-theme='dark'] .nav-links {
-        background: rgba(7, 25, 38, 0.98) !important;
-        border-color: rgba(201, 176, 90, 0.24) !important;
-    }
-
-    [data-theme='dark'] .panel.hero {
-        padding: 28px 20px !important;
-    }
-
-    [data-theme='dark'] .home-section-header {
-        align-items: center !important;
-    }
-
-    [data-theme='dark'] .footer-main {
-        grid-template-columns: minmax(0, 1fr) !important;
-    }
-}
-
-
-/* ==========================================================================
-   Prestige pass (v5)
-   One night band at the top (nav + hero), one at the bottom (footer),
-   a quiet porcelain page in between. Fewer boxes, finer lines, calmer type.
-   ========================================================================== */
-html[data-theme='dark'] {
-    --night: #061826;
-    --night-2: #0b2639;
-    --hair-light: rgba(255, 255, 255, 0.1);
-    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
-    background: var(--night);
-}
-
-html[data-theme='dark'] body {
-    overflow-x: clip;
-}
-
-/* --- Navigation: same ink as the hero so they read as one surface ------- */
-html[data-theme='dark'] body .top-nav,
-html[data-theme='dark'] body .top-nav.is-scrolled {
-    background: rgba(6, 24, 38, 0.92) !important;
-    border-bottom: 1px solid var(--hair-light) !important;
-    box-shadow: none !important;
-}
-
-html[data-theme='dark'] body .top-nav.is-scrolled {
-    box-shadow: 0 10px 30px rgba(3, 12, 20, 0.22) !important;
-}
-
-html[data-theme='dark'] body .nav-brand-name {
-    font-family: var(--display);
-    font-size: 19px;
-    letter-spacing: 0.12em;
-}
-
-html[data-theme='dark'] body .nav-brand-en {
-    font-family: var(--font-sans);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.28em;
-    color: rgba(214, 196, 132, 0.7);
-    border-left-color: rgba(255, 255, 255, 0.16);
-}
-
-html[data-theme='dark'] body .nav-links a,
-html[data-theme='dark'] body .nav-links a:hover,
-html[data-theme='dark'] body .nav-links a:focus-visible,
-html[data-theme='dark'] body .nav-links a.active {
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    padding: 10px 16px !important;
-    letter-spacing: 0.12em !important;
-    font-weight: 500 !important;
-}
-
-html[data-theme='dark'] body .nav-links a {
-    color: rgba(222, 232, 239, 0.62) !important;
-}
-
-html[data-theme='dark'] body .nav-links a:hover,
-html[data-theme='dark'] body .nav-links a:focus-visible,
-html[data-theme='dark'] body .nav-links a.active {
-    color: #ffffff !important;
-}
-
-html[data-theme='dark'] body .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 2px;
-    width: 0;
-    height: 1px;
-    background: var(--gold);
-    transform: translateX(-50%);
-    transition: width 0.3s ease;
-}
-
-html[data-theme='dark'] body .nav-links a:hover::after,
-html[data-theme='dark'] body .nav-links a.active::after {
-    width: 18px;
-}
-
-/* --- Hero: full-bleed night band instead of a floating card ------------- */
-html[data-theme='dark'] body .page.home-gallery {
-    margin-top: 0 !important;
-}
-
-html[data-theme='dark'] body .panel.hero {
-    width: 100vw !important;
-    max-width: none !important;
-    margin-left: calc(50% - 50vw) !important;
-    min-height: min(760px, calc(100vh - 66px));
-    padding: clamp(64px, 8vw, 112px) max(24px, calc(50vw - 600px)) clamp(72px, 9vw, 120px) !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background:
-        radial-gradient(circle at 9% 18%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px),
-        radial-gradient(circle at 27% 9%, rgba(255, 255, 255, 0.4) 0 0.8px, transparent 1.3px),
-        radial-gradient(circle at 46% 24%, rgba(255, 255, 255, 0.5) 0 0.9px, transparent 1.4px),
-        radial-gradient(circle at 63% 8%, rgba(214, 196, 132, 0.6) 0 1px, transparent 1.6px),
-        radial-gradient(circle at 92% 30%, rgba(255, 255, 255, 0.4) 0 0.8px, transparent 1.3px),
-        radial-gradient(ellipse 42% 60% at 78% 46%, rgba(201, 176, 90, 0.11), transparent 70%),
-        radial-gradient(ellipse 70% 60% at 0% 100%, rgba(42, 96, 128, 0.32), transparent 70%),
-        linear-gradient(180deg, #061826 0%, #0a2335 58%, #0f2e44 100%) !important;
-}
-
-/* a single gold horizon line where night meets the page */
-html[data-theme='dark'] body .panel.hero::after {
-    content: "" !important;
-    display: block !important;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(214, 196, 132, 0.55) 30%, rgba(214, 196, 132, 0.55) 70%, transparent) !important;
-    pointer-events: none;
-}
-
-html[data-theme='dark'] body .hero-flying-fish {
-    top: 10%;
-    right: 36%;
-    width: clamp(220px, 26vw, 400px);
-    opacity: 0.5;
-    filter: none;
-}
-
-html[data-theme='dark'] body .panel.hero .name {
-    font-family: var(--display) !important;
-    font-size: clamp(56px, 7.2vw, 100px) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.1em !important;
-    line-height: 1 !important;
-    text-shadow: none !important;
-}
-
-html[data-theme='dark'] body .panel.hero .name::after {
-    content: "Follow heart, build free." !important;
-    margin-top: 26px !important;
-    padding-top: 18px !important;
-    border-top: 1px solid rgba(214, 196, 132, 0.6) !important;
-    font-family: var(--display) !important;
-    font-style: italic;
-    font-size: 17px !important;
-    font-weight: 400 !important;
-    letter-spacing: 0.06em !important;
-    color: #d6c484 !important;
-}
-
-html[data-theme='dark'] body .panel.hero .hero-summary {
-    max-width: 30em;
-    margin-top: 6px;
-    font-size: clamp(16px, 1.4vw, 19px) !important;
-    line-height: 1.9 !important;
-    letter-spacing: 0.02em;
-    color: rgba(226, 236, 243, 0.82) !important;
-    text-shadow: none !important;
-}
-
-html[data-theme='dark'] body .panel.hero .social-stack {
-    margin-top: 14px;
-    gap: 22px;
-}
-
-html[data-theme='dark'] body .panel.hero .social-label {
-    font-family: var(--font-sans) !important;
-    font-size: 12px !important;
-    letter-spacing: 0.3em !important;
-    color: rgba(214, 196, 132, 0.72) !important;
-}
-
-/* platform links: quiet monochrome until hovered */
-html[data-theme='dark'] body .panel.hero .social-link:not(.special) {
-    gap: 7px;
-    padding: 7px 12px !important;
-    border-radius: 999px !important;
-    background: transparent !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    color: rgba(226, 236, 243, 0.74) !important;
-    font-weight: 500 !important;
-    backdrop-filter: none;
-}
-
-html[data-theme='dark'] body .panel.hero .social-link:not(.special) :where(.social-logo img, i) {
-    filter: grayscale(1) brightness(1.4);
-    opacity: 0.7;
-    transition: filter 0.25s ease, opacity 0.25s ease;
-}
-
-html[data-theme='dark'] body .panel.hero .social-link:not(.special):hover {
-    transform: none;
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-    border-color: rgba(214, 196, 132, 0.5) !important;
-}
-
-html[data-theme='dark'] body .panel.hero .social-link:not(.special):hover :where(.social-logo img, i) {
-    filter: none;
-    opacity: 1;
-}
-
-html[data-theme='dark'] body .panel.hero .social-link.special {
-    padding: 12px 24px !important;
-    border-radius: 999px !important;
-    letter-spacing: 0.08em;
-    background: #d6c484 !important;
-    border: 1px solid #d6c484 !important;
-    box-shadow: none !important;
-}
-
-html[data-theme='dark'] body .panel.hero .social-link.special:hover {
-    transform: none;
-    background: #e4d59b !important;
-    border-color: #e4d59b !important;
-    box-shadow: 0 0 0 6px rgba(214, 196, 132, 0.12) !important;
-}
-
-/* portrait: clean image + an offset hairline frame */
-html[data-theme='dark'] body .panel.hero .panel-visual {
-    position: relative;
-}
-
-html[data-theme='dark'] body .panel.hero .panel-visual picture {
-    position: relative;
-    display: block;
-    width: 100%;
-    max-width: 340px;
-}
-
-html[data-theme='dark'] body .panel.hero .panel-visual picture::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translate(16px, 16px);
-    border: 1px solid rgba(214, 196, 132, 0.45);
-    border-radius: 6px;
-    pointer-events: none;
-}
-
-html[data-theme='dark'] body .panel.hero .avatar {
-    max-width: 340px;
-    border-radius: 6px !important;
-    border: 0 !important;
-    box-shadow: 0 40px 80px rgba(2, 10, 18, 0.5) !important;
-    filter: saturate(0.92) contrast(1.02) !important;
-}
-
-html[data-theme='dark'] body .panel.hero .avatar:hover {
-    transform: none;
-}
-
-/* --- Section rhythm on the porcelain page ------------------------------ */
-html[data-theme='dark'] body .page.home-gallery {
-    gap: clamp(88px, 9vw, 128px) !important;
-}
-
-html[data-theme='dark'] body .home-section-header .products-title {
-    font-family: var(--display) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
-}
-
-html[data-theme='dark'] body .home-section-header .products-more-link {
-    padding: 8px 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: #4f6472 !important;
-    letter-spacing: 0.08em;
-    border-bottom: 1px solid rgba(13, 37, 54, 0.2) !important;
-}
-
-html[data-theme='dark'] body .home-section-header .products-more-link:hover {
-    color: #0d2536 !important;
-    background: transparent !important;
-    border-bottom-color: var(--gold) !important;
-    box-shadow: none !important;
-}
-
-/* flagship + dark cards: lighter shadows, finer borders */
-html[data-theme='dark'] body .oneopc-feature,
-html[data-theme='dark'] body .home-content-lead .showcase-card {
-    border-radius: 14px !important;
-    border: 1px solid rgba(214, 196, 132, 0.18) !important;
-    box-shadow: 0 24px 60px -24px rgba(6, 24, 38, 0.45) !important;
-    background:
-        radial-gradient(ellipse 50% 70% at 12% 10%, rgba(201, 176, 90, 0.1), transparent 60%),
-        linear-gradient(150deg, #061826 0%, #0c2a3f 60%, #143a54 100%) !important;
-}
-
-html[data-theme='dark'] body .oneopc-feature:hover,
-html[data-theme='dark'] body .home-content-lead .showcase-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(214, 196, 132, 0.4) !important;
-    box-shadow: 0 32px 70px -24px rgba(6, 24, 38, 0.55) !important;
-}
-
-html[data-theme='dark'] body .oneopc-feature::before {
-    opacity: 0.08;
-}
-
-html[data-theme='dark'] body .oneopc-feature-visual::before {
-    content: none;
-}
-
-html[data-theme='dark'] body .oneopc-feature-kicker {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    color: rgba(214, 196, 132, 0.85);
-}
-
-html[data-theme='dark'] body .oneopc-feature h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    letter-spacing: 0;
-}
-
-html[data-theme='dark'] body .oneopc-feature-points span {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.14);
-    font-weight: 500;
-}
-
-html[data-theme='dark'] body .oneopc-feature-action {
-    border-radius: 999px !important;
-    padding: 0 26px;
-    background: #d6c484 !important;
-    box-shadow: none !important;
-    letter-spacing: 0.06em;
-}
-
-html[data-theme='dark'] body .oneopc-feature-screen {
-    border-radius: 10px;
-}
-
-/* light cards: hairline, almost no shadow */
-html[data-theme='dark'] body .home-service-row,
-html[data-theme='dark'] body .home-content-entry {
-    border-radius: 14px !important;
-    border: 1px solid rgba(13, 37, 54, 0.08) !important;
-    box-shadow: none !important;
-}
-
-html[data-theme='dark'] body .home-service-row:hover,
-html[data-theme='dark'] body .home-content-entry:hover {
-    transform: translateY(-2px) !important;
-    border-color: rgba(201, 176, 90, 0.55) !important;
-    box-shadow: 0 18px 40px -22px rgba(9, 30, 46, 0.28) !important;
-}
-
-html[data-theme='dark'] body .home-service-icon,
-html[data-theme='dark'] body .home-content-entry-icon {
-    background: transparent !important;
-    border: 1px solid rgba(151, 125, 44, 0.35) !important;
-    border-radius: 50% !important;
-}
-
-html[data-theme='dark'] body .home-service-copy h3,
-html[data-theme='dark'] body .home-content-entry h3 {
-    font-family: var(--display) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.02em;
-}
-
-/* inner-page mastheads + porcelain cards follow the same restraint */
-html[data-theme='dark'] body :where(.standard-page-header, .container > .header, .business-hero),
-html[data-theme='dark'] body .about-section.about-intro {
-    border-radius: 14px !important;
-    border: 1px solid rgba(214, 196, 132, 0.18) !important;
-    box-shadow: 0 24px 60px -28px rgba(6, 24, 38, 0.5) !important;
-    background:
-        radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.4px),
-        radial-gradient(circle at 70% 18%, rgba(255, 255, 255, 0.45) 0 0.8px, transparent 1.2px),
-        radial-gradient(ellipse 40% 80% at 88% 20%, rgba(201, 176, 90, 0.12), transparent 70%),
-        linear-gradient(150deg, #061826 0%, #0c2a3f 60%, #143a54 100%) !important;
-}
-
-html[data-theme='dark'] body :where(.standard-page-header, .container > .header, .business-hero) :where(h1, .header-title),
-html[data-theme='dark'] body .about-section :is(h1, h2) {
-    font-family: var(--display) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.06em !important;
-}
-
-html[data-theme='dark'] body :where(
-    .about-section:not(.about-intro),
-    .service-offer,
-    .content-category,
-    .media-section,
-    .content-card,
-    .software-card,
-    .product-card:not(.showcase-card),
-    .book-card,
-    .video-card,
-    .episode-card,
-    .episode-item,
-    .music-card,
-    .podcast-shell,
-    .article-card,
-    .tool-card
-) {
-    border-radius: 14px !important;
-    box-shadow: 0 1px 2px rgba(9, 30, 46, 0.03) !important;
-}
-
-html[data-theme='dark'] body :where(
-    .about-section:not(.about-intro),
-    .service-offer,
-    .content-card,
-    .software-card,
-    .product-card:not(.showcase-card),
-    .book-card,
-    .video-card,
-    .episode-card,
-    .music-card,
-    .article-card,
-    .tool-card
-):hover {
-    box-shadow: 0 18px 40px -22px rgba(9, 30, 46, 0.28) !important;
-}
-
-/* --- Footer: the closing night band ------------------------------------ */
-html[data-theme='dark'] body .footer,
-html[data-theme='dark'] body .footer.site-footer {
-    margin-bottom: 0 !important;
-    padding-bottom: clamp(48px, 6vw, 72px) !important;
-    border-top: 0 !important;
-    background: var(--night);
-    box-shadow: 0 0 0 100vmax var(--night);
-    clip-path: inset(0 -100vmax);
-    color: rgba(214, 226, 234, 0.6) !important;
-}
-
-html[data-theme='dark'] body .footer-name,
-html[data-theme='dark'] body .footer-name:hover,
-html[data-theme='dark'] body .footer-name:visited {
-    font-family: var(--display) !important;
-    letter-spacing: 0.12em !important;
-    color: #ffffff !important;
-}
-
-html[data-theme='dark'] body .footer-brand p {
-    color: rgba(214, 226, 234, 0.55) !important;
-    letter-spacing: 0.1em;
-}
-
-html[data-theme='dark'] body .footer-nav-group > span {
-    color: rgba(214, 196, 132, 0.8) !important;
-    font-weight: 500 !important;
-    letter-spacing: 0.28em !important;
-}
-
-html[data-theme='dark'] body .footer-nav-group a {
-    color: rgba(214, 226, 234, 0.62) !important;
-}
-
-html[data-theme='dark'] body .footer-nav-group a:hover {
-    color: #ffffff !important;
-}
-
-/* --- Small screens ----------------------------------------------------- */
-@media (max-width: 760px) {
-    html[data-theme='dark'] body .panel.hero {
-        min-height: 0;
-        padding: 48px 22px 64px !important;
-    }
-
-    html[data-theme='dark'] body .panel.hero .name {
-        font-size: clamp(48px, 13vw, 64px) !important;
-    }
-
-    html[data-theme='dark'] body .panel.hero .name::after {
-        margin-inline: auto;
-    }
-
-    html[data-theme='dark'] body .panel.hero .panel-visual picture {
-        max-width: 240px;
-    }
-
-    html[data-theme='dark'] body .panel.hero .panel-visual picture::before {
-        transform: translate(10px, 10px);
-    }
-
-    html[data-theme='dark'] body .nav-links a::after {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html[data-theme='dark'] body .hero-flying-fish {
-        animation: none !important;
-    }
-}
-
-/* --- v5 refinements ---------------------------------------------------- */
-html[data-theme='dark'] body .panel.hero {
-    align-content: center;
-}
-
-html[data-theme='dark'] body .hero-flying-fish {
-    top: 6%;
-    right: 33%;
-}
-
-html[data-theme='dark'] body .panel.hero .social-link:not(.special) :where(.social-logo img, i) {
-    filter: saturate(0.35) brightness(1.05);
-    opacity: 0.82;
-}
-
-html[data-theme='dark'] body .oneopc-feature-kicker {
-    letter-spacing: 0.14em;
-}
-
-/* closing band runs to the bottom of the viewport on short pages */
-html[data-theme='dark'] body .footer,
-html[data-theme='dark'] body .footer.site-footer {
-    clip-path: inset(0 -100vmax -100vmax -100vmax);
-}
-
-/* inner-page mastheads (explicit selectors so they outrank older rules) */
-html[data-theme='dark'] body .standard-page-header,
-html[data-theme='dark'] body .container > .header,
-html[data-theme='dark'] body .business-hero,
-html[data-theme='dark'] body .about-section.about-intro {
-    border-radius: 14px !important;
-    border: 1px solid rgba(214, 196, 132, 0.18) !important;
-    box-shadow: 0 24px 60px -28px rgba(6, 24, 38, 0.5) !important;
-    background:
-        radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.4px),
-        radial-gradient(circle at 70% 18%, rgba(255, 255, 255, 0.45) 0 0.8px, transparent 1.2px),
-        radial-gradient(ellipse 40% 80% at 88% 20%, rgba(201, 176, 90, 0.12), transparent 70%),
-        linear-gradient(150deg, #061826 0%, #0c2a3f 60%, #143a54 100%) !important;
-}
-
-html[data-theme='dark'] body .standard-page-header :where(h1, .header-title),
-html[data-theme='dark'] body .container > .header :where(h1, .header-title),
-html[data-theme='dark'] body .business-hero :where(h1, .header-title) {
-    font-family: var(--display) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.06em !important;
-}
-
-/* primary CTA on inner pages: night pill with a gold edge */
-html[data-theme='dark'] body .service-contact-button {
-    border-radius: 999px !important;
-    color: #ffffff !important;
-    background: var(--night) !important;
-    border: 1px solid rgba(214, 196, 132, 0.55) !important;
-    box-shadow: 0 16px 36px -18px rgba(6, 24, 38, 0.6) !important;
-    letter-spacing: 0.1em;
-    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
-}
-
-html[data-theme='dark'] body .service-contact-button:hover {
-    transform: translateY(-2px);
-    background: #0c2a3f !important;
-    box-shadow: 0 0 0 6px rgba(214, 196, 132, 0.12), 0 18px 40px -18px rgba(6, 24, 38, 0.7) !important;
-}
-
-html[data-theme='dark'] body .service-contact-button i {
-    color: #d6c484 !important;
-}
-
-@media (max-width: 760px) {
-    html[data-theme='dark'] body .panel.hero .panel-visual picture {
-        margin-inline: auto;
+        background: rgba(12, 43, 63, 0.98) !important;
+        border-color: rgba(197, 179, 88, 0.2) !important;
     }
 }

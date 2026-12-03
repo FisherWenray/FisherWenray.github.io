@@ -60,7 +60,7 @@
     }
     </script>
     <script>document.documentElement.setAttribute('data-theme', 'dark');</script>
-    <script src="js/theme.js?v=7" defer></script>
+    <script src="js/theme.js?v=6" defer></script>
     <link rel="stylesheet" href="css/site.css?v=3">
     <link rel="stylesheet" href="css/elevated-design.css?v=22">
     <link rel="icon" type="image/jpeg" href="avatar.jpg">
@@ -119,76 +119,58 @@
         @media (max-width: 620px) { .milestones { grid-template-columns: 1fr; } .about-page { margin-top: 18px; } }
         @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
     </style>
-    <link rel="stylesheet" href="css/blue-hour-theme.css?v=5">
+    <link rel="stylesheet" href="css/blue-hour-theme.css?v=3">
     <style id="about-section-sky">
-        [data-theme='dark'] body .about-section.about-intro {
+        [data-theme='dark'] body .about-section {
             background:
-                radial-gradient(circle at 11% 18%, rgba(255, 255, 255, .82) 0 1px, transparent 1.45px),
-                radial-gradient(circle at 34% 12%, rgba(255, 255, 255, .48) 0 .8px, transparent 1.2px),
+                radial-gradient(circle at 11% 18%, rgba(255, 255, 255, .78) 0 1px, transparent 1.45px),
+                radial-gradient(circle at 34% 12%, rgba(255, 255, 255, .46) 0 .8px, transparent 1.2px),
                 radial-gradient(circle at 67% 26%, rgba(255, 255, 255, .58) 0 .8px, transparent 1.25px),
-                radial-gradient(ellipse 46% 68% at 88% 18%, rgba(201, 176, 90, .16), transparent 60%),
-                linear-gradient(128deg, #071b2b 0%, #10324a 54%, #22516d 100%) !important;
-            border: 1px solid rgba(201, 176, 90, .24) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 26px 64px rgba(7, 25, 38, .2) !important;
+                radial-gradient(circle at 88% 20%, rgba(235, 226, 188, .22), transparent 15%),
+                linear-gradient(125deg, #0d2d44 0%, #1b4a64 58%, #6f95a8 100%) !important;
+            border-color: rgba(198, 219, 228, .3) !important;
+            box-shadow: 0 24px 58px rgba(16, 47, 67, .2) !important;
         }
 
-        [data-theme='dark'] body .about-section.about-intro :is(h1, h2) {
+        [data-theme='dark'] body .about-section :is(h1, h2),
+        [data-theme='dark'] body .about-section h3 {
             color: #fff !important;
-            text-shadow: 0 8px 28px rgba(4, 18, 29, .28) !important;
+            text-shadow: 0 8px 28px rgba(5, 25, 40, .26) !important;
         }
 
-        [data-theme='dark'] body .about-section.about-intro .about-lede {
-            color: rgba(232, 242, 247, .88) !important;
+        [data-theme='dark'] body .about-section :where(.about-lede, p, li) {
+            color: rgba(231, 241, 245, .88) !important;
+            text-shadow: 0 3px 18px rgba(5, 25, 40, .18);
         }
 
-        [data-theme='dark'] body .about-section.about-intro .about-lede strong {
-            color: #d9c372 !important;
+        [data-theme='dark'] body .about-section .book-link,
+        [data-theme='dark'] body .about-section .about-lede strong {
+            color: #c5b358 !important;
             text-shadow: none !important;
         }
 
-        [data-theme='dark'] body .about-section:not(.about-intro) .milestone {
-            background: #f8fafb !important;
-            border-color: rgba(13, 37, 54, .1) !important;
-            border-radius: 14px;
-            padding: 18px 20px;
+        [data-theme='dark'] body .about-section .milestone {
+            background: transparent !important;
+            border-color: rgba(197, 179, 88, .24) !important;
         }
 
-        [data-theme='dark'] body .about-section:not(.about-intro) .milestone::before {
-            color: #977d2c !important;
+        [data-theme='dark'] body .about-section .milestone strong {
+            color: #fff !important;
+            text-shadow: none !important;
         }
 
-        [data-theme='dark'] body .about-section:not(.about-intro) .milestone strong {
-            color: #0d2536 !important;
-        }
-
-        [data-theme='dark'] body .about-section:not(.about-intro) .milestone span {
-            color: #526775 !important;
+        [data-theme='dark'] body .about-section .milestone span {
+            color: rgba(231, 241, 245, .78) !important;
         }
 
         [data-theme='dark'] body .about-service-card {
-            border: 1px solid rgba(13, 37, 54, .09) !important;
-            background: #f8fafb !important;
-            border-radius: 16px !important;
-            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
-        }
-
-        [data-theme='dark'] body .about-service-card:hover {
-            transform: translateY(-3px);
-            background: #ffffff !important;
-            border-color: rgba(201, 176, 90, .48) !important;
-            box-shadow: 0 14px 32px rgba(9, 30, 46, .08) !important;
-        }
-
-        [data-theme='dark'] body .about-service-icon {
-            background: linear-gradient(145deg, #f8f5ec, #f2ebd6) !important;
-            border-color: rgba(197, 179, 88, .34) !important;
-            color: #8f7426 !important;
+            border-color: rgba(205, 223, 231, .2) !important;
+            background: rgba(4, 28, 44, .2) !important;
         }
 
         [data-theme='dark'] body .about-section .about-service-price {
-            color: #8f7426 !important;
+            color: #d8c159 !important;
             text-shadow: none !important;
-            font-weight: 700 !important;
         }
 
     </style>

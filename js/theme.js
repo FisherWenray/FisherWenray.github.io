@@ -43,31 +43,7 @@
         `;
     }
 
-    function enhanceTopNav() {
-        const navContainer = document.querySelector('.top-nav .nav-container');
-        if (!navContainer) return;
-
-        if (!navContainer.querySelector('.nav-brand')) {
-            const brand = document.createElement('a');
-            brand.className = 'nav-brand';
-            brand.href = '/';
-            brand.setAttribute('aria-label', '文鳐夜飞 首页');
-            brand.innerHTML = '<span class="nav-brand-name">文鳐夜飞</span><span class="nav-brand-en" aria-hidden="true">WENYAO YEFEI</span>';
-            navContainer.insertBefore(brand, navContainer.firstChild);
-        }
-
-        const topNav = document.querySelector('.top-nav');
-        if (topNav) {
-            const syncScroll = () => {
-                topNav.classList.toggle('is-scrolled', window.scrollY > 12);
-            };
-            syncScroll();
-            window.addEventListener('scroll', syncScroll, { passive: true });
-        }
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
-        enhanceTopNav();
         renderSiteFooter();
     });
 

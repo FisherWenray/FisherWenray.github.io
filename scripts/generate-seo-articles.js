@@ -271,12 +271,12 @@ function articleTemplate(article, htmlContent, navigation = {}) {
   <link rel="alternate" type="application/rss+xml" title="文鳐夜飞 RSS" href="https://wenyaoyefei.com/rss.xml">
   ${relLinks}
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-  <script src="../js/theme.js?v=7" defer></script>
+  <script src="../js/theme.js?v=6" defer></script>
   <link rel="icon" type="image/jpeg" href="../avatar.jpg">
   <link rel="stylesheet" href="../css/site.css?v=3">
   <link rel="stylesheet" href="../css/article.css?v=1">
   <link rel="stylesheet" href="../css/elevated-design.css?v=22">
-  <link rel="stylesheet" href="../css/blue-hour-theme.css?v=5">
+  <link rel="stylesheet" href="../css/blue-hour-theme.css?v=3">
 </head>
 <body>
   <nav class="top-nav">
