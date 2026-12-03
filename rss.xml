@@ -5,8 +5,40 @@
     <link>https://wenyaoyefei.com/</link>
     <description>文鳐夜飞的原创文章与实践笔记，关注一人公司、FDE 企业 AI 落地、软件出海、AI 商业化与自我成长。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 01 Mar 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 16:00:00 GMT</lastBuildDate>
     <atom:link href="https://wenyaoyefei.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>我怀念那个相信明天的六十年代</title>
+      <link>https://wenyaoyefei.com/posts/wx-31dca07fef2b.html</link>
+      <guid isPermaLink="true">https://wenyaoyefei.com/posts/wx-31dca07fef2b.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <description>从马世芳、张铁志的文字出发，重访六十年代音乐中的热望、孤独与愤怒，我怀念那个相信明天的年代。</description>
+      <category>随笔</category>
+    </item>
+    <item>
+      <title>FDE是AI时代的gatekeeper</title>
+      <link>https://wenyaoyefei.com/posts/wx-459d485863e5.html</link>
+      <guid isPermaLink="true">https://wenyaoyefei.com/posts/wx-459d485863e5.html</guid>
+      <pubDate>Tue, 04 Aug 2026 16:00:00 GMT</pubDate>
+      <description>上世纪七十年代，MIT学者 Thomas Allen 在研究研发组织的沟通网络时发现：人与人之间的物理距离，会</description>
+      <category>一人公司</category>
+    </item>
+    <item>
+      <title>间隔年：我还年轻，我渴望上路-《渡人渡己》专题整理</title>
+      <link>https://wenyaoyefei.com/posts/wx-60aaae45f1fc.html</link>
+      <guid isPermaLink="true">https://wenyaoyefei.com/posts/wx-60aaae45f1fc.html</guid>
+      <pubDate>Sun, 26 Apr 2026 16:00:00 GMT</pubDate>
+      <description>根据《投资悟道，渡人渡己》专题节目整理了一篇间隔年的文章，金冰先生是非常有智慧的老师，也是我长期关注的博主，他的内容涵盖了教育、投资、人生，这篇文章来自于金先生专题节目之一，整理此文的过程中，从文中网友身上仿佛也看到了曾经在路上的自己，耳边不停地想起来自美国六十年代的那句话 永远</description>
+      <category>自我成长</category>
+    </item>
+    <item>
+      <title>OPC时代，《make》序言和想法的读后感</title>
+      <link>https://wenyaoyefei.com/posts/wx-f51eb11032fe.html</link>
+      <guid isPermaLink="true">https://wenyaoyefei.com/posts/wx-f51eb11032fe.html</guid>
+      <pubDate>Wed, 22 Apr 2026 16:00:00 GMT</pubDate>
+      <description>读完《make》的序言和第一章想法，结合当下的AI时代，我谈一谈自己的读后感，分为以下四个部分阐述</description>
+      <category>一人公司</category>
+    </item>
     <item>
       <title>一人公司大神Peter Levels《MAKE》（06）：记录并分享你的想法</title>
       <link>https://wenyaoyefei.com/posts/011.html</link>
@@ -60,6 +92,14 @@
       <description>《MAKE》实战指南摘要：涵盖从寻找想法、快速构建到发布、增长与变现的全流程核心方法论。</description>
       <category>一人公司</category>
       <category>MAKE</category>
+    </item>
+    <item>
+      <title>A股沪深两市交易手续费详解</title>
+      <link>https://wenyaoyefei.com/posts/wx-921eb28d41ba.html</link>
+      <guid isPermaLink="true">https://wenyaoyefei.com/posts/wx-921eb28d41ba.html</guid>
+      <pubDate>Tue, 24 Jun 2025 16:00:00 GMT</pubDate>
+      <description>A股沪深两市交易手续费详解佣金券商的佣金是指投资者在进行股票、债券等交易时，向券商支付的服务费用。</description>
+      <category>投资悟道</category>
     </item>
     <item>
       <title>AI时代，做一个野生知识分子</title>

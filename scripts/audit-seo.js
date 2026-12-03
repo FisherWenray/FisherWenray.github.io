@@ -88,7 +88,8 @@ if (/\/article\.html<\/loc>/.test(sitemap)) errors.push('sitemap.xml: legacy noi
 const articleIndex = fs.readFileSync(path.join(root, 'articles.html'), 'utf8');
 const staticCardBlock = articleIndex.match(/SEO_ARTICLE_CARDS_START -->([\s\S]*?)<!-- SEO_ARTICLE_CARDS_END/)?.[1] || '';
 const staticCards = (staticCardBlock.match(/<a\s+class=["']article-card["']/g) || []).length;
-if (staticCards !== 11) errors.push(`articles.html: expected 11 static article cards, found ${staticCards}`);
+const expectedCards = JSON.parse(fs.readFileSync(path.join(root, 'articles.json'), 'utf8')).articles.length;
+if (staticCards !== expectedCards) errors.push(`articles.html: expected ${expectedCards} static article cards, found ${staticCards}`);
 
 if (!fs.existsSync(path.join(root, 'llms.txt'))) errors.push('llms.txt: missing');
 if (!fs.existsSync(path.join(root, 'rss.xml'))) errors.push('rss.xml: missing');
