@@ -1,5 +1,14 @@
-﻿window.BILIBILI_VIDEOS_DATA = {
+window.BILIBILI_VIDEOS_DATA = {
   "videos": [
+    {
+      "title": "Gemini 4 还原《清明上河图》",
+      "bvid": "BV1ReU3zbEN1",
+      "summary": "Gemini 4 还原《清明上河图》",
+      "publishedAt": "2026-12-16",
+      "duration": "01:01",
+      "cover": "https://i1.hdslb.com/bfs/archive/ca26f700406af1a1034019793450651e4b9b964b.jpg@672w_378h_1c.webp",
+      "watchUrl": "https://www.bilibili.com/video/BV1ReU3zbEN1"
+    },
     {
       "title": "A股交易手续费全解析",
       "bvid": "BV1ct6CBsEAM",
