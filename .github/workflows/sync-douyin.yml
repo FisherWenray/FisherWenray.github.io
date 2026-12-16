@@ -23,8 +23,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      DOUYIN_OPEN_CLI_AUTH_DIR: ${{ runner.temp }}/douyin-auth
-      GNUPGHOME: ${{ runner.temp }}/gnupg
+      DOUYIN_OPEN_CLI_AUTH_DIR: /tmp/douyin-auth-${{ github.run_id }}
+      GNUPGHOME: /tmp/douyin-gnupg-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,8 +56,8 @@ jobs:
           set -euo pipefail
           test -n "$STATE_KEY"
           umask 077
-          mkdir -p "$RUNNER_TEMP/gnupg"
-          chmod 700 "$RUNNER_TEMP/gnupg"
+          mkdir -p "$GNUPGHOME"
+          chmod 700 "$GNUPGHOME"
           mkdir -p "$DOUYIN_OPEN_CLI_AUTH_DIR"
           printf '%s' "$STATE_KEY" > "$RUNNER_TEMP/state-key"
           gpg --batch --quiet --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/state-key" --decrypt .github/state/douyin-auth.tar.gpg > "$RUNNER_TEMP/auth.tar"
@@ -110,4 +110,4 @@ jobs:
         id: deployment
       - name: Clean up private temporary files
         if: always()
-        run: rm -rf "$RUNNER_TEMP/gnupg" "$DOUYIN_OPEN_CLI_AUTH_DIR" "$RUNNER_TEMP/state-key" "$RUNNER_TEMP/auth.tar" "$RUNNER_TEMP/new-auth.tar"
+        run: rm -rf "$GNUPGHOME" "$DOUYIN_OPEN_CLI_AUTH_DIR" "$RUNNER_TEMP/state-key" "$RUNNER_TEMP/auth.tar" "$RUNNER_TEMP/new-auth.tar"
