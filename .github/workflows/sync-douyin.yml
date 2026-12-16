@@ -69,6 +69,8 @@ jobs:
           import json, os
           from pathlib import Path
           for path in Path(os.environ['DOUYIN_OPEN_CLI_AUTH_DIR']).glob('*.json'):
+              if path.name.startswith('.'):
+                  continue
               data = json.loads(path.read_text())
               if 'access_token' in data:
                   data['token_expires_at'] = '2000-01-01T00:00:00Z'
@@ -83,7 +85,7 @@ jobs:
         if: always() && steps.restore.outcome == 'success'
         run: |
           set -euo pipefail
-          tar -cf "$RUNNER_TEMP/new-auth.tar" -C "$DOUYIN_OPEN_CLI_AUTH_DIR" .
+          tar --exclude='._*' -cf "$RUNNER_TEMP/new-auth.tar" -C "$DOUYIN_OPEN_CLI_AUTH_DIR" .
           gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/state-key" --symmetric --cipher-algo AES256 --output .github/state/douyin-auth.tar.gpg "$RUNNER_TEMP/new-auth.tar"
           git add videos.json js/videos-data.js images/video-covers/douyin-*.jpg .github/state/douyin-auth.tar.gpg
           if ! git diff --cached --quiet; then
