@@ -1,0 +1,113 @@
+name: Sync Douyin videos
+on:
+  workflow_dispatch:
+    inputs:
+      verify_refresh:
+        description: Verify token renewal before synchronization
+        type: boolean
+        default: false
+  schedule:
+    - cron: '23 */6 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: website-pages
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      DOUYIN_OPEN_CLI_AUTH_DIR: ${{ runner.temp }}/douyin-auth
+      GNUPGHOME: ${{ runner.temp }}/gnupg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official CLI with checksum verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli
+          archive=douyin-open-cli-1.0.12-linux-amd64.tar.gz
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location "$base/SHA256SUMS-1.0.12" -o SHA256SUMS
+          curl --fail --silent --show-error --location "$base/$archive" -o "$archive"
+          awk -v name="$archive" '$2 == name { print }' SHA256SUMS > selected-checksum
+          test "$(wc -l < selected-checksum)" -eq 1
+          sha256sum --check selected-checksum
+          echo 'a8b0ab5a509578f9fcf4fa7539afb4931a71bdec45dd77859fd4316bb6ca7cf1  douyin-open-cli-1.0.12-linux-amd64.tar.gz' | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/douyin-bin"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/douyin-bin" douyin-open-cli
+          chmod +x "$RUNNER_TEMP/douyin-bin/douyin-open-cli"
+      - name: Restore encrypted authorization
+        id: restore
+        env:
+          STATE_KEY: ${{ secrets.DOUYIN_STATE_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$STATE_KEY"
+          umask 077
+          mkdir -p "$RUNNER_TEMP/gnupg"
+          chmod 700 "$RUNNER_TEMP/gnupg"
+          mkdir -p "$DOUYIN_OPEN_CLI_AUTH_DIR"
+          printf '%s' "$STATE_KEY" > "$RUNNER_TEMP/state-key"
+          gpg --batch --quiet --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/state-key" --decrypt .github/state/douyin-auth.tar.gpg > "$RUNNER_TEMP/auth.tar"
+          tar -xf "$RUNNER_TEMP/auth.tar" -C "$DOUYIN_OPEN_CLI_AUTH_DIR"
+      - name: Verify renewal when requested
+        if: inputs.verify_refresh
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          for path in Path(os.environ['DOUYIN_OPEN_CLI_AUTH_DIR']).glob('*.json'):
+              data = json.loads(path.read_text())
+              if 'access_token' in data:
+                  data['token_expires_at'] = '2000-01-01T00:00:00Z'
+                  path.write_text(json.dumps(data))
+          print('Testing automatic renewal with an expired access-token timestamp')
+          PYTHON
+      - name: Sync authorized videos
+        id: sync
+        continue-on-error: true
+        run: python -B scripts/sync_douyin.py --cli "$RUNNER_TEMP/douyin-bin/douyin-open-cli"
+      - name: Persist refreshed authorization and video data
+        if: always() && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          tar -cf "$RUNNER_TEMP/new-auth.tar" -C "$DOUYIN_OPEN_CLI_AUTH_DIR" .
+          gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/state-key" --symmetric --cipher-algo AES256 --output .github/state/douyin-auth.tar.gpg "$RUNNER_TEMP/new-auth.tar"
+          git add videos.json js/videos-data.js images/video-covers/douyin-*.jpg .github/state/douyin-auth.tar.gpg
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync Douyin videos and encrypted authorization state'
+            git push origin HEAD:master
+          fi
+      - name: Require successful synchronization
+        if: steps.sync.outcome != 'success'
+        run: |
+          echo 'Douyin sync failed. Existing website data was preserved.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Prepare public website
+        run: |
+          mkdir "$RUNNER_TEMP/public-site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/public-site"
+          rm -rf "$RUNNER_TEMP/public-site/.github" "$RUNNER_TEMP/public-site/work"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/public-site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Clean up private temporary files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/gnupg" "$DOUYIN_OPEN_CLI_AUTH_DIR" "$RUNNER_TEMP/state-key" "$RUNNER_TEMP/auth.tar" "$RUNNER_TEMP/new-auth.tar"

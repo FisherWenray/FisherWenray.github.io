@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = '/Users/fisher/.local/bin/douyin-open-cli'
+CLI = 'douyin-open-cli'
 
 
 def fetch_videos(cli):

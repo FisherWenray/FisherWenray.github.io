@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/public-site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/public-site"
-          rm -rf "$RUNNER_TEMP/public-site/.github"
+          rm -rf "$RUNNER_TEMP/public-site/.github" "$RUNNER_TEMP/public-site/work"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
