@@ -76,7 +76,7 @@
         .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
         .video-card { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; border: 1px solid rgba(var(--primary-rgb), .18); background: linear-gradient(180deg, rgba(var(--primary-rgb), .08), rgba(var(--primary-rgb), .04)); box-shadow: 0 18px 42px rgba(15, 30, 52, .12); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
         .video-card:hover { transform: translateY(-6px); border-color: rgba(var(--primary-rgb), .34); box-shadow: 0 24px 52px rgba(15, 30, 52, .16); }
-        .video-cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #08111c; cursor: pointer; }
+        .video-cover { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #08111c; cursor: pointer; }
         .video-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
         .video-card:hover .video-cover img { transform: scale(1.04); }
         .video-overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 16px; background: linear-gradient(180deg, rgba(6,10,18,.08), rgba(6,10,18,.76)); }
@@ -201,7 +201,7 @@
     </div>
     <div class="footer"></div>
 
-    <script src="js/bilibili-videos-data.js"></script>
+    <script src="js/videos-data.js"></script>
     <script>
         (function () {
             var state = { videos: [] };
@@ -241,20 +241,20 @@
             }
 
             function findVideo(bvid) {
-                return state.videos.find(function (video) { return video.bvid === bvid; }) || null;
+                return state.videos.find(function (video) { return (video.id || video.bvid) === bvid; }) || null;
             }
 
             function cardHtml(video) {
-                return '<article class="video-card" data-bvid="' + escapeHtml(video.bvid) + '">'
-                    + '<div class="video-cover js-open-modal" data-bvid="' + escapeHtml(video.bvid) + '">'
+                return '<article class="video-card" data-bvid="' + escapeHtml(video.id || video.bvid) + '">'
+                    + '<a class="video-cover js-open-modal" href="' + escapeHtml(watchUrl(video)) + '" target="_blank" rel="noopener" aria-label="观看：' + escapeHtml(video.title) + '" data-bvid="' + escapeHtml(video.id || video.bvid) + '">'
                     + '<img src="' + escapeHtml(video.cover) + '" alt="' + escapeHtml(video.title) + '" width="672" height="378" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
                     + '<div class="video-overlay">'
-                    + '<span class="pill">' + escapeHtml(video.duration || '') + '</span>'
+                    + '<span class="pill">' + escapeHtml(video.duration || (video.platform === 'douyin' ? '抖音观看' : '')) + '</span>'
                     + '</div>'
-                    + '</div>'
+                    + '</a>'
                     + '<div class="video-body">'
                     + '<div class="video-meta">'
-                    + '<span class="platform-mark" aria-label="B&#31449;"><i class="fa-brands fa-bilibili"></i></span>'
+                    + (video.platform === 'douyin' ? '<span class="platform-mark" aria-label="抖音"><i class="fa-brands fa-tiktok"></i></span>' : '<span class="platform-mark" aria-label="B站"><i class="fa-brands fa-bilibili"></i></span>')
                     + '<span class="video-date"><i class="fas fa-calendar-days"></i><span>' + escapeHtml(video.publishedAt || '') + '</span></span>'
                     + '</div>'
                     + '<h3 class="video-title">' + escapeHtml(video.title) + '</h3>'
@@ -265,15 +265,15 @@
 
             function bindEvents() {
                 document.querySelectorAll('.js-open-modal').forEach(function (node) {
-                    node.addEventListener('click', function () {
+                    node.addEventListener('click', function (event) {
                         var video = findVideo(node.getAttribute('data-bvid'));
-                        if (video) openModal(video);
+                        if (video && video.platform !== 'douyin') { event.preventDefault(); openModal(video); }
                     });
                 });
             }
             function render() {
                 if (!state.videos.length) {
-                    refs.grid.innerHTML = '<div class="empty-state">暂时还没有可展示的视频数据。页面会优先读取 bilibili-videos.json，打不开时再回退到内置数据。</div>';
+                    refs.grid.innerHTML = '<div class="empty-state">暂时还没有可展示的视频数据。页面会优先读取 videos.json，打不开时再回退到内置数据。</div>';
                     refs.count.textContent = '0 条视频';
                     return;
                 }
@@ -288,7 +288,7 @@
                 var requestedBvid = params.get('video');
                 if (!requestedBvid) return;
                 var requestedVideo = findVideo(requestedBvid);
-                if (requestedVideo) openModal(requestedVideo);
+                if (requestedVideo && requestedVideo.platform !== 'douyin') openModal(requestedVideo);
             }
 
             function openModal(video) {
@@ -309,8 +309,8 @@
             }
 
             async function loadVideos() {
-                var fallback = window.BILIBILI_VIDEOS_DATA && Array.isArray(window.BILIBILI_VIDEOS_DATA.videos)
-                    ? window.BILIBILI_VIDEOS_DATA.videos
+                var fallback = window.VIDEOS_DATA && Array.isArray(window.VIDEOS_DATA.videos)
+                    ? window.VIDEOS_DATA.videos
                     : [];
 
                 if (window.location.protocol === 'file:') {
@@ -318,7 +318,7 @@
                 }
 
                 try {
-                    var response = await fetch('bilibili-videos.json', { cache: 'no-store' });
+                    var response = await fetch('videos.json', { cache: 'no-store' });
                     if (!response.ok) throw new Error('json load failed');
                     var payload = await response.json();
                     if (payload && Array.isArray(payload.videos) && payload.videos.length) {
