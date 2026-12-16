@@ -237,7 +237,7 @@
             }
 
             function embedUrl(video) {
-                return 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(video.bvid) + '&cid=' + encodeURIComponent(video.cid) + '&page=1&as_wide=1&high_quality=1&danmaku=0&autoplay=1';
+                return 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(video.bvid) + (video.cid ? '&cid=' + encodeURIComponent(video.cid) : '') + '&page=1&as_wide=1&high_quality=1&danmaku=0&autoplay=1';
             }
 
             function findVideo(bvid) {
@@ -247,7 +247,7 @@
             function cardHtml(video) {
                 return '<article class="video-card" data-bvid="' + escapeHtml(video.bvid) + '">'
                     + '<div class="video-cover js-open-modal" data-bvid="' + escapeHtml(video.bvid) + '">'
-                    + '<img src="' + escapeHtml(video.cover) + '" alt="' + escapeHtml(video.title) + '" width="672" height="378" loading="lazy" decoding="async">'
+                    + '<img src="' + escapeHtml(video.cover) + '" alt="' + escapeHtml(video.title) + '" width="672" height="378" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
                     + '<div class="video-overlay">'
                     + '<span class="pill">' + escapeHtml(video.duration || '') + '</span>'
                     + '</div>'

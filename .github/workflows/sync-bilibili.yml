@@ -1,0 +1,54 @@
+name: Sync Bilibili and deploy website
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: website-pages
+  cancel-in-progress: false
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sync public Bilibili uploads
+        id: sync
+        continue-on-error: true
+        run: python scripts/sync_bilibili.py
+      - name: Save updated video list
+        run: |
+          git add bilibili-videos.json js/bilibili-videos-data.js
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync public Bilibili uploads'
+            git push
+          fi
+      - name: Prepare public website
+        run: |
+          mkdir "$RUNNER_TEMP/public-site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/public-site"
+          rm -rf "$RUNNER_TEMP/public-site/.github"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/public-site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Report sync failure
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo 'Bilibili sync failed. Deployed the existing video list without deleting any videos.' >> "$GITHUB_STEP_SUMMARY"
+          exit 1
