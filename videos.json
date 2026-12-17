@@ -2,6 +2,16 @@
   "source": "douyin",
   "videos": [
     {
+      "id": "7720075009632341302",
+      "platform": "douyin",
+      "title": "AI简史：从下棋到对话",
+      "summary": "AI简史：从下棋到对话 电脑能赢国际象棋世界冠军，就能认出照片里的猫吗？从图灵的提问，到深蓝、深度学习和语言模型，用90秒回看人工智能走过的路。\n*#人工智能 #AI简史 #科技史 #AI科普",
+      "publishedAt": "2026-12-17",
+      "publishedTimestamp": 1797470039,
+      "watchUrl": "https://www.douyin.com/video/7720075009632341302",
+      "cover": "images/video-covers/douyin-7720075009632341302.jpg"
+    },
+    {
       "id": "7719526277065100587",
       "platform": "douyin",
       "title": "Gemini 4 还原《清明上河图》",
