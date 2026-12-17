@@ -227,6 +227,43 @@
             padding: clamp(16px, 3vw, 24px);
         }
 
+        .podcast-list-title,
+        .podcast-about h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 14px;
+        }
+
+        .podcast-about {
+            margin-top: 20px;
+        }
+
+        .podcast-about p {
+            font-size: 14px;
+            line-height: 1.85;
+            color: var(--ink-soft);
+            margin: 0 0 10px;
+        }
+
+        .podcast-about p:last-child {
+            margin-bottom: 0;
+        }
+
+        .podcast-about a,
+        .episode-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .podcast-about a {
+            color: var(--gold, #c5b358);
+        }
+
+        h3.episode-title {
+            margin: 0;
+        }
+
         .controls {
             display: grid;
             gap: 12px;
@@ -812,6 +849,7 @@
 
 
         <div class="podcast-shell">
+            <h2 class="podcast-list-title">全部节目</h2>
             <div class="controls">
                 <div class="search-box">
                     <input type="text" id="searchInput" placeholder="搜索节目或剧集...">
@@ -823,7 +861,7 @@
                 <div class="filter-tabs"></div>
             </div>
 
-            <div id="contentArea">
+            <div id="contentArea"><!--prerender:podcast-episodes-->
                 <div class="episodes-list">
                     <div class="episode-skeleton"
                         style="display: flex; align-items: center; gap: 18px; padding: 16px 20px; background: rgba(255,255,255,0.86); border-radius: var(--radius-md); border: 1px solid rgba(var(--primary-rgb), 0.2);">
@@ -864,9 +902,16 @@
                             style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(110deg, #e4e8ec 30%, #f0f2f4 50%, #e4e8ec 70%); background-size: 200% 100%; animation: skel-pulse 1.4s ease-in-out infinite; flex-shrink: 0;">
                         </div>
                     </div>
-                </div>
+                </div><!--/prerender:podcast-episodes-->
             </div>
         </div>
+
+        <section class="podcast-shell podcast-about" aria-labelledby="podcastAboutTitle">
+            <h2 id="podcastAboutTitle">关于「文鳐夜飞」播客</h2>
+            <p>「文鳐夜飞」播客是我的个人声音节目，记录关于技术、商业、个人成长与自由生活的思考。相比文字，播客用更接近谈话的方式，延伸文字之外的思考。</p>
+            <p>节目围绕一人公司（OPC）、AI 时代的个体成长、野生知识分子、密码朋克与 Web3、间隔年与通识教育等主题展开，既有由<a href="articles.html">博客文章</a>延展而来的单集，也有与嘉宾的深度对谈，可以与书籍<a href="books.html">《行思无界：从见天地到见自己》</a>对照收听。</p>
+            <p>节目在小宇宙、喜马拉雅、苹果播客同步更新，搜索“文鳐夜飞”即可订阅；也可以直接在本页在线收听全部剧集。更多视频与音乐作品见<a href="media.html">我的影音</a>。</p>
+        </section>
     </div>
 
     <div class="footer"></div>
@@ -896,6 +941,7 @@
 
                 // 加载苹果播客数据
                 const appleEpisodes = await loadApplePodcasts();
+                if (!appleEpisodes.length && document.querySelector('#contentArea [data-prerendered]')) return;
 
                 // 合并所有剧集
                 allEpisodes = [...appleEpisodes];
@@ -908,6 +954,7 @@
                 openRequestedEpisode();
             } catch (error) {
                 console.error('加载播客失败:', error);
+                if (document.querySelector('#contentArea [data-prerendered]')) return;
                 document.getElementById('contentArea').innerHTML = `
                     <div class="empty-state">
                         <i class="fas fa-exclamation-triangle"></i>

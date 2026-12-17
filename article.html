@@ -10,7 +10,7 @@
     <script>
         (function redirectLegacyArticle() {
             const id = new URLSearchParams(window.location.search).get('id');
-            if (/^\d{3}$/.test(id || '')) window.location.replace(`posts/${id}.html`);
+            if (/^(?:\d{3}|wx-[0-9a-f]{12})$/.test(id || '')) window.location.replace(`posts/${id}.html`);
         })();
     </script>
     <script>document.documentElement.setAttribute('data-theme', 'dark');</script>

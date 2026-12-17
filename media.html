@@ -157,7 +157,7 @@
                 <div><span class="media-section-kicker">01 / VIDEO</span><h2 id="videoTitle">视频</h2></div>
                 <a class="archive-link" href="video.html">查看更多 <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="video-grid" id="mediaVideoGrid"><div class="empty-media">正在加载视频...</div></div>
+            <div class="video-grid" id="mediaVideoGrid"><!--prerender:media-videos--><div class="empty-media">正在加载视频...</div><!--/prerender:media-videos--></div>
         </section>
 
         <section class="media-section" id="podcast" aria-labelledby="podcastTitle">
@@ -165,7 +165,7 @@
                 <div><span class="media-section-kicker">02 / PODCAST</span><h2 id="podcastTitle">播客</h2></div>
                 <a class="archive-link" href="podcast.html">查看更多 <i class="fas fa-arrow-right"></i></a>
             </div>
-            <div class="episodes-list" id="mediaPodcastGrid"><div class="empty-media">正在加载播客...</div></div>
+            <div class="episodes-list" id="mediaPodcastGrid"><!--prerender:media-podcasts--><div class="empty-media">正在加载播客...</div><!--/prerender:media-podcasts--></div>
         </section>
 
         <section class="media-section" id="music" aria-labelledby="musicTitle">
@@ -223,7 +223,7 @@
         function formatDate(dateText){if(!dateText)return '';const date=new Date(dateText);if(Number.isNaN(date.getTime()))return dateText;return date.getFullYear()+'年'+String(date.getMonth()+1).padStart(2,'0')+'月'+String(date.getDate()).padStart(2,'0')+'日'}
         function renderPodcastEpisodes(items){
             const grid=document.getElementById('mediaPodcastGrid'); const data=(Array.isArray(items)?items:[]).slice(0,3);
-            if(!data.length){grid.innerHTML='<div class="empty-media">暂时没有可展示的播客节目。</div>';return}
+            if(!data.length){if(grid.querySelector('[data-prerendered]'))return;grid.innerHTML='<div class="empty-media">暂时没有可展示的播客节目。</div>';return}
             grid.innerHTML=data.map((ep,index)=>'<article class="episode-item" id="mediaEpisode-'+index+'" data-podcast-index="'+index+'"><div class="episode-mini" role="button" tabindex="0"><img src="'+escapeMediaText(String(ep.coverUrl||'images/article-placeholder.svg').replace('/600x600bb.', '/180x180bb.'))+'" class="episode-cover" alt="封面" width="180" height="180" loading="lazy" decoding="async" onerror="this.src=\'images/article-placeholder.svg\'"><div class="episode-info"><div class="episode-title">'+escapeMediaText(ep.title||'未知标题')+'</div><div class="episode-meta"><span>'+escapeMediaText(formatDate(ep.date))+'</span><span>•</span><span>'+escapeMediaText(ep.duration||'')+'</span></div></div><div class="play-btn-icon" aria-hidden="true"><i class="fas fa-play"></i></div></div><div class="episode-inline-player" id="mediaInlinePlayer-'+index+'"><div class="inline-progress"><div class="inline-progress-bar" id="mediaProgressBar-'+index+'" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="inline-progress-fill" id="mediaProgressFill-'+index+'" style="width:0%"></div></div><button class="speed-btn" type="button" data-podcast-speed="'+index+'">1x</button><span class="inline-time" id="mediaTimeDisplay-'+index+'">0:00 / 0:00</span></div></div></article>').join('');
             setupMediaPodcastPlayer(grid,data);
         }

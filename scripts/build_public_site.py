@@ -1,0 +1,248 @@
+"""Build the public site from a disposable export of the repository.
+
+Steps, in order:
+1. prune     - drop internal docs, scripts and clutter that must not be served.
+2. prerender - write the video and podcast lists into the HTML so crawlers that
+               do not run JavaScript (Baidu, Sogou, 360, Toutiao) still see them.
+               The pages' own scripts keep re-rendering the same markup in browsers.
+3. optimize  - existing asset versioning and responsive images.
+
+Usage: python -B scripts/build_public_site.py <export-dir>
+"""
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import urllib.request
+
+REPO = Path(__file__).resolve().parents[1]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from scripts.optimize_site import optimize  # noqa: E402
+
+# Never served: repository tooling, working notes and editor clutter.
+PRIVATE_DIRS = ('.github', 'work', 'docs', 'scripts', 'tmp-html-shots')
+PRIVATE_FILES = (
+    '.gitattributes', '.gitignore', 'seo-guide.html', 'update_menu.js',
+    'wechat_theme.css', '剪贴板文本.txt',
+)
+PRIVATE_PATTERNS = (
+    '*.md', '*.py', '*.pyc', '*.ps1', '*.code-workspace', '.DS_Store', '._*',
+    '.codex-*', '微光标榜*.html',
+)
+
+PODCAST_ID = '1825759955'
+PODCAST_LOOKUP = (f'https://itunes.apple.com/lookup?id={PODCAST_ID}&country=CN'
+                  '&media=podcast&entity=podcastEpisode&limit=200')
+PODCAST_FALLBACK_URL = f'https://podcasts.apple.com/cn/podcast/id{PODCAST_ID}'
+
+
+def ensure_export(root):
+    if (root / '.git').exists() or root == REPO:
+        raise ValueError('Pass a separate export directory, never the working tree')
+
+
+def prune(root):
+    removed = []
+    for name in PRIVATE_DIRS:
+        path = root / name
+        if path.is_dir():
+            shutil.rmtree(path)
+            removed.append(name + '/')
+    for name in PRIVATE_FILES:
+        path = root / name
+        if path.is_file():
+            path.unlink()
+            removed.append(name)
+    for pattern in PRIVATE_PATTERNS:
+        for path in sorted(root.rglob(pattern)):
+            if path.is_file():
+                removed.append(path.relative_to(root).as_posix())
+                path.unlink()
+    print(f'Pruned {len(removed)} private paths.')
+    return removed
+
+
+def esc(value):
+    return html.escape(str(value or ''), quote=True)
+
+
+def truncate(text, limit):
+    text = str(text or '')
+    return text[:limit - 1] + '…' if len(text) > limit else text
+
+
+def fill(page, name, markup):
+    """Replace the content between <!--prerender:name--> markers; keep markers."""
+    pattern = re.compile(rf'(<!--prerender:{name}-->).*?(<!--/prerender:{name}-->)', re.S)
+    if not pattern.search(page):
+        raise ValueError(f'Missing prerender marker: {name}')
+    return pattern.sub(lambda m: m[1] + markup + m[2], page, count=1)
+
+
+def load_videos(root, name):
+    path = root / name
+    if not path.is_file():
+        return []
+    data = json.loads(path.read_text(encoding='utf-8'))
+    videos = data if isinstance(data, list) else data.get('videos', [])
+    return [video for video in videos if isinstance(video, dict)]
+
+
+def watch_url(video):
+    return video.get('watchUrl') or f"https://www.bilibili.com/video/{video.get('bvid', '')}"
+
+
+# Mirrors cardHtml() in video.html.
+def video_card(video):
+    key = esc(video.get('id') or video.get('bvid'))
+    title = esc(video.get('title'))
+    return (f'<article class="video-card" data-bvid="{key}">'
+            f'<a class="video-cover js-open-modal" href="{esc(watch_url(video))}" target="_blank" rel="noopener" '
+            f'aria-label="观看：{title}" data-bvid="{key}">'
+            f'<img src="{esc(video.get("cover"))}" alt="{title}" width="672" height="378" loading="lazy" '
+            'decoding="async" referrerpolicy="no-referrer">'
+            '<div class="video-overlay"></div></a>'
+            '<div class="video-body"><div class="video-meta">'
+            f'<span class="video-date"><i class="fas fa-calendar-days"></i><span>{esc(video.get("publishedAt"))}</span></span>'
+            f'</div><h3 class="video-title">{title}</h3>'
+            f'<p class="video-summary">{esc(truncate(video.get("summary"), 120))}</p>'
+            '</div></article>')
+
+
+# Mirrors renderMediaVideos() in media.html.
+def media_video_card(video, index):
+    first = index == 0
+    return (f'<a class="video-card" href="{esc(watch_url(video))}" target="_blank" rel="noopener">'
+            f'<div class="video-cover"><img src="{esc(video.get("cover"))}" alt="" width="672" height="378" '
+            f'loading="{"eager" if first else "lazy"}" decoding="async"{" fetchpriority=\"high\"" if first else ""}>'
+            f'<div class="video-overlay"><span class="pill">{esc(video.get("duration"))}</span></div></div>'
+            '<div class="video-body"><div class="video-meta">'
+            '<span class="platform-mark" aria-label="B站"><i class="fa-brands fa-bilibili"></i></span>'
+            f'<span class="video-date"><i class="fas fa-calendar-days"></i><span>{esc(video.get("publishedAt"))}</span></span>'
+            f'</div><h3 class="video-title">{esc(video.get("title") or "未命名")}</h3>'
+            f'<p class="video-summary">{esc(truncate(video.get("summary"), 120))}</p>'
+            '</div></a>')
+
+
+def fetch_podcast_episodes(timeout=20):
+    request = urllib.request.Request(PODCAST_LOOKUP, headers={'User-Agent': 'wenyaoyefei.com build'})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        data = json.loads(response.read().decode('utf-8'))
+    results = data.get('results') or []
+    cover = (results[0].get('artworkUrl100') or '') if results else ''
+    episodes = []
+    for item in results[1:]:
+        seconds = round((item.get('trackTimeMillis') or 0) / 1000)
+        episodes.append({
+            'title': item.get('trackName') or '未知标题',
+            'description': item.get('description') or '',
+            'date': (item.get('releaseDate') or '')[:10],
+            'duration': format_duration(seconds),
+            'cover': item.get('artworkUrl100') or cover,
+            'url': item.get('trackViewUrl') or PODCAST_FALLBACK_URL,
+        })
+    return sorted(episodes, key=lambda ep: ep['date'], reverse=True)
+
+
+def format_duration(seconds):
+    if not seconds:
+        return '未知'
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    return f'{hours}:{minutes:02d}:{secs:02d}' if hours else f'{minutes}:{secs:02d}'
+
+
+def format_date(text):
+    match = re.match(r'(\d{4})-(\d{2})-(\d{2})', text or '')
+    return f'{match[1]}年{int(match[2])}月{int(match[3])}日' if match else esc(text)
+
+
+def format_date_padded(text):
+    match = re.match(r'(\d{4})-(\d{2})-(\d{2})', text or '')
+    return f'{match[1]}年{match[2]}月{match[3]}日' if match else esc(text)
+
+
+def cover_url(url, size):
+    return esc((url or 'images/article-placeholder.svg').replace('100x100', size))
+
+
+# Mirrors renderEpisodes() in podcast.html; static copies carry data-prerendered.
+def podcast_item(ep, index):
+    return (f'<div class="episode-item" id="episode-{index}" data-prerendered>'
+            '<div class="episode-mini">'
+            f'<img src="{cover_url(ep["cover"], "200x200")}" class="episode-cover" alt="{esc(ep["title"])}" '
+            'width="180" height="180" loading="lazy" decoding="async">'
+            f'<div class="episode-info"><h3 class="episode-title"><a href="{esc(ep["url"])}" target="_blank" rel="noopener">'
+            f'{esc(ep["title"])}</a></h3>'
+            f'<div class="episode-meta"><span>{format_date(ep["date"])}</span><span>•</span><span>{esc(ep["duration"])}</span></div>'
+            '</div><div class="play-btn-icon" aria-hidden="true"><i class="fas fa-play"></i></div></div>'
+            f'<div class="episode-details"><p class="episode-description">{esc(truncate(ep["description"], 220))}</p></div>'
+            '</div>')
+
+
+# Mirrors renderPodcastEpisodes() in media.html.
+def media_podcast_item(ep, index):
+    return (f'<article class="episode-item" id="mediaEpisode-{index}" data-prerendered>'
+            '<div class="episode-mini">'
+            f'<img src="{cover_url(ep["cover"], "180x180")}" class="episode-cover" alt="{esc(ep["title"])}" '
+            'width="180" height="180" loading="lazy" decoding="async">'
+            f'<div class="episode-info"><div class="episode-title">{esc(ep["title"])}</div>'
+            f'<div class="episode-meta"><span>{format_date_padded(ep["date"])}</span><span>•</span><span>{esc(ep["duration"])}</span></div>'
+            '</div><div class="play-btn-icon" aria-hidden="true"><i class="fas fa-play"></i></div></div>'
+            '</article>')
+
+
+def update(path, edits):
+    if not path.is_file():
+        return
+    page = path.read_text(encoding='utf-8')
+    for name, markup in edits:
+        page = fill(page, name, markup)
+    path.write_text(page, encoding='utf-8')
+
+
+def prerender(root, episodes_loader=fetch_podcast_episodes):
+    douyin = load_videos(root, 'videos.json')
+    if douyin:
+        update(root / 'video.html', [
+            ('video-grid', ''.join(video_card(video) for video in douyin)),
+            ('video-count', f'{len(douyin)} 条视频'),
+        ])
+
+    bilibili = load_videos(root, 'bilibili-videos.json')[:3]
+    bilibili.sort(key=lambda video: str(video.get('publishedAt') or ''), reverse=True)
+    if bilibili:
+        update(root / 'media.html', [
+            ('media-videos', ''.join(media_video_card(v, i) for i, v in enumerate(bilibili))),
+        ])
+
+    try:
+        episodes = episodes_loader()
+    except Exception as error:  # Network trouble must never block a deploy.
+        print(f'Podcast prerender skipped: {error}')
+        episodes = []
+    if episodes:
+        update(root / 'podcast.html', [
+            ('podcast-episodes', '<div class="episodes-list">'
+             + ''.join(podcast_item(ep, i) for i, ep in enumerate(episodes)) + '</div>'),
+        ])
+        update(root / 'media.html', [
+            ('media-podcasts', ''.join(media_podcast_item(ep, i) for i, ep in enumerate(episodes[:3]))),
+        ])
+    print(f'Prerendered {len(douyin)} videos, {len(bilibili)} media videos, {len(episodes)} podcast episodes.')
+
+
+def build(root, episodes_loader=fetch_podcast_episodes):
+    root = Path(root).resolve()
+    ensure_export(root)
+    prune(root)
+    prerender(root, episodes_loader)
+    optimize(root)
+
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]))

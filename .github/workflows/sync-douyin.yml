@@ -104,10 +104,10 @@ jobs:
           mkdir "$RUNNER_TEMP/public-site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/public-site"
           rm -rf "$RUNNER_TEMP/public-site/.github" "$RUNNER_TEMP/public-site/work"
-      - name: Optimize exported pages
+      - name: Build public pages
         run: |
           python -m pip install --only-binary=:all: Pillow==11.3.0
-          python -B scripts/optimize_site.py "$RUNNER_TEMP/public-site"
+          python -B scripts/build_public_site.py "$RUNNER_TEMP/public-site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

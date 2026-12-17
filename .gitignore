@@ -1,2 +1,13 @@
 # WorkBuddy project data (memory, skills)
 .workbuddy/
+
+# OS and editor clutter
+.DS_Store
+._*
+Thumbs.db
+
+# Local scratch output
+tmp-html-shots/
+__pycache__/
+*.pyc
+剪贴板文本.txt

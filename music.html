@@ -507,6 +507,40 @@
             margin-top: 10px;
         }
 
+        .music-about {
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .music-about h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 2px;
+        }
+
+        .music-about p {
+            font-size: 14px;
+            line-height: 1.85;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        .music-about a {
+            color: var(--gold, #c5b358);
+            text-decoration: none;
+        }
+
+        .song-lyrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            gap: 16px 24px;
+        }
+
+        .song-lyrics p {
+            line-height: 2;
+        }
+
         @keyframes skeleton-pulse {
             0% {
                 background-position: 200% 0;
@@ -783,20 +817,12 @@
         <div class="music-card">
             <!-- 迷你播放器（默认显示） -->
             <div id="miniPlayer" class="mini-player">
-                <div style="display: flex; align-items: center; gap: 18px; width: 100%;">
-                    <div
-                        style="width: 72px; height: 72px; border-radius: 10px; background: linear-gradient(110deg, #e8ecf0 30%, #f4f6f8 50%, #e8ecf0 70%); background-size: 200% 100%; animation: skeleton-pulse 1.4s ease-in-out infinite; flex-shrink: 0;">
-                    </div>
-                    <div style="flex: 1;">
-                        <div
-                            style="height: 17px; border-radius: 8px; background: linear-gradient(110deg, #e8ecf0 30%, #f4f6f8 50%, #e8ecf0 70%); background-size: 200% 100%; animation: skeleton-pulse 1.4s ease-in-out infinite; width: 70%; margin-bottom: 10px;">
-                        </div>
-                        <div
-                            style="height: 14px; border-radius: 7px; background: linear-gradient(110deg, #e8ecf0 30%, #f4f6f8 50%, #e8ecf0 70%); background-size: 200% 100%; animation: skeleton-pulse 1.4s ease-in-out infinite; width: 40%;">
-                        </div>
-                    </div>
+                <img src="images/haikuo-yuxiang-netease.webp" class="mini-cover" alt="《海阔余响》封面" width="512" height="512" decoding="async">
+                <div class="mini-info">
+                    <div class="mini-title">海阔余响</div>
+                    <div class="mini-artist">文鳐夜飞</div>
                 </div>
-                <button class="mini-play-btn" style="flex-shrink: 0;">
+                <button class="mini-play-btn" style="flex-shrink: 0;" aria-label="播放海阔余响">
                     <svg viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
                     </svg>
@@ -816,6 +842,24 @@
                 </p>
             </div>
         </div>
+
+        <section class="music-card music-about" aria-labelledby="songAboutTitle">
+            <h2 id="songAboutTitle">关于《海阔余响》</h2>
+            <p>《海阔余响》是文鳐夜飞的原创歌曲，也是一首写给黄家驹与 Beyond 的致敬之作。歌词把《冷雨夜》《情人》《岁月无声》《长城》《光辉岁月》《旧日的足迹》《灰色轨迹》《海阔天空》等 Beyond 经典作品的意象编织在一起，从冷雨夜里的回忆、长城与烽火台上的历史回响，写到异乡大地上铭记的理想，以及“前路莫要再犹豫”的决心。</p>
+            <p>如果你也是听着 Beyond 长大的人，欢迎读一读我写黄家驹的文章<a href="posts/005.html">《怀念黄家驹：何日君再来》</a>。歌曲已在网易云音乐、汽水音乐上线，在主流音乐平台搜索歌手“文鳐夜飞”即可收听，也可以直接在本页在线播放。更多视频与播客见<a href="media.html">我的影音</a>。</p>
+        </section>
+
+        <section class="music-card music-about" aria-labelledby="songLyricsTitle">
+            <h2 id="songLyricsTitle">《海阔余响》歌词</h2>
+            <div class="song-lyrics">
+                <p>冷雨夜里情人泪滴<br>岁月无声年年恨意<br>长城万里塞外风起<br>百年繁华一朝尽矣</p>
+                <p>重温光辉岁月痕迹<br>旧日足迹灰色轨迹<br>慈母叮咛温暖心底<br>朝朝空虚思念难息</p>
+                <p>异乡大地理想铭记<br>前路莫要再犹豫<br>赢得那海阔天空<br>凭栏眺望忆家驹</p>
+                <p>冷雨夜里打湿回忆<br>时光流逝难掩叹息<br>烽火台上往事历历<br>千年故事随风远去</p>
+                <p>重温光辉岁月痕迹<br>旧日足迹灰色轨迹<br>慈母叮咛温暖心底<br>朝朝空虚思念难息</p>
+                <p>异乡大地理想铭记<br>前路莫要再犹豫<br>赢得那海阔天空<br>凭栏眺望忆家驹</p>
+            </div>
+        </section>
     </div>
 
     <div class="footer"></div>
