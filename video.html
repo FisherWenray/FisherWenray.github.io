@@ -307,7 +307,7 @@
                     ? window.VIDEOS_DATA.videos
                     : [];
 
-                if (window.location.protocol === 'file:') {
+                if (fallback.length || window.location.protocol === 'file:') {
                     return fallback;
                 }
 

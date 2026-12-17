@@ -209,7 +209,7 @@
             <h2 id="aboutCommunityModalTitle">加入知识星球</h2>
             <span class="about-community-price">299 元 / 年</span>
             <p>使用微信扫码，进入知识星球查看详情并加入</p>
-            <div class="about-community-qr"><img src="images/zsxq-qr.png" alt="知识星球加入二维码" width="1125" height="1246"></div>
+            <div class="about-community-qr"><img data-src="images/zsxq-qr.png" decoding="async" alt="知识星球加入二维码" width="1125" height="1246"></div>
             <a class="about-community-link" href="https://wx.zsxq.com/group/51114215158484" target="_blank" rel="noopener noreferrer">无法扫码？直接打开 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         </div>
     </div>
@@ -227,6 +227,8 @@
         function openAboutCommunityModal() {
             const modal = document.getElementById('aboutCommunityModal');
             if (!modal) return;
+            const qr = modal.querySelector('img[data-src]');
+            if (qr && !qr.hasAttribute('src')) qr.src = qr.dataset.src;
             aboutCommunityTrigger = document.activeElement;
             modal.classList.add('is-open');
             modal.setAttribute('aria-hidden', 'false');

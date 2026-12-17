@@ -45,7 +45,7 @@
     <link rel="dns-prefetch" href="https://p3.music.126.net">
     <link rel="dns-prefetch" href="https://m801.music.126.net">
     <!-- 引入 APlayer -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'">
     <script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js" defer></script>
 
     <style>
@@ -903,6 +903,10 @@
                 isExpanded = true;
                 const expandedPlayer = document.getElementById('expandedPlayer');
                 expandedPlayer.className = 'custom-player expanded';
+                if (expandedPlayer.querySelector('#progressBar')) {
+                    updateProgress();
+                    return;
+                }
                 expandedPlayer.innerHTML = `
                     <div class="player-progress">
                         <div class="progress-bar-wrapper" id="progressBar">
@@ -918,48 +922,29 @@
 
                     <div class="player-lyrics">
                         <div class="lyrics-container" id="lyricsContainer">
-                            ${currentLrc.length > 0
-                        ? currentLrc.map((line, index) => `<div class="lyrics-line" data-index="${index}">${line.text}</div>`).join('')
-                        : '<div class="lyrics-empty">暂无歌词</div>'
-                    }
+                            <div class="lyrics-empty">暂无歌词</div>
                         </div>
                     </div>
                 `;
 
-                if (ap) {
-                    document.getElementById('totalTime').textContent = formatTime(ap.audio.duration || 0);
-                    document.getElementById('progressBar').addEventListener('click', seekTo);
+                document.getElementById('progressBar').addEventListener('click', seekTo);
+                renderLyrics();
+                updateProgress();
+            }
 
-                    // 使用事件驱动更新播放状态
-                    ap.on('play', function () {
-                        isPlaying = true;
-                        updatePlayButton();
-                    });
-
-                    ap.on('pause', function () {
-                        isPlaying = false;
-                        updatePlayButton();
-                    });
-
-                    ap.on('timeupdate', function () {
-                        if (!isExpanded) return;
-                        const progressFill = document.getElementById('progressFill');
-                        const currentTimeEl = document.getElementById('currentTime');
-                        if (progressFill && currentTimeEl) {
-                            const percent = (ap.audio.currentTime / ap.audio.duration) * 100;
-                            progressFill.style.width = percent + '%';
-                            currentTimeEl.textContent = formatTime(ap.audio.currentTime);
-                            updateLyrics(ap.audio.currentTime);
-                        }
-                    });
-
-                    ap.on('ended', function () {
-                        isPlaying = false;
-                        updatePlayButton();
-                    });
+            function updateProgress() {
+                if (!isExpanded || !ap) return;
+                const { currentTime, duration } = ap.audio;
+                if (Number.isFinite(duration) && duration > 0) {
+                    document.getElementById('progressFill').style.width = (currentTime / duration * 100) + '%';
+                    const total = document.getElementById('totalTime');
+                    const label = formatTime(duration);
+                    if (total.textContent !== label) total.textContent = label;
                 }
-
-                updatePlayButton();
+                const current = document.getElementById('currentTime');
+                const time = formatTime(currentTime);
+                if (current.textContent !== time) current.textContent = time;
+                updateLyrics(currentTime);
             }
 
             function collapsePlayer() {
@@ -1005,31 +990,45 @@
                 ap.seek(ap.audio.duration * percent);
             }
 
-            function updateLyrics(currentTime) {
-                if (currentLrc.length === 0 || !isExpanded) return;
-
-                let activeIndex = 0;
-                for (let i = 0; i < currentLrc.length; i++) {
-                    if (currentTime >= currentLrc[i].time) {
-                        activeIndex = i;
-                    }
+            async function loadLyrics(url) {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 5000);
+                try {
+                    const response = await fetch(url, { signal: controller.signal });
+                    if (!response.ok) return;
+                    currentLrc = parseLrc(await response.text());
+                    renderLyrics();
+                    updateProgress();
+                } catch (error) {
+                    console.warn('歌词加载失败:', error);
+                } finally {
+                    clearTimeout(timeout);
                 }
+            }
 
+            function renderLyrics() {
                 const container = document.getElementById('lyricsContainer');
-                if (!container) return;
+                if (!container || !currentLrc.length) return;
+                container.replaceChildren(...currentLrc.map((line, index) => {
+                    const node = document.createElement('div');
+                    node.className = 'lyrics-line';
+                    node.dataset.index = index;
+                    node.textContent = line.text;
+                    return node;
+                }));
+            }
 
-                const lines = currentLrc.map((line, index) =>
-                    `<div class="lyrics-line ${index === activeIndex ? 'active' : ''}" data-index="${index}">${line.text}</div>`
-                ).join('');
-                container.innerHTML = lines;
-
-                const activeLine = container.querySelector('.lyrics-line.active');
-                if (activeLine) {
-                    const containerHeight = container.parentElement.offsetHeight;
-                    const lineTop = activeLine.offsetTop;
-                    const lineHeight = activeLine.offsetHeight;
-                    container.style.transform = `translateY(${containerHeight / 2 - lineTop - lineHeight / 2}px)`;
-                }
+            function updateLyrics(currentTime) {
+                if (!currentLrc.length || !isExpanded) return;
+                let index = 0;
+                while (index + 1 < currentLrc.length && currentLrc[index + 1].time <= currentTime) index++;
+                const container = document.getElementById('lyricsContainer');
+                const line = container.children[index];
+                if (line.classList.contains('active')) return;
+                container.querySelector('.active')?.classList.remove('active');
+                line.classList.add('active');
+                const offset = (container.parentElement.offsetHeight - line.offsetHeight) / 2 - line.offsetTop;
+                container.style.transform = `translateY(${offset}px)`;
             }
 
             // 默认歌曲数据（当 API 不可用时的备选）
@@ -1078,23 +1077,7 @@
                 renderMiniPlayer(song);
                 document.getElementById('musicHint').innerHTML = '<i class="fas fa-music"></i> 点击播放按钮展开播放器';
 
-                // 异步加载歌词（不阻塞播放器渲染）
-                let lrcText = '';
-                if (song.lrc) {
-                    try {
-                        const lrcController = new AbortController();
-                        const lrcTimeout = setTimeout(() => lrcController.abort(), 5000);
-                        const lrcResponse = await fetch(song.lrc, { signal: lrcController.signal });
-                        clearTimeout(lrcTimeout);
-                        if (lrcResponse.ok) {
-                            lrcText = await lrcResponse.text();
-                        }
-                    } catch (e) {
-                        console.warn('歌词加载失败:', e);
-                        lrcText = '';
-                    }
-                }
-                currentLrc = parseLrc(lrcText);
+                if (song.lrc) loadLyrics(song.lrc);
 
                 // 构建音频 URL 列表（优先使用直接链接）
                 const directUrl = `https://music.163.com/song/media/outer/url?id=${SONG_ID}.mp3`;
@@ -1119,6 +1102,13 @@
                         lrc: ''
                     }]
                 });
+
+                // Bind once per player, even after repeated expand/collapse cycles.
+                ap.on('play', () => { isPlaying = true; updatePlayButton(); });
+                ap.on('pause', () => { isPlaying = false; updatePlayButton(); });
+                ap.on('ended', () => { isPlaying = false; updatePlayButton(); });
+                ap.on('timeupdate', updateProgress);
+                ap.on('loadedmetadata', updateProgress);
 
                 let audioReady = false;
 

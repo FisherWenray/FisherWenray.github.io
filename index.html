@@ -2925,7 +2925,7 @@
                                 class="social-link zhihu" title="知乎" data-umami-event="social_link_click"
                                 data-umami-props='{"platform":"zhihu"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-zhihu.jpg" alt="知乎二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-zhihu.jpg" alt="知乎二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>知乎</span>
                             </a>
@@ -2933,14 +2933,14 @@
                                 target="_blank" rel="noopener" class="social-link toutiao" title="今日头条"
                                 data-umami-event="social_link_click" data-umami-props='{"platform":"toutiao"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-toutiao.jpg" alt="今日头条二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-toutiao.jpg" alt="今日头条二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>头条</span>
                             </a>
                             <a href="https://author.baidu.com/home?context=%7B%22uk%22%3A%22irqf6e2aOib6uzrlSglpJw%22%7D" target="_blank" rel="noopener" class="social-link baijia"
                                 title="百度百家" data-umami-event="social_link_click" data-umami-props='{"platform":"baijiahao"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-baijiahao.jpg" alt="百家号二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-baijiahao.jpg" alt="百家号二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>百度百家</span>
                             </a>
@@ -2948,14 +2948,14 @@
                                 target="_blank" rel="noopener" class="social-link xhs" title="小红书"
                                 data-umami-event="social_link_click" data-umami-props='{"platform":"xiaohongshu"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-xhs.jpg" alt="小红书二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-xhs.jpg" alt="小红书二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>小红书</span>
                             </a>
                             <a href="https://x.com/wenyaoyefei" target="_blank" rel="noopener" class="social-link x"
                                 title="X (Twitter)" data-umami-event="social_link_click" data-umami-props='{"platform":"x"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-x.jpg" alt="X(Twitter)二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-x.jpg" alt="X(Twitter)二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>X</span>
                             </a>
@@ -2967,7 +2967,7 @@
                             <a href="https://weibo.com/u/7527763202" target="_blank" rel="noopener" class="social-link weibo"
                                 title="微博" data-umami-event="social_link_click" data-umami-props='{"platform":"weibo"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-weibo.jpg" alt="微博二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-weibo.jpg" alt="微博二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>微博</span>
                             </a>
@@ -2975,14 +2975,14 @@
                                 title="微信公众号" data-umami-event="social_link_click"
                                 data-umami-props='{"platform":"wechat_public_account"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-wechat.jpg" alt="微信公众号二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-wechat.jpg" alt="微信公众号二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>公众号</span>
                             </button>
                             <a href="https://web.okjike.com/u/a19b7684-014c-4bb7-a3c1-f43e5d7d3aca" target="_blank" rel="noopener" class="social-link jike"
                                 title="即刻" data-umami-event="social_link_click" data-umami-props='{"platform":"jike"}'>
                                 <span class="social-logo" aria-hidden="true">
-                                    <img src="images/social-jike.jpg" alt="即刻二维码" width="100" height="100" decoding="async">
+                                    <img fetchpriority="low" src="images/social-jike.jpg" alt="即刻二维码" width="100" height="100" decoding="async">
                                 </span>
                                 <span>即刻</span>
                             </a>
@@ -3189,55 +3189,8 @@
 
     <script src="js/umami-config.js"></script>
     <script src="js/analytics.js"></script>
-    <script src="js/bilibili-videos-data.js"></script>
+    <script src="js/bilibili-videos-data.js" defer></script>
     <script>
-        function escapeHTML(value) {
-            return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            }[char]));
-        }
-
-        async function renderLatestArticles() {
-            const list = document.getElementById('latestArticleList');
-            if (!list) return;
-
-            try {
-                const response = await fetch('articles.json');
-                if (!response.ok) return;
-
-                const data = await response.json();
-                const articles = (data.articles || [])
-                    .slice()
-                    .sort((a, b) => new Date(b.date) - new Date(a.date))
-                    .slice(0, 1);
-
-                if (!articles.length) return;
-
-                const articleCards = articles.map((article) => `
-                    <a class="product-card showcase-card" href="posts/${encodeURIComponent(article.id)}.html">
-                        <div class="product-info">
-                            <span class="home-content-label"><i class="fas fa-pen-nib"></i>LATEST / BLOG</span>
-                            <div class="showcase-meta">
-                                <span><i class="far fa-calendar"></i>${escapeHTML(article.date || '')}</span>
-                                <span><i class="fas fa-tag"></i>${escapeHTML(article.category || '文章')}</span>
-                            </div>
-                            <h3 class="product-name">${escapeHTML(article.title)}</h3>
-                            <p class="product-desc">${escapeHTML(article.description || '')}</p>
-                            <span class="home-content-action">阅读文章 <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </a>
-                `).join('');
-
-                list.innerHTML = articleCards;
-            } catch (error) {
-                console.warn('最新文章加载失败:', error);
-            }
-        }
-
         function renderLatestPodcast() {
             const card = document.getElementById('homeLatestPodcast');
             const title = document.getElementById('homeLatestPodcastTitle');
@@ -3289,7 +3242,7 @@
                 : [];
             let videos = fallbackVideos;
 
-            if (window.location.protocol !== 'file:') {
+            if (!videos.length && window.location.protocol !== 'file:') {
                 try {
                     const response = await fetch('bilibili-videos.json', { cache: 'no-store' });
                     if (response.ok) {
@@ -3414,8 +3367,7 @@
             }
         });
 
-        renderLatestArticles();
-        renderLatestVideo();
+        document.addEventListener('DOMContentLoaded', renderLatestVideo);
         renderLatestPodcast();
 
         const revealItems = document.querySelectorAll('.reveal');
@@ -3432,6 +3384,12 @@
         );
 
         revealItems.forEach((item) => observer.observe(item));
+
+        const fish = document.querySelector('.hero-flying-fish');
+        const fishObserver = new IntersectionObserver(([entry]) => {
+            fish.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+        });
+        fishObserver.observe(fish);
     </script>
 </body>
 

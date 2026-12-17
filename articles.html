@@ -985,10 +985,6 @@
             }
         }
 
-        function hasArticleCover(article) {
-            return Boolean(article.image && article.image !== 'images/article-placeholder.svg');
-        }
-
         function initializeArticles() {
             allArticles.sort((a, b) => new Date(b.date) - new Date(a.date));
             initializeFilters();
@@ -1025,68 +1021,16 @@
             });
             btn.classList.add('active');
 
-            const filtered = category === 'all'
-                ? allArticles
-                : allArticles.filter(article => article.category === category);
-
-            renderArticles(filtered);
-        }
-
-        function renderArticles(articles) {
+            // Reuse the generated cards, including their decoded images and click handlers.
             const grid = document.getElementById('articlesGrid');
-            const emptyState = document.getElementById('emptyState');
-
-            if (articles.length === 0) {
-                grid.style.display = 'none';
-                emptyState.style.display = 'block';
-                return;
+            let count = 0;
+            for (const card of grid.querySelectorAll('[data-article-id]')) {
+                const visible = category === 'all' || card.querySelector('.article-category').textContent === category;
+                card.style.display = visible ? '' : 'none';
+                if (visible) card.style.setProperty('--card-index', count++);
             }
-
-            grid.style.display = 'grid';
-            emptyState.style.display = 'none';
-
-            const latestId = allArticles[0]?.id;
-
-            grid.innerHTML = articles.map((article, index) => {
-                const date = new Date(article.date).toLocaleDateString('zh-CN', {
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                });
-                const isLatest = article.id === latestId;
-                const imageBlock = hasArticleCover(article)
-                    ? `
-                        <div class="article-image-wrap">
-                            ${isLatest ? '<span class="article-badge">最新</span>' : ''}
-                            <picture>
-                                ${article.imageSmall ? `<source srcset="${article.imageSmall} 704w, ${article.image} ${article.imageWidth || 1200}w" sizes="(max-width: 720px) calc(100vw - 60px), 360px" type="image/webp">` : ''}
-                                <img class="article-image" src="${article.image}" alt="${article.title}" width="${article.imageWidth || 1200}" height="${article.imageHeight || 675}" loading="${isLatest ? 'eager' : 'lazy'}" decoding="async"${isLatest ? ' fetchpriority="high"' : ''}>
-                            </picture>
-                        </div>
-                    `
-                    : `
-                        <div class="article-image-wrap empty" aria-hidden="true">
-                            <div class="article-image"></div>
-                        </div>
-                    `;
-
-                return `
-                    <a class="article-card" style="--card-index: ${index}" href="posts/${article.id}.html" data-article-id="${article.id}" onclick="trackArticleClick(event)">
-                        ${imageBlock}
-                        <div class="article-content">
-                            <span class="article-category">${article.category}</span>
-                            <h2 class="article-title">${article.title}</h2>
-                            <p class="article-description">${article.description}</p>
-                            <div class="article-meta">
-                                <div class="article-date">
-                                    <i class="far fa-calendar"></i>
-                                    <time datetime="${article.date}">${date}</time>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                `;
-            }).join('');
+            grid.style.display = count ? 'grid' : 'none';
+            document.getElementById('emptyState').style.display = count ? 'none' : 'block';
         }
 
         function trackArticleClick(event) {

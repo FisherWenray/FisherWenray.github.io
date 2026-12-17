@@ -1,7 +1,6 @@
 (function () {
     const SCRIPT_ID = 'umami-analytics-script';
     const pendingEvents = [];
-    let retryTimer = null;
 
     function getConfig() {
         return window.__UMAMI_CONFIG || {};
@@ -47,22 +46,6 @@
         }
     }
 
-    function scheduleRetry() {
-        if (retryTimer) {
-            return;
-        }
-
-        retryTimer = setInterval(function () {
-            if (!pendingEvents.length) {
-                clearInterval(retryTimer);
-                retryTimer = null;
-                return;
-            }
-
-            flushPendingEvents();
-        }, 1000);
-    }
-
     function trackEvent(eventName, properties) {
         if (!eventName || typeof eventName !== 'string') {
             return;
@@ -81,7 +64,6 @@
             pendingEvents.shift();
         }
         pendingEvents.push({ name: eventName, props: properties || {} });
-        scheduleRetry();
     }
 
     function parseProps(raw) {

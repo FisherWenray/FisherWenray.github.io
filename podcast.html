@@ -951,10 +951,10 @@
                         const collectionCover = collection ? (collection.artworkUrl100 || '') : '';
                         const episodes = results.slice(1);
 
-                        // 将 100px 封面替换为 200px 版本（比 600px 小很多，但对 132px 显示足够清晰）
+                        // 封面显示为 60–72px，保留高分屏所需的分辨率。
                         function optimizeCover(url) {
                             if (!url) return collectionCover;
-                            return url.replace(/100x100/, '600x600');
+                            return url.replace(/100x100/, '200x200');
                         }
 
                         const mappedEpisodes = episodes.map((ep, index) => ({
@@ -1178,7 +1178,6 @@
         // 音频播放器
         let audioEl = null;
         let currentPlayingIndex = -1;
-        let progressTimer = null;
         const SPEED_OPTIONS = [1, 1.25, 1.5, 1.75, 2];
         let currentSpeed = 1;
 
@@ -1210,7 +1209,8 @@
                 fill.style.width = pct + '%';
             }
             if (timeDisp) {
-                timeDisp.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+                const label = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
+                if (timeDisp.textContent !== label) timeDisp.textContent = label;
             }
         }
 
@@ -1244,19 +1244,17 @@
                 if (audioEl.paused) {
                     audioEl.play();
                     document.getElementById(`playBtn-${episodeIndex}`).innerHTML = '<i class="fas fa-pause"></i>';
-                    progressTimer = setInterval(updateInlineProgress, 250);
                 } else {
                     audioEl.pause();
                     document.getElementById(`playBtn-${episodeIndex}`).innerHTML = '<i class="fas fa-play"></i>';
-                    clearInterval(progressTimer);
                 }
                 return;
             }
 
             // 停止之前的播放
             if (audioEl) {
+                audioEl.removeEventListener('timeupdate', updateInlineProgress);
                 audioEl.pause();
-                clearInterval(progressTimer);
                 // 重置之前的 UI
                 const prevItem = document.getElementById(`episode-${currentPlayingIndex}`);
                 const prevInline = document.getElementById(`inlinePlayer-${currentPlayingIndex}`);
@@ -1268,6 +1266,7 @@
 
             // 创建新的音频元素
             audioEl = new Audio(episode.audioUrl);
+            audioEl.addEventListener('timeupdate', updateInlineProgress);
             audioEl.playbackRate = currentSpeed;
             currentPlayingIndex = episodeIndex;
 
@@ -1286,15 +1285,11 @@
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch(err => {
                     console.warn('自动播放失败:', err);
-                    clearInterval(progressTimer);
                     if (playBtn) playBtn.innerHTML = '<i class="fas fa-play"></i>';
                 });
             }
 
-            progressTimer = setInterval(updateInlineProgress, 250);
-
             audioEl.addEventListener('ended', function () {
-                clearInterval(progressTimer);
                 if (playBtn) playBtn.innerHTML = '<i class="fas fa-play"></i>';
                 const fill = document.getElementById(`progressFill-${episodeIndex}`);
                 if (fill) fill.style.width = '0%';
