@@ -1197,10 +1197,6 @@ body::after {
     color: #a356de !important;
 }
 
-[data-theme='dark'] .platform-link.spotify i {
-    color: #1db954 !important;
-}
-
 [data-theme='dark'] .platform-link.netease i {
     color: #e60026 !important;
 }
