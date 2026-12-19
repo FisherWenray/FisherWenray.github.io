@@ -65,41 +65,6 @@
     <link rel="stylesheet" href="css/elevated-design.css?v=22">
     <link rel="icon" type="image/jpeg" href="avatar.jpg">
     <style>
-        .about-page { width: min(1080px, 94vw); margin: 34px auto 54px; }
-        .about-content { margin-top: 0; }
-        .about-sections { display: grid; gap: 24px; }
-        .about-section { scroll-margin-top: 96px; padding: clamp(28px, 5vw, 50px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
-        .about-section :is(h1, h2) { margin: 0 0 22px; color: var(--gold); font: 700 clamp(27px, 4vw, 38px)/1.25 var(--font-serif); }
-        .about-intro { padding: 46px clamp(28px, 5vw, 52px) 50px; }
-        .about-intro::before { content: ""; display: block; width: 54px; height: 3px; margin-bottom: 18px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), rgba(var(--primary-rgb), .72)); }
-        .about-intro h1 { display: flex; align-items: center; gap: .22em; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.12; white-space: nowrap; }
-        .about-section.about-intro h1::before { content: none; }
-        .about-section :is(h1, h2)::before { content: ""; display: block; width: 46px; height: 3px; margin-bottom: 16px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), rgba(197, 179, 88, .28)); }
-        .about-lede { margin: -6px 0 28px; color: var(--ink) !important; font-size: 16px !important; line-height: 1.9 !important; font-weight: 400; }
-        .about-section h3 { margin: 30px 0 14px; color: var(--ink); font-size: 19px; }
-        .about-section p, .about-section li { color: var(--ink-soft); font-size: 16px; line-height: 1.9; }
-        .about-section p + p { margin-top: 14px; }
-        .about-section ul { padding-left: 1.25em; display: grid; gap: 12px; }
-        .quote-list { list-style: none; padding: 0 !important; counter-reset: quote; }
-        .quote-list li { position: relative; padding: 16px 18px 16px 52px; border-left: 2px solid var(--gold); background: rgba(var(--primary-rgb), .055); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
-        .quote-list li::before { counter-increment: quote; content: "0" counter(quote); position: absolute; left: 17px; top: 18px; color: var(--gold); font: 600 12px/1.9 var(--font-mono); }
-        .milestones { display: grid; gap: 0; margin: 4px 0 0; padding-left: 2.6em !important; list-style: decimal-leading-zero; }
-        .milestone { padding: 18px 0 19px 6px; border: 0; border-top: 1px solid rgba(var(--primary-rgb), .2); border-radius: 0; background: transparent; }
-        .milestone:last-child { border-bottom: 1px solid rgba(var(--primary-rgb), .2); }
-        .milestone::marker { color: var(--gold); font: 600 12px/1 var(--font-mono); }
-        .milestone strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: 17px; }
-        .milestone span { color: var(--ink-soft); font-size: 14px; line-height: 1.75; }
-        .ride-intro { margin: 0 0 8px; }
-        .book-link { color: var(--gold); text-underline-offset: 4px; }
-        .about-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .about-service-card { min-width: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 15px; padding: 21px; border: 1px solid rgba(var(--primary-rgb), .2); border-radius: 16px; background: rgba(var(--primary-rgb), .055); }
-        .about-service-card-button { width: 100%; appearance: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
-        .about-service-card-button:hover { transform: translateY(-2px); border-color: rgba(var(--primary-rgb), .42); background: rgba(var(--primary-rgb), .085); }
-        .about-service-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(197, 179, 88, .34); border-radius: 50%; color: var(--gold); background: rgba(197, 179, 88, .08); font-size: 16px; }
-        .about-service-card h3 { margin: 1px 0 7px; font: 700 clamp(18px, 2vw, 22px)/1.4 var(--font-serif); }
-        .about-service-card p { margin: 0; font-size: 13.5px; line-height: 1.65; }
-        .about-service-price { display: block; margin-top: 9px; color: var(--gold); font: 650 12.5px/1.4 var(--font-sans); }
-        .about-service-action { display: block; margin-top: 5px; color: var(--ink-soft); font: 600 12px/1.4 var(--font-sans); }
         .about-service-card-button:focus-visible, .about-community-close:focus-visible, .about-community-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
         .about-community-modal { display: none; position: fixed; inset: 0; z-index: 400; place-items: center; padding: 20px; background: rgba(0, 12, 24, .72); backdrop-filter: blur(8px); }
         .about-community-modal.is-open { display: grid; }
@@ -112,68 +77,9 @@
         .about-community-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(var(--primary-rgb), .18); border-radius: 50%; color: var(--ink-soft); background: rgba(var(--primary-rgb), .06); cursor: pointer; }
         .about-community-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 15px; color: var(--primary); font-size: 14px; font-weight: 700; text-decoration: none; }
         .about-community-link:hover { color: var(--gold); }
-        [data-theme='dark'] .about-section :is(h1, h2) { color: #fff; text-shadow: 0 0 12px rgba(0, 78, 140, .35); }
-        [data-theme='dark'] .about-community-panel h2 { color: #fff; }
-        [data-theme='dark'] .about-community-link { color: #dfc85c; }
-        @media (max-width: 680px) { .about-intro { padding: 26px 20px; } .about-service-grid { grid-template-columns: minmax(0, 1fr); } }
-        @media (max-width: 620px) { .milestones { grid-template-columns: 1fr; } .about-page { margin-top: 18px; } }
-        @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
     </style>
     <link rel="stylesheet" href="css/blue-hour-theme.css?v=3">
-    <style id="about-section-sky">
-        [data-theme='dark'] body .about-section {
-            background:
-                radial-gradient(circle at 11% 18%, rgba(255, 255, 255, .78) 0 1px, transparent 1.45px),
-                radial-gradient(circle at 34% 12%, rgba(255, 255, 255, .46) 0 .8px, transparent 1.2px),
-                radial-gradient(circle at 67% 26%, rgba(255, 255, 255, .58) 0 .8px, transparent 1.25px),
-                radial-gradient(circle at 88% 20%, rgba(235, 226, 188, .22), transparent 15%),
-                linear-gradient(125deg, #0d2d44 0%, #1b4a64 58%, #6f95a8 100%) !important;
-            border-color: rgba(198, 219, 228, .3) !important;
-            box-shadow: 0 24px 58px rgba(16, 47, 67, .2) !important;
-        }
-
-        [data-theme='dark'] body .about-section :is(h1, h2),
-        [data-theme='dark'] body .about-section h3 {
-            color: #fff !important;
-            text-shadow: 0 8px 28px rgba(5, 25, 40, .26) !important;
-        }
-
-        [data-theme='dark'] body .about-section :where(.about-lede, p, li) {
-            color: rgba(231, 241, 245, .88) !important;
-            text-shadow: 0 3px 18px rgba(5, 25, 40, .18);
-        }
-
-        [data-theme='dark'] body .about-section .book-link,
-        [data-theme='dark'] body .about-section .about-lede strong {
-            color: #c5b358 !important;
-            text-shadow: none !important;
-        }
-
-        [data-theme='dark'] body .about-section .milestone {
-            background: transparent !important;
-            border-color: rgba(197, 179, 88, .24) !important;
-        }
-
-        [data-theme='dark'] body .about-section .milestone strong {
-            color: #fff !important;
-            text-shadow: none !important;
-        }
-
-        [data-theme='dark'] body .about-section .milestone span {
-            color: rgba(231, 241, 245, .78) !important;
-        }
-
-        [data-theme='dark'] body .about-service-card {
-            border-color: rgba(205, 223, 231, .2) !important;
-            background: rgba(4, 28, 44, .2) !important;
-        }
-
-        [data-theme='dark'] body .about-section .about-service-price {
-            color: #d8c159 !important;
-            text-shadow: none !important;
-        }
-
-    </style>
+    <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
     <nav class="top-nav">
@@ -186,22 +92,112 @@
         </div>
     </nav>
     <main class="about-page standard-page-shell">
-        <div class="about-content">
-            <div class="about-sections">
-                <section class="about-section about-intro" id="who"><h1><span class="header-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="7.5" r="3.25"/><path d="M5.5 19c.8-4 3-6 6.5-6s5.7 2 6.5 6"/></svg></span>关于我</h1><p class="about-lede"><strong>文鳐夜飞</strong>是我长期使用的个人品牌与创作者名称，wenyaoyefei.com 是我的官方个人网站。我是一个具有人文精神的极客，长期关注企业 AI、一人公司、独立开发与个人成长。作为企业 AI 落地顾问、OneOPC 创始人和 OPC 圈重庆主理人，我专注于推动 AI 在真实企业业务中落地，探索 AI 如何让一人公司成为可能；同时主编《渡人渡己》专题书籍。</p></section>
-                <section class="about-section" id="career"><h2>职业经历</h2><ul><li>毕业于苏州大学数学系</li><li>曾就职于多家知名 IT 公司，担任程序员、产品经理及相关管理岗位，主要面向 B 端企业交付软件及硬件</li><li>拥有 PMP、信息系统项目管理师证书</li></ul></section>
-                <section class="about-section" id="interests"><h2>兴趣爱好</h2><h3>旅行</h3><p>我曾是一名背包客，利用工作之外的时间走遍中国，并游历了大半个东南亚。旅行对我而言，不只是抵达不同的地方，更是一种认识世界、理解他人和重新发现自己的方式</p><h3>自行车、摩托车</h3><p class="ride-intro">我喜欢自行车与摩托车，因为在两轮的世界中，我与景色融合在一起，能感受到像风一样的自由</p><ol class="milestones"><li class="milestone"><strong>2012 · 骑行越南</strong><span>从广西东兴出发，历时 15 天抵达胡志明市</span></li><li class="milestone"><strong>2014 · 骑行拉萨</strong><span>从兰州出发，沿途骑行 28 天，最终抵达拉萨</span></li><li class="milestone"><strong>2024 · 铁人三项</strong><span>完成人生中的第一场铁人三项</span></li></ol><h3>民谣摇滚</h3><p>我是民谣与摇滚乐的重度爱好者。从中国城市民谣，到美国 20 世纪 60 年代的民谣摇滚，我着迷于音乐背后的自由精神与人文关怀</p><h3>终身学习</h3><p>我长期关注通识教育与自我成长，并保持无目的、跨领域的广泛阅读，在历史、哲学、社会、科技、商业与艺术之间不断寻找底层关系</p></section>
-                <section class="about-section" id="services">
-                    <h2>我的服务</h2>
-                    <div class="about-service-grid">
-                        <article class="about-service-card"><span class="about-service-icon" aria-hidden="true"><i class="fas fa-robot"></i></span><div><h3>企业 AI 落地服务</h3><p>业务诊断 · 方案设计 · AI 生产落地</p><span class="about-service-price">2000 元 / 人天起 · 陪跑专项报价</span></div></article>
-                        <article class="about-service-card"><span class="about-service-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span><div><h3>软件定制开发</h3><p>网站 · 小程序 · APP · AI 工具</p><span class="about-service-price">根据需求难度专项报价</span></div></article>
-                        <article class="about-service-card"><span class="about-service-icon" aria-hidden="true"><i class="fas fa-chalkboard-user"></i></span><div><h3>AI 线下培训</h3><p>AI 工具 · 工作流 · 智能体实战</p><span class="about-service-price">2000–5000 元 / 次</span></div></article>
-                        <button class="about-service-card about-service-card-button" type="button" id="openAboutCommunityModal" aria-haspopup="dialog" aria-controls="aboutCommunityModal" onclick="openAboutCommunityModal()"><span class="about-service-icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span><div><h3>知识星球</h3><p>一人公司 · AI 实践 · 产品经营</p><span class="about-service-price">299 元 / 年</span><span class="about-service-action">点击弹窗，扫码加入星球</span></div></button>
-                    </div>
-                </section>
+        <section id="who" class="scene portrait">
+            <div class="intro">
+                <header>
+                    <img src="avatar.webp" width="76" height="76" alt="文鳐夜飞的头像">
+                    <h1>关于我</h1>
+                </header>
+                <p class="motto">文鳐夜飞，一个具有人文精神的极客。</p>
+                <p>我一直用「文鳐夜飞」这个名字创作，也用它作为个人品牌。在这里，我分享独立开发的经验和个人成长的思考。</p>
+                <p>我是企业 AI 落地顾问、OneOPC 创始人和 OPC 圈重庆主理人。我帮助企业把 AI 用到日常业务中，也在探索如何用 AI 经营一人公司。</p>
+                <p>我还主编《渡人渡己》专题书籍。</p>
             </div>
-        </div>
+        </section>
+
+        <section class="scene career" id="career">
+            <div>
+                <h2>职业经历</h2>
+                <dl>
+                    <div>
+                        <dt>教育背景</dt>
+                        <dd>毕业于苏州大学数学系。</dd>
+                    </div>
+                    <div>
+                        <dt>企业经历</dt>
+                        <dd>曾在多家知名 IT 公司做过程序员、产品经理，也担任过管理职务，主要为企业客户交付软件和硬件。</dd>
+                    </div>
+                    <div>
+                        <dt>专业资质</dt>
+                        <dd>持有 PMP 和信息系统项目管理师证书。</dd>
+                    </div>
+                </dl>
+            </div>
+            <img src="images/about-desk.webp" width="1160" height="680" alt="">
+        </section>
+
+        <section id="interests" aria-labelledby="interests-title">
+            <h2 id="interests-title">兴趣爱好</h2>
+            <div class="hobby-grid">
+                <article class="scene pastime travel">
+                    <img src="images/about-map.svg" alt="" width="240" height="170">
+                    <h3>旅行</h3>
+                    <p>我曾是个背包客，趁工作之余走遍中国，也走过大半个东南亚。每到一个地方，我都能多理解一些和我过着不同生活的人，也更了解自己。</p>
+                </article>
+                <article class="scene chapter">
+                    <h3>自行车与摩托车</h3>
+                    <p>骑上两轮，风迎面吹来，我也成了风景的一部分。</p>
+                    <fieldset class="journeys">
+                        <legend>旅程年份</legend>
+                        <input type="radio" id="ride12" name="year" checked>
+                        <label for="ride12">2012</label>
+                        <input type="radio" id="ride14" name="year">
+                        <label for="ride14">2014</label>
+                        <input type="radio" id="race24" name="year">
+                        <label for="race24">2024</label>
+                        <div aria-live="polite">
+                            <div class="trip vietnam"><h4>骑行越南</h4><p>从广西东兴出发，骑了 15 天，抵达胡志明市。</p></div>
+                            <div class="trip tibet"><h4>骑行拉萨</h4><p>从兰州出发，骑了 28 天，终于到了拉萨。</p></div>
+                            <div class="trip race"><h4>第一次铁人三项</h4><p>游泳、骑车、跑步，我完成了人生中的第一场铁三。</p></div>
+                        </div>
+                    </fieldset>
+                </article>
+
+                <article class="scene pastime">
+                    <div class="record" aria-hidden="true"></div>
+                    <h3>民谣摇滚</h3>
+                    <p>从中国城市民谣到上世纪六十年代的美国民谣摇滚，我着迷于歌里的自由精神和人文关怀。</p>
+                    <a href="music.html">听我的音乐 <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="scene pastime">
+                    <div class="volumes" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <h3>终身学习</h3>
+                    <p>我关注通识教育，喜欢在历史、哲学、社会、科技、商业和艺术之间跳着读，看看不同领域的知识在哪里相遇。</p>
+                    <a href="books.html">看我写的书 <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="scene" id="services">
+            <h2>我的服务</h2>
+            <div class="about-service-grid">
+                <article class="about-service-card">
+                    <img src="images/about-ai.svg" alt="" width="240" height="170" loading="lazy">
+                    <h3>企业 AI 落地服务</h3>
+                    <p>业务诊断 · 方案设计 · AI 生产落地</p>
+                    <span class="about-service-price">2000 元 / 人天起<span>陪跑专项报价</span></span>
+                </article>
+                <article class="about-service-card">
+                    <img src="images/about-code.svg" alt="" width="240" height="170" loading="lazy">
+                    <h3>软件定制开发</h3>
+                    <p>网站 · 小程序 · APP · AI 工具</p>
+                    <span class="about-service-price">根据需求难度专项报价</span>
+                </article>
+                <article class="about-service-card">
+                    <img src="images/about-class.svg" alt="" width="240" height="170" loading="lazy">
+                    <h3>AI 线下培训</h3>
+                    <p>AI 工具 · 工作流 · 智能体实战</p>
+                    <span class="about-service-price">2000–5000 元 / 次</span>
+                </article>
+                <article class="about-service-card">
+                    <img src="images/about-planet.svg" alt="" width="240" height="170" loading="lazy">
+                    <h3>知识星球</h3>
+                    <p>一人公司 · AI 实践 · 产品经营</p>
+                    <span class="about-service-price">299 元 / 年</span>
+                    <button class="about-service-card-button" type="button" id="openAboutCommunityModal" aria-haspopup="dialog" aria-controls="aboutCommunityModal" onclick="openAboutCommunityModal()">查看加入方式 ↗</button>
+                </article>
+            </div>
+        </section>
     </main>
     <div class="about-community-modal" id="aboutCommunityModal" role="dialog" aria-modal="true" aria-labelledby="aboutCommunityModalTitle" aria-hidden="true">
         <div class="about-community-panel">
@@ -218,11 +214,6 @@
     <script src="js/analytics.js"></script>
     <script>
         let aboutCommunityTrigger = null;
-
-        function toggleMobileMenu() {
-            const nav = document.getElementById('navLinks');
-            if (nav) nav.classList.toggle('active');
-        }
 
         function openAboutCommunityModal() {
             const modal = document.getElementById('aboutCommunityModal');

@@ -1,0 +1,242 @@
+.about-page {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+.scene {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(125deg, #0d2d44, #1b4a64 65%, #6f95a8);
+    color: #e7f1f5;
+    box-shadow: var(--shadow);
+    padding: clamp(26px, 3vw, 40px);
+    scroll-margin-top: 95px;
+}
+.scene :is(h1,h2,h3) {
+    font: 700 30px/1.3 var(--font-serif);
+    color: white;
+    margin: 0 0 18px;
+}
+.scene p { font: 400 15px/1.85 var(--font-sans); margin: 0; color: #e7f1f5; }
+.scene p + p { margin-top: 13px; }
+.portrait, .career, #interests, #services { grid-column: 1/-1; }
+.portrait {
+    display: flex;
+    align-items: center;
+    padding: clamp(36px, 4vw, 48px);
+    min-height: 430px;
+    background: linear-gradient(90deg,#0d2d44 0%,#0d2d44f5 42%,transparent 65%),
+                url(../images/about-night.webp) right center/cover;
+}
+.intro { max-width: min(51%, 525px); }
+.intro img {
+    display: block;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+}
+.intro header { display: flex; align-items: center; gap: 20px; margin-bottom: 22px; }
+.intro h1 { font-size: clamp(30px, 3.6vw, 47px); margin: 0; }
+.intro p { font-size: 16px; text-wrap: pretty; }
+.intro .motto { color: #dfc96f; text-wrap: balance; font: 600 21px/1.5 var(--font-serif); margin-bottom: 20px; }
+.portrait::after {
+    content: "";
+    position: absolute;
+    width: 105px;
+    height: 1px;
+    top: 12%;
+    right: 37%;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-28deg);
+    opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .portrait::after { animation: meteor 2s .6s ease-out; }
+    .trip::before { animation: arrive .45s ease-out; }
+    .pastime:hover .record { animation: spin 5s linear infinite; }
+}
+@keyframes meteor {
+    20% { opacity: .95; }
+    to { transform: rotate(-28deg) translateX(-210px); opacity: 0; }
+}
+@keyframes arrive { from { opacity: .4; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+.career {
+    display: grid;
+    grid-template-columns: 1fr 45%;
+    align-items: center;
+    gap: 5%;
+    background: var(--surface);
+}
+.career h2 { color: var(--ink); }
+.career img { width: 100%; height: auto; border-radius: var(--radius-lg); }
+.career dl { margin: 0; }
+.career dl div {
+    display: grid;
+    grid-template-columns: 5em 1fr;
+    gap: 1em;
+    padding-block: 15px;
+    font: 400 16px/1.8 var(--font-sans);
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+}
+.career dl div:last-child { padding-bottom: 0; }
+.career dt { color: var(--primary); font-weight: 650; }
+.career dd { margin: 0; }
+#interests {
+    scroll-margin-top: 95px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    padding: clamp(26px, 3vw, 40px);
+    box-shadow: var(--shadow);
+}
+#interests-title {
+    font: 700 30px/1.3 var(--font-serif);
+    color: var(--ink);
+    margin: 0 0 24px;
+}
+.hobby-grid, .about-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.hobby-grid .scene { padding: 28px 36% 28px 28px; box-shadow: none; }
+.hobby-grid h3 { font-size: 23px; margin-bottom: 12px; }
+.travel img { position: absolute; width: 30%; height: auto; right: 2%; top: 50%; translate: 0 -50%; }
+.hobby-grid .chapter {
+    padding-right: 42%;
+    min-height: 286px;
+    background: #0d2d44;
+}
+.trip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg,#0d2d44 36%,#0d2d44cc 53%,transparent 76%),
+                var(--scene) right center/cover no-repeat;
+}
+.vietnam { --scene: url(../images/about-vietnam.webp); }
+.tibet { --scene: url(../images/about-tibet.webp); }
+.race { --scene: url(../images/about-triathlon.webp); }
+.journeys { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
+.journeys :is(legend,input) { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.journeys label {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-right: 4px;
+    cursor: pointer;
+    border: 1px solid #ffffff55;
+    border-radius: 24px;
+    font: 600 14px/1.4 var(--font-sans);
+}
+.journeys input:checked + label { background: var(--gold); color: #082234; border-color: var(--gold); }
+.journeys label:hover { border-color: var(--gold); }
+.journeys input:focus-visible + label, .scene a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.trip { display: none; }
+#ride12:checked ~ div .vietnam, #ride14:checked ~ div .tibet, #race24:checked ~ div .race { display: block; }
+.trip h4 { color: white; font: 700 18px/1.4 var(--font-serif); margin: 18px 0 4px; }
+
+.pastime a { display: inline-block; margin-top: 16px; color: #e5cf74; text-decoration: none; }
+.pastime a:hover { text-decoration: underline; }
+.record, .volumes { position: absolute; right: 5%; top: 50%; translate: 0 -50%; width: 26%; aspect-ratio: 1; }
+.record {
+    border-radius: 50%;
+    background: radial-gradient(circle, #102f43 3%, #c5b358 4% 24%, #102f43 25% 27%, transparent 28%),
+        repeating-conic-gradient(#061d2c88, #c8d7df33 28deg, #061d2c77 60deg, transparent 180deg),
+        repeating-radial-gradient(#12374c 0 1px,#061d2c 2px 3px);
+    box-shadow: 0 14px 20px #061d2c66;
+}
+.volumes { display: grid; align-content: center; transform: rotate(-9deg); }
+.volumes i {
+    height: clamp(22px,2.5vw,32px);
+    border: 4px solid #102f43;
+    border-right: none;
+    border-radius: 12px 3px 3px 12px;
+    background: repeating-linear-gradient(#d7e2e6 0 2px,#abc0cc 3px);
+    box-shadow: 2px 7px 10px #061d2c66;
+}
+.volumes i:first-child { margin: 0 12% 0 5%; border-color: var(--gold); }
+.volumes i:nth-child(2) { margin-left: 12%; border-color: #235b78; }
+#services h2 { margin-bottom: 26px; }
+.about-service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.about-service-card {
+    position: relative;
+    padding: 0 16px 22px;
+    border: 1px solid #cddfe733;
+    border-radius: var(--radius-lg);
+    background: #041c2c66;
+    text-align: center;
+}
+.about-service-card img {
+    display: block;
+    width: 100%;
+    height: 142px;
+    padding: 8px;
+    margin-bottom: 12px;
+    background: radial-gradient(ellipse, #80aec13d, transparent 70%);
+}
+.scene .about-service-card h3 { font-size: 20px; margin-bottom: 7px; }
+.scene .about-service-card p { text-wrap: balance; font-size: 14px; }
+.about-service-price { text-wrap: balance; display: block; margin-top: 12px; color: #e5cf74; font: 650 14px/1.6 var(--font-sans); }
+.about-service-price span::before { content: " · "; }
+.about-service-card-button {
+    border: none;
+    background: none;
+    color: white;
+    font: 500 13px/1.6 var(--font-sans);
+    margin-top: 6px;
+    cursor: pointer;
+}
+.about-service-card-button::after { content: ""; position: absolute; inset: 0; }
+.about-service-card:has(button:hover) { border-color: var(--gold); }
+@media (max-width: 1120px) {
+    .portrait { background-position: center, 72% center; }
+    .about-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hobby-grid .scene { padding-left: 20px; }
+    .journeys label { padding-inline: 9px; }
+}
+@media (max-width: 940px) {
+    .about-page { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    .hobby-grid { grid-template-columns: 1fr; }
+    .intro { max-width: 51%; }
+    .intro p { font-size: 15px; }
+    .intro .motto { font-size: 18px; }
+    .portrait { background-position: center, 78% center; }
+    .career { grid-template-columns: 1fr 40%; gap: 3%; }
+    .career dl div { font-size: 15px; grid-template-columns: 4em 1fr; }
+    .trip::before { background-position: center, right 61%; }
+    .record, .volumes { max-width: 154px; right: 8%; }
+}
+@media (max-width: 720px) {
+    .portrait { padding: 26px 23px max(210px, 52vw); }
+    .hobby-grid .chapter { padding: 22px 18px 42vw; }
+    .intro { max-width: none; }
+    .career { grid-template-columns: 1fr; gap: 20px; }
+    .career dl div { grid-template-columns: 1fr; gap: 3px; padding-block: 11px; }
+    .portrait, .trip::before {
+        background: linear-gradient(0deg, transparent 0 42vw, #0d2d44 53vw), var(--scene) right bottom/auto 56vw no-repeat, #0d2d44;
+    }
+    .portrait { --scene: url(../images/about-night.webp); background-position: center, 96% bottom; }
+    .intro img { width: 60px; height: 60px; }
+    .intro h1 { font-size: min(7.7vw, 34px); }
+    .intro .motto { font-size: clamp(16px, 4.45vw, 20px); margin-bottom: 14px; }
+    .trip::before { background: linear-gradient(0deg, transparent 35vw, #0d2d44 42vw), var(--scene) center bottom/100% auto no-repeat; }
+    .scene h2 { font-size: 25px; margin-bottom: 12px; }
+    .hobby-grid .pastime { padding: 22px 32% 22px 18px; }
+    .hobby-grid h3 { font-size: 21px; }
+    .travel img { width: 28%; }
+    .record, .volumes { right: 4%; width: 23%; }
+    #services, #interests { padding: 22px 12px 12px; }
+    #interests-title, #services h2 { font-size: 25px; margin: 0 0 18px 6px; }
+}
+@media (max-width: 580px) {
+    .about-service-grid { grid-template-columns: 1fr; }
+    .about-service-card { padding: 20px 12px 20px 34%; text-align: left; }
+    .about-service-card img { position: absolute; left: 0; width: 33%; height: auto; top: 50%; translate: 0 -50%; padding: 2px; }
+    .scene .about-service-card h3 { font-size: 18px; }
+    .about-service-price { margin-top: 6px; }
+    .about-service-price span { display: block; }
+    .about-service-price span::before { content: none; }
+}
