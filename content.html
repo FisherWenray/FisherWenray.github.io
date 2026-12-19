@@ -36,85 +36,7 @@
     <link rel="stylesheet" href="css/elevated-design.css?v=22">
     <link rel="icon" type="image/jpeg" href="avatar.jpg">
     <style>
-        .content-page { width: min(1180px, 94vw); margin: 34px auto 54px; }
-        .content-header-icon .content-icon-page { fill: none; }
-        .content-header-icon .content-icon-dot { fill: var(--gold); stroke: none; }
-
-        .content-category {
-            --section-accent: #c5b358;
-            --section-accent-rgb: 197, 179, 88;
-            position: relative;
-            isolation: isolate;
-            margin-top: clamp(56px, 7vw, 88px);
-            padding: 0;
-            overflow: hidden;
-            border: 0;
-            border-radius: 0;
-            background: transparent;
-            box-shadow: none;
-            backdrop-filter: none;
-            opacity: 0;
-            transform: translateY(18px);
-            animation: content-reveal .72s cubic-bezier(.19, 1, .22, 1) forwards;
-        }
-
-        .content-category[data-word="BLOG"] { --section-accent: #c5b358; --section-accent-rgb: 197, 179, 88; }
-        .content-category[data-word="BOOK"] { --section-accent: #6f91c8; --section-accent-rgb: 111, 145, 200; }
-        .content-category[data-word="PODCAST"] { --section-accent: #57a994; --section-accent-rgb: 87, 169, 148; }
-        .content-category[data-word="VIDEO"] { --section-accent: #c77b59; --section-accent-rgb: 199, 123, 89; }
-        .content-category[data-word="MUSIC"] { --section-accent: #9a7eae; --section-accent-rgb: 154, 126, 174; }
-
-        .content-category:nth-of-type(2) { animation-delay: .06s; }
-        .content-category:nth-of-type(3) { animation-delay: .12s; }
-        .content-category:nth-of-type(4) { animation-delay: .18s; }
-        .content-category:nth-of-type(5) { animation-delay: .24s; }
-
-        @keyframes content-reveal { to { opacity: 1; transform: none; } }
-
-        .content-category::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            inset: 0;
-            background:
-                radial-gradient(circle at 8% 5%, rgba(var(--section-accent-rgb), .12), transparent 32%),
-                linear-gradient(90deg, rgba(var(--section-accent-rgb), .045), transparent 74%);
-            pointer-events: none;
-        }
-
-        .content-category::after {
-            content: attr(data-word);
-            position: absolute;
-            right: 24px;
-            bottom: -28px;
-            color: rgba(var(--section-accent-rgb), .055);
-            font: 800 clamp(70px, 13vw, 150px)/1 var(--font-serif);
-            letter-spacing: -.08em;
-            pointer-events: none;
-        }
-
-        .category-header {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: stretch;
-            justify-content: space-between;
-            gap: 28px;
-            min-height: 96px;
-            margin-bottom: 28px;
-            padding-bottom: 0;
-            border-bottom: 1px solid rgba(var(--section-accent-rgb), .26);
-        }
-
-        .category-heading { display: flex; align-items: center; align-self: stretch; padding: 18px 0 18px 22px; border-left: 6px solid var(--section-accent); }
-
-        .category-header h2 {
-            margin: 0;
-            color: var(--ink);
-            font: 700 clamp(28px, 3.4vw, 40px)/1.16 var(--font-serif);
-            letter-spacing: -.02em;
-        }
-
+        .content-category { --section-accent: var(--gold); --section-accent-rgb: 197,179,88; }
         .category-link, .content-action {
             display: inline-flex;
             align-items: center;
@@ -297,10 +219,6 @@
 
         @media (max-width: 680px) {
             .content-page { margin-top: 18px; }
-            .content-category { margin-top: 48px; padding: 0; }
-            .category-header { align-items: stretch; min-height: 82px; margin-bottom: 20px; }
-            .category-link span { display: none; }
-            .category-link { width: 38px; height: 38px; justify-content: center; margin-top: 0; padding: 0; }
             .blog-feature { grid-template-rows: 190px auto; }
             .blog-rail { grid-template-columns: minmax(0, 1fr); }
             .blog-compact .content-card-copy { padding: 15px; }
@@ -332,62 +250,7 @@
         }
     </style>
     <link rel="stylesheet" href="css/blue-hour-theme.css?v=4">
-    <style id="content-category-sky">
-        [data-theme='dark'] body .content-category {
-            background: transparent !important;
-            border: 0 !important;
-            box-shadow: none !important;
-            backdrop-filter: none !important;
-        }
-
-        [data-theme='dark'] body .content-category::before,
-        [data-theme='dark'] body .content-category::after {
-            content: none !important;
-            display: none !important;
-        }
-
-        [data-theme='dark'] body .content-category .category-header {
-            background:
-                radial-gradient(circle at 8% 19%, rgba(255, 255, 255, .82) 0 1px, transparent 1.5px),
-                radial-gradient(circle at 24% 62%, rgba(255, 255, 255, .48) 0 .8px, transparent 1.25px),
-                radial-gradient(circle at 42% 16%, rgba(255, 255, 255, .6) 0 .9px, transparent 1.35px),
-                radial-gradient(circle at 61% 68%, rgba(255, 255, 255, .42) 0 .7px, transparent 1.15px),
-                radial-gradient(circle at 78% 24%, rgba(255, 255, 255, .62) 0 .9px, transparent 1.35px),
-                radial-gradient(circle at 91% 67%, rgba(197, 179, 88, .52) 0 1px, transparent 1.45px),
-                linear-gradient(125deg, #0d2d44 0%, #1b4a64 58%, #6f95a8 100%) !important;
-            border-bottom-color: rgba(198, 219, 228, .3) !important;
-            box-shadow: 0 18px 42px rgba(16, 47, 67, .16) !important;
-        }
-
-        [data-theme='dark'] body .content-category .category-heading {
-            border-left-color: var(--gold) !important;
-        }
-
-        [data-theme='dark'] body .content-category .category-header h2 {
-            color: #fff !important;
-            text-shadow: 0 8px 28px rgba(5, 25, 40, .28) !important;
-        }
-
-        [data-theme='dark'] body .content-category .category-header .category-link {
-            color: rgba(245, 250, 252, .92) !important;
-            background: rgba(7, 31, 47, .26) !important;
-            border-color: rgba(216, 232, 239, .28) !important;
-            box-shadow: 0 8px 20px rgba(5, 25, 40, .12) !important;
-        }
-
-        [data-theme='dark'] body .content-category .category-header .category-link:hover {
-            color: #102f43 !important;
-            background: #c5b358 !important;
-            border-color: #c5b358 !important;
-        }
-
-        @media (min-width: 681px) {
-            [data-theme='dark'] body .content-category .category-header {
-                display: flex;
-                padding-right: clamp(32px, 2.5vw, 48px);
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/showcase.css">
 </head>
 <body>
     <nav class="top-nav">
@@ -398,23 +261,21 @@
     </nav>
 
     <main class="content-page standard-page-shell">
-        <header class="header standard-page-header">
-            <h1 class="header-title">
-                <span class="header-mark" aria-hidden="true">
-                    <svg class="content-header-icon" viewBox="0 0 24 24" focusable="false">
-                        <path class="content-icon-page" d="M5 4.5h9l5 5v10H5Z"/>
-                        <path class="content-icon-page" d="M14 4.5v5h5M8 13h8M8 16.5h5"/>
-                        <circle class="content-icon-dot" cx="18" cy="18" r="2.4"/>
-                    </svg>
-                </span>
-                我的内容
-            </h1>
-            <p class="header-subtitle">包含我的 Blog、书籍、播客、视频与原创音乐</p>
+        <header class="showcase library">
+            <h1>我的内容</h1>
+            <p>写一人公司的实践，聊教育和远行，也把旅途里的回忆写进歌里。</p>
+            <nav aria-label="内容栏目">
+                <a href="#blogTitle">文章</a>
+                <a href="#bookTitle">书籍</a>
+                <a href="#podcastTitle">播客</a>
+                <a href="#videoTitle">视频</a>
+                <a href="#musicTitle">音乐</a>
+            </nav>
         </header>
 
         <section class="content-category" data-word="BLOG" aria-labelledby="blogTitle">
             <header class="category-header">
-                <div class="category-heading"><h2 id="blogTitle">Blog</h2></div>
+                <div class="category-heading"><h2 id="blogTitle">文章</h2></div>
                 <a class="category-link" href="articles.html" data-umami-event="content_category_more" data-umami-props='{"type":"blog"}'><span>查看全部文章</span><i class="fas fa-arrow-right"></i></a>
             </header>
             <div class="blog-layout">
@@ -468,6 +329,7 @@
             <div class="podcast-layout">
                 <a class="content-card podcast-intro" href="podcast.html">
                     <div><div class="podcast-cover-row"><span class="podcast-cover"><img src="images/xiaoyuzhou-apple-touch-icon.png" alt="文鳐夜飞播客封面" width="180" height="180" loading="lazy" decoding="async"></span><span class="podcast-name"><small>WENYAO PODCAST</small><strong>文鳐夜飞</strong></span></div><p>关于技术、商业、个人成长与自由生活的声音记录。用更接近谈话的方式，延伸文字之外的思考。</p></div>
+                    <svg class="sound-wave" aria-hidden="true" viewBox="0 0 300 80"><path d="M2 37v6 M7 34v12 M12 31v18 M17 36v8 M22 28v24 M27 24v32 M32 31v18 M37 15v50 M42 4v72 M47 23v34 M52 30v20 M57 19v42 M62 26v28 M67 32v16 M72 35v10 M77 31v18 M82 24v32 M87 10v60 M92 18v44 M97 26v28 M102 33v14 M107 29v22 M112 22v36 M117 26v28 M122 31v18 M127 16v48 M132 11v58 M137 21v38 M142 7v66 M147 15v50 M152 29v22 M157 24v32 M162 33v14 M167 36v8 M172 33v14 M177 35v10 M182 26v28 M187 15v50 M192 24v32 M197 30v20 M202 27v26 M207 21v38 M212 12v56 M217 5v70 M222 22v36 M227 25v30 M232 32v16 M237 28v24 M242 34v12 M247 31v18 M252 36v8 M257 28v24 M262 22v36 M267 13v54 M272 20v40 M277 27v26 M282 22v36 M287 31v18 M292 36v8 M297 34v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
                     <span class="content-action">进入播客 <i class="fas fa-arrow-right"></i></span>
                 </a>
                 <div class="episode-list" id="latestPodcastEpisodes" aria-live="polite">

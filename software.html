@@ -39,347 +39,9 @@
     }
     </script>
     <link rel="icon" type="image/jpeg" href="avatar.jpg">
-    <style>
-.header {
-            height: 220px;
-        }
-
-        .software-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 20px;
-        }
-
-        .software-card {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            border: 1px solid rgba(var(--primary-rgb), 0.22);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            animation: fadeInUp 0.5s ease forwards;
-            animation-delay: calc(var(--card-index, 0) * 0.08s);
-            opacity: 0;
-        }
-
-        .software-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 14px 28px rgba(var(--primary-rgb), 0.22);
-            border-color: rgba(var(--primary-rgb), 0.45);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .card-cover {
-            position: relative;
-            height: 180px;
-            background: linear-gradient(145deg, rgba(var(--primary-rgb), 0.08), rgba(var(--primary-rgb), 0.2));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .card-cover::after {
-            content: '';
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            right: -120px;
-            top: -120px;
-            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.35), transparent 70%);
-        }
-
-        .card-cover picture {
-            display: contents;
-        }
-
-        .card-cover img {
-            max-width: 80%;
-            max-height: 80%;
-            object-fit: contain;
-            transition: transform 0.35s ease;
-            position: relative;
-            z-index: 1;
-        }
-
-        .card-cover-label {
-            position: relative;
-            z-index: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px 20px;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid rgba(var(--primary-rgb), 0.18);
-            color: #c5b358;
-            font-family: var(--font-mono);
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            box-shadow: 0 16px 32px rgba(var(--primary-rgb), 0.12);
-        }
-
-        .software-card:hover .card-cover img {
-            transform: scale(1.06);
-        }
-
-        .card-cover.product-screenshot-cover {
-            padding: 12px;
-            background: linear-gradient(145deg, rgba(4, 20, 34, .96), rgba(10, 35, 56, .9));
-        }
-
-        .card-cover.product-screenshot-cover::after {
-            display: none;
-        }
-
-        .card-cover img.product-screenshot {
-            width: 100%;
-            height: 100%;
-            max-width: none;
-            max-height: none;
-            object-fit: cover;
-            object-position: left top;
-            border: 1px solid rgba(124, 164, 199, .22);
-            border-radius: 10px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
-        }
-
-        .software-card:hover .card-cover img.product-screenshot {
-            transform: scale(1.025);
-        }
-
-        .card-body {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .card-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(var(--primary-rgb), 0.12);
-            color: #c5b358;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            width: fit-content;
-        }
-
-        .card-title {
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--ink);
-            margin-bottom: 10px;
-            line-height: 1.45;
-        }
-
-        .card-description {
-            font-size: 14px;
-            color: var(--ink-soft);
-            line-height: 1.8;
-            margin-bottom: 16px;
-            flex: 1;
-        }
-
-        .card-actions {
-            padding-top: 14px;
-            border-top: 1px solid rgba(var(--primary-rgb), 0.14);
-        }@media (max-width: 760px) {
-.header {
-                height: auto;
-                min-height: 220px;
-            }
-
-            .software-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .card-cover {
-                height: 160px;
-            }
-}
-
-        /* --- Deep Sea Glass Dark Theme --- */
-
-        [data-theme='dark'] body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            opacity: 0.04;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        [data-theme='dark'] .panel,
-        [data-theme='dark'] .section,
-        [data-theme='dark'] .article-card,
-        [data-theme='dark'] .tool-card,
-        [data-theme='dark'] .episode-card,
-        [data-theme='dark'] .music-card,
-        [data-theme='dark'] .music-player,
-        [data-theme='dark'] .modal-content,
-        [data-theme='dark'] .description,
-        [data-theme='dark'] .episode-item,
-        [data-theme='dark'] .software-card,
-        [data-theme='dark'] .header {
-            background: var(--surface) !important;
-            backdrop-filter: blur(16px) !important;
-            border: 1px solid var(--line) !important;
-            box-shadow: var(--shadow) !important;
-        }
-
-        [data-theme='dark'] .card-cover {
-            background: linear-gradient(145deg, rgba(0, 78, 140, 0.2), rgba(0, 78, 140, 0.1)) !important;
-        }
-
-        [data-theme='dark'] .card-cover-label {
-            background: rgba(0, 8, 20, 0.52);
-            border-color: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
-        }
-
-        [data-theme='dark'] .section-title,
-        [data-theme='dark'] .name,
-        [data-theme='dark'] .article-title,
-        [data-theme='dark'] .header-title,
-        [data-theme='dark'] .episode-title,
-        [data-theme='dark'] .card-title,
-        [data-theme='dark'] .wechat-id,
-        [data-theme='dark'] .header h1,
-        [data-theme='dark'] .modal-content h2 {
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
-            text-shadow: 0 0 10px rgba(0, 78, 140, 0.3);
-        }
-
-        [data-theme='dark'] .tag,
-        [data-theme='dark'] .filter-btn,
-        [data-theme='dark'] .article-tag,
-        [data-theme='dark'] .card-tag {
-            color: var(--gold) !important;
-            border: 1px solid rgba(var(--primary-rgb), 0.3) !important;
-            background: rgba(var(--primary-rgb), 0.1) !important;
-        }
-
-        [data-theme='dark'] .tag:hover,
-        [data-theme='dark'] .filter-btn:hover,
-        [data-theme='dark'] .filter-btn.active,
-        [data-theme='dark'] .card-tag:hover {
-            background: rgba(var(--primary-rgb), 0.18) !important;
-            color: var(--gold) !important;
-            box-shadow: 0 0 15px rgba(var(--primary-rgb), 0.24) !important;
-        }
-
-        [data-theme='dark'] blockquote {
-            color: var(--ink-soft) !important;
-            border-left: 4px solid var(--gold) !important;
-            background: rgba(0, 78, 140, 0.1) !important;
-            padding: 12px 20px !important;
-        }
-
-        [data-theme='dark'] strong,
-        [data-theme='dark'] .article-content strong,
-        [data-theme='dark'] .description strong {
-            color: var(--gold) !important;
-            text-shadow: 0 0 10px rgba(var(--primary-rgb), 0.3) !important;
-            font-weight: 700 !important;
-        }
-  </style>
     <link rel="stylesheet" href="css/elevated-design.css?v=22">
-    <style id="product-page-gallery-design">
-        .standard-page-shell .software-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            gap: 24px !important;
-        }
-
-        .standard-page-shell .software-card {
-            min-width: 0;
-            display: grid !important;
-            grid-template-rows: auto 1fr;
-            padding: 0 !important;
-            overflow: hidden;
-            border-radius: 18px !important;
-            color: inherit;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .standard-page-shell .software-card:focus-visible {
-            outline: 2px solid var(--gold);
-            outline-offset: 4px;
-        }
-
-        .standard-page-shell .software-card .card-cover.product-screenshot-cover {
-            width: 100% !important;
-            min-height: 0 !important;
-            height: auto !important;
-            aspect-ratio: 16 / 10;
-            margin: 0 !important;
-            padding: 10px !important;
-            border: 0 !important;
-            border-bottom: 1px solid var(--line) !important;
-            border-radius: 0 !important;
-            background: linear-gradient(145deg, rgba(4, 20, 34, .96), rgba(10, 35, 56, .9)) !important;
-        }
-
-        .standard-page-shell .card-cover.product-screenshot-cover picture {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .standard-page-shell .card-cover.product-screenshot-cover img.product-screenshot {
-            width: 100% !important;
-            height: 100% !important;
-            max-width: none !important;
-            max-height: none !important;
-            object-fit: cover !important;
-            object-position: top center !important;
-            border-radius: 10px;
-        }
-
-        .standard-page-shell .software-card .card-body {
-            min-height: 230px;
-            padding: 24px 24px 26px;
-        }
-
-        @media (max-width: 1040px) {
-            .standard-page-shell .software-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .standard-page-shell .software-grid {
-                grid-template-columns: minmax(0, 1fr) !important;
-            }
-
-            .standard-page-shell .software-card .card-body {
-                min-height: 0;
-            }
-        }
-    </style>
     <link rel="stylesheet" href="css/blue-hour-theme.css?v=3">
+    <link rel="stylesheet" href="css/showcase.css">
 </head>
 
 <body>
@@ -399,71 +61,57 @@
         </div>
     </nav>
 
-    <div class="container standard-page-shell">
-        <div class="header standard-page-header">
-            <h1 class="header-title">
-                <span class="header-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                        <rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/>
-                        <rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/>
-                        <rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/>
-                        <path d="M14 15.5h6.5"/>
-                        <path d="M17.25 12.5v8"/>
-                    </svg>
-                </span>
-                我的产品
-            </h1>
-            <p class="header-subtitle">我独立开发的产品</p>
-        </div>
+    <main class="catalog standard-page-shell">
+        <header class="showcase products">
+            <h1>我的产品</h1>
+            <p>我独立开发的三款产品，分别用来整理一人公司的实践经验、查找常用工具和观察市场行情。</p>
+        </header>
 
-        <div class="software-grid">
-            <a class="software-card" href="https://www.oneopc.ai/" target="_blank" rel="noopener" style="--card-index: 0" data-umami-event="software_card_click" data-umami-props='{"target":"oneopc_site"}'>
-                <div class="card-cover product-screenshot-cover">
+        <div class="product-shelf">
+            <a class="product-entry" href="https://www.oneopc.ai/" target="_blank" rel="noopener" data-umami-event="software_card_click" data-umami-props='{"target":"oneopc_site"}'>
+                <div class="product-preview">
                     <picture>
-                        <img class="product-screenshot" src="images/oneopc-product-screenshot.webp" alt="OneOPC 一人公司、FDE 与 AI 原生组织知识库首页" width="1280" height="800" loading="lazy" decoding="async">
+                        <img class="product-screenshot" src="images/oneopc-product-screenshot.webp" alt="OneOPC 一人公司、FDE 与 AI 原生组织知识库首页" width="1280" height="800" loading="eager" decoding="async">
                     </picture>
                 </div>
-                <div class="card-body">
-                    <span class="card-tag"><i class="fas fa-robot"></i> 开放知识库与实践社区</span>
-                    <h2 class="card-title">OneOPC</h2>
-                    <p class="card-description">
-                        面向 OPC 与 FDE 的开放知识库与实践社区，聚焦一人公司、终身学习、AI 原生组织、企业 AI 交付、自由生活与跨境出海，让学习持续转化为真实业务结果。
-                    </p>
+                <div class="product-info">
+                    <span class="product-kind"><i class="fas fa-robot"></i> 开放知识库与实践社区</span>
+                    <h2>OneOPC</h2>
+                    <p class="product-summary">面向一人公司经营者和前沿部署工程师（FDE）的开放知识库与实践社区。这里收录了企业 AI 交付、AI 原生组织和软件出海的实践，也讨论终身学习与自由生活。</p>
+                    <span class="visit">打开 OneOPC ↗</span>
                 </div>
             </a>
 
-            <a class="software-card" href="https://nav.oneopc.ai/" target="_blank" rel="noopener" style="--card-index: 1" data-umami-event="software_card_click" data-umami-props='{"target":"bookmark_site"}'>
-                <div class="card-cover product-screenshot-cover">
+            <a class="product-entry" href="https://nav.oneopc.ai/" target="_blank" rel="noopener" data-umami-event="software_card_click" data-umami-props='{"target":"bookmark_site"}'>
+                <div class="product-preview">
                     <picture>
                         <source srcset="images/zhijing-product-screenshot.webp" type="image/webp">
                         <img class="product-screenshot" src="images/zhijing-product-screenshot.png" alt="万象导航产品界面截图" width="1440" height="900" loading="lazy" decoding="async">
                     </picture>
                 </div>
-                <div class="card-body">
-                    <span class="card-tag"><i class="fas fa-compass"></i> 生产力工作台</span>
-                    <h2 class="card-title">万象导航</h2>
-                    <p class="card-description">
-                        聚合 5000+ 精选标签与常用工具链接，支持智能全局检索、多层级折叠分类和树状导航，让信息查找沿着清晰路径直达所需。
-                    </p>
+                <div class="product-info">
+                    <span class="product-kind"><i class="fas fa-compass"></i> 生产力工作台</span>
+                    <h2>万象导航</h2>
+                    <p class="product-summary">在 5000 多个精选标签和工具链接中搜索，或按树状分类逐层展开，找到需要的网站和工具。</p>
+                    <span class="visit">打开万象导航 ↗</span>
                 </div>
             </a>
 
-            <a class="software-card" href="https://stock.oneopc.ai/" target="_blank" rel="noopener" style="--card-index: 2" data-umami-event="software_card_click" data-umami-props='{"target":"stock_site"}'>
-                <div class="card-cover product-screenshot-cover">
+            <a class="product-entry" href="https://stock.oneopc.ai/" target="_blank" rel="noopener" data-umami-event="software_card_click" data-umami-props='{"target":"stock_site"}'>
+                <div class="product-preview">
                     <picture>
                         <img class="product-screenshot" src="images/stock-product-screenshot.webp" alt="大盘云图 A 股、港股与美股市场热力图界面" width="1280" height="800" loading="lazy" decoding="async">
                     </picture>
                 </div>
-                <div class="card-body">
-                    <span class="card-tag"><i class="fas fa-chart-line"></i> 实时市场热力图</span>
-                    <h2 class="card-title">大盘云图</h2>
-                    <p class="card-description">
-                        覆盖 A 股、港股与美股的实时市场云图，以面积呈现流通市值、颜色呈现涨跌，支持指数切换、个股搜索、K 线详情、历史回看与截图分享。
-                    </p>
+                <div class="product-info">
+                    <span class="product-kind"><i class="fas fa-chart-line"></i> 实时市场热力图</span>
+                    <h2>大盘云图</h2>
+                    <p class="product-summary">用色块大小看流通市值，用颜色看涨跌。支持切换 A 股、港股和美股指数，搜索个股、查看 K 线、回看历史和分享截图。</p>
+                    <span class="visit">打开大盘云图 ↗</span>
                 </div>
             </a>
         </div>
-    </div>
+    </main>
 
     <div class="footer"></div>
 
