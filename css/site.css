@@ -1,3 +1,5 @@
+@import url("./typography.css");
+
 /* 全站公共样式（由 index.html 等页面内嵌样式抽取）
  * 引入位置：所有页面 <head> 内，置于页面内联 <style> 之前
  * 负责：字体栈变量、:root 变量、基础 reset、导航、主题切换、页脚、移动端菜单、深色主题基础开关
@@ -108,13 +110,6 @@
     --radius-lg: 14px;
     --radius-md: 12px;
     --shadow: 0 20px 44px rgba(28, 39, 50, 0.13);
-
-    /* 系统字体优先，避免下载体积巨大的中文远程字体。 */
-    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
-                 "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-    --font-serif: ui-serif, Georgia, "Songti SC", STSong, "SimSun", serif;
-    --font-mono: ui-monospace, SFMono-Regular, "SF Mono",
-                 "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 * {

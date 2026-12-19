@@ -1,0 +1,17 @@
+/* All text uses the platform UI family. Keep code and icon fonts separate. */
+:root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI",
+                 "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    --font-code: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+    /* Existing heading and metadata styles use these aliases. */
+    --font-serif: var(--font-sans);
+    --font-mono: var(--font-sans);
+}
+
+body, button, input, select, textarea, optgroup {
+    font-family: var(--font-sans);
+}
+
+pre, code, kbd, samp {
+    font-family: var(--font-code);
+}

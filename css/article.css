@@ -88,7 +88,7 @@
     max-width: 780px;
     margin: 0 auto;
     color: #000;
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: var(--font-sans);
     font-size: 17px;
     line-height: 1.82;
 }
@@ -102,7 +102,7 @@
     margin-top: 1.5em;
     margin-bottom: 1em;
     color: var(--gold);
-    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: var(--font-sans);
     font-weight: 700;
 }
 
@@ -173,7 +173,7 @@
     padding: 2px 5px;
     background: #f1f4f6;
     color: #4a6376;
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 0.9em;
 }
 
@@ -195,7 +195,7 @@
     display: block;
     margin-bottom: 12px;
     color: var(--gold);
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -208,7 +208,7 @@
     padding: 0;
     background: transparent;
     color: inherit;
-    font-family: var(--font-mono);
+    font-family: var(--font-code);
     font-size: 14px;
 }
 
