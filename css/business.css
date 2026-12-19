@@ -34,17 +34,14 @@
     padding: clamp(28px,4vw,48px);
 }
 .work-intro {
+    display: grid;
+    align-content: center;
+    min-height: 280px;
     background: linear-gradient(90deg,var(--night) 39%,transparent 72%),
-        url(../images/about-desk.webp) right 58% / max(59%, 560px) auto no-repeat var(--night);
+        url(../images/about-desk.webp) right 54% / max(59%, 560px) auto no-repeat var(--night);
 }
 .work-intro p, .club-details p { color: #e7f1f5; margin: 15px 0 24px; }
-.work-intro p { max-width: min(480px,49%); font-size: 17px; }
-.work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-.work-actions button { background: var(--sun); color: var(--night); }
-.work-actions i { margin-right: 5px; }
-.work-actions button:hover { background: #f3df95; }
-.work-actions a { color: white; text-decoration: none; }
-.work-actions a:hover { text-decoration: underline; }
+.work-intro p { margin-bottom: 0; max-width: min(480px,49%); font-size: 17px; }
 .work-grid, .club-details {
     display: grid;
     grid-template-columns: repeat(3,minmax(0,1fr));
@@ -78,8 +75,8 @@
 .work-grid button { background: var(--primary); color: white; }
 .work-grid button:hover { background: var(--night); }
 #community { scroll-margin-top: 90px; }
-.club-copy img { float: right; width: 94px; height: auto; margin-left: 12px; }
-.club-copy p { color: var(--ink-soft); margin-top: 8px; }
+.club-copy { display: flex; align-items: center; justify-content: space-between; flex-direction: row-reverse; }
+.club-copy img { width: 70px; height: auto; }
 .club-details article {
     display: flex;
     flex-direction: column;
@@ -115,14 +112,10 @@
 }
 @media (max-width: 780px) {
     .work-grid, .club-details { grid-template-columns: 1fr; }
-    .club-copy img { width: 70px; }
     .club-details img { aspect-ratio: auto; }
     .quote span { min-height: 0; }
     .work-intro { background: linear-gradient(0deg,transparent 32vw,var(--night) 52vw),url(../images/about-desk.webp) center bottom/100% auto no-repeat var(--night); padding: 26px 22px 51vw; }
-    .work-intro p { max-width: none; font-size: 16px; }
-    .work-actions { gap: 16px; }
-    .work-actions button { padding: 10px 14px; }
-    .work-actions a { font-size: 14px; }
+    .work-intro p { margin-bottom: 0; max-width: none; font-size: 16px; }
     .business-page h2 { font-size: 26px; }
     .work-grid img { height: 142px; }
 }
