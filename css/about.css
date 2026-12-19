@@ -159,14 +159,23 @@
 }
 .volumes i:first-child { margin: 0 12% 0 5%; border-color: var(--gold); }
 .volumes i:nth-child(2) { margin-left: 12%; border-color: #235b78; }
-#services h2 { margin-bottom: 26px; }
+#services {
+    background: var(--surface);
+    color: var(--ink);
+}
+#services h2 {
+    color: var(--ink);
+    margin-bottom: 24px;
+}
 .about-service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .about-service-card {
     position: relative;
+    overflow: hidden;
     padding: 0 16px 22px;
-    border: 1px solid #cddfe733;
+    border: 1px solid transparent;
     border-radius: var(--radius-lg);
-    background: #041c2c66;
+    background: linear-gradient(145deg, #0d2d44, #1b4a64 68%, #4d768b);
+    color: #e7f1f5;
     text-align: center;
 }
 .about-service-card img {
@@ -177,8 +186,8 @@
     margin-bottom: 12px;
     background: radial-gradient(ellipse, #80aec13d, transparent 70%);
 }
-.scene .about-service-card h3 { font-size: 20px; margin-bottom: 7px; }
-.scene .about-service-card p { text-wrap: balance; font-size: 14px; }
+.scene .about-service-card h3 { font-size: 20px; color: white; margin-bottom: 7px; }
+.scene .about-service-card p { text-wrap: balance; font-size: 14px; color: #e7f1f5; }
 .about-service-price { text-wrap: balance; display: block; margin-top: 12px; color: #e5cf74; font: 650 14px/1.6 var(--font-sans); }
 .about-service-price span::before { content: " · "; }
 .about-service-card-button {
