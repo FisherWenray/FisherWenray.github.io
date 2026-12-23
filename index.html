@@ -2079,28 +2079,30 @@
         .home-service-list {
             position: relative;
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
         }
 
         .home-service-row {
-            display: grid;
-            grid-template-columns: 48px minmax(0, 1fr);
-            align-items: start;
-            gap: 16px;
-            min-height: 156px;
-            padding: 24px;
-            border: 1px solid rgba(var(--primary-rgb), .18);
-            border-radius: 16px;
-            background: rgba(255, 255, 255, .36);
-            box-shadow: 0 14px 32px rgba(var(--primary-rgb), .07);
-            transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 14px 18px 22px;
+            border: 1px solid rgba(16, 47, 67, 0.1);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #ffffff 0%, #f7fafb 100%);
+            color: var(--ink);
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(16, 47, 67, 0.05);
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
         }
 
         .home-service-row:hover {
-            transform: translateY(-3px);
-            border-color: rgba(var(--primary-rgb), .36);
-            box-shadow: 0 18px 38px rgba(var(--primary-rgb), .11);
+            transform: translateY(-2px);
+            border-color: rgba(35, 91, 120, 0.28);
+            box-shadow: 0 12px 28px rgba(16, 47, 67, 0.09);
         }
 
         .home-service-button {
@@ -2108,55 +2110,53 @@
             appearance: none;
             color: inherit;
             font: inherit;
-            text-align: left;
+            text-align: center;
             cursor: pointer;
         }
 
-        .home-service-button:hover { background: rgba(var(--primary-rgb), .045); }
+        .home-service-button:hover { border-color: var(--gold); }
+        .home-service-button:hover .service-action { color: #9c7d1c; }
         .home-service-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-        .home-service-meta {
-            display: grid;
-            place-items: center;
-        }
-
-        .home-service-icon {
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-            border: 1px solid rgba(var(--primary-rgb), .2);
-            border-radius: 50%;
-            color: var(--gold);
-            background: rgba(var(--primary-rgb), .055);
+        .home-service-art {
+            display: block;
+            width: 100%;
+            height: 124px;
+            object-fit: contain;
+            padding: 8px 6px 4px;
+            margin-bottom: 10px;
+            background: radial-gradient(ellipse at 50% 54%, rgba(35, 91, 120, 0.06), transparent 70%);
+            filter: brightness(0.86) contrast(1.14) saturate(1.18) drop-shadow(0 5px 10px rgba(16, 47, 67, 0.1));
         }
 
         .home-service-copy h3 {
-            margin: 0 0 10px;
+            margin: 0 0 7px;
             color: var(--ink);
-            font: 700 clamp(20px, 2vw, 25px)/1.35 var(--font-serif);
+            font: 700 19px/1.3 var(--font-serif);
         }
 
         .home-service-copy p {
-            max-width: 760px;
             margin: 0;
             color: var(--ink-soft);
-            font-size: 13.5px;
-            line-height: 1.65;
+            font-size: 14px;
+            line-height: 1.7;
+            text-wrap: balance;
         }
 
         .home-service-copy .service-price {
             display: block;
-            margin-top: 11px;
-            color: var(--gold);
-            font: 650 12.5px/1.4 var(--font-sans);
+            margin-top: 12px;
+            color: #9c7d1c;
+            font: 650 14px/1.6 var(--font-sans);
+            text-wrap: balance;
         }
 
         .home-service-copy .service-action {
             display: block;
-            margin-top: 5px;
-            color: var(--ink-soft);
-            font: 600 12px/1.4 var(--font-sans);
+            margin-top: 6px;
+            color: var(--primary);
+            font: 600 13px/1.6 var(--font-sans);
+            transition: color .2s ease;
         }
 
         .home-content-section {
@@ -2346,6 +2346,10 @@
         }
 
         @media (max-width: 1040px) {
+            .home-service-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .home-product-gallery {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -2431,21 +2435,6 @@
                 min-height: 0;
             }
 
-            .home-service-row {
-                grid-template-columns: 46px minmax(0, 1fr);
-                gap: 14px;
-                padding: 22px;
-            }
-
-            .home-service-meta {
-                place-items: center;
-            }
-
-            .home-service-icon {
-                width: 38px;
-                height: 38px;
-            }
-
             .home-content-section {
                 padding: 0 !important;
             }
@@ -2467,6 +2456,28 @@
 
             .home-service-list {
                 grid-template-columns: minmax(0, 1fr);
+            }
+
+            .home-service-row {
+                align-items: flex-start;
+                padding: 18px 14px 18px 34%;
+                text-align: left;
+            }
+
+            .home-service-button {
+                text-align: left;
+            }
+
+            .home-service-art {
+                position: absolute;
+                left: 6px;
+                width: 30%;
+                height: auto;
+                top: 50%;
+                translate: 0 -50%;
+                padding: 2px;
+                background: none;
+                margin-bottom: 0;
             }
         }
 
@@ -2495,18 +2506,12 @@
                 padding: 21px 17px;
             }
 
-            .home-service-row {
-                grid-template-columns: minmax(0, 1fr);
-                min-height: 0;
-                padding: 20px;
-            }
-
-            .home-service-icon {
-                display: none;
-            }
-
             .home-service-copy h3 {
-                font-size: 21px;
+                font-size: 18px;
+            }
+
+            .home-service-copy .service-price {
+                margin-top: 6px;
             }
 
             .home-service-copy p {
@@ -2516,6 +2521,8 @@
 
         @media (prefers-reduced-motion: reduce) {
             .hero-flying-fish { animation: none; }
+            .home-service-row { transition: none; }
+            .home-service-row:hover { transform: none; }
         }
 
         /* Blue-hour night-flight theme: preserve the homepage layout, replace the heavy black visual layer. */
@@ -2734,28 +2741,31 @@
         }
 
         [data-theme='dark'] .home-service-row {
-            border-color: rgba(42, 82, 104, .18) !important;
-            background: linear-gradient(145deg, rgba(247, 250, 250, .68), rgba(223, 234, 238, .72));
-            box-shadow: 0 16px 38px rgba(35, 72, 92, .1);
+            border-color: rgba(16, 47, 67, 0.1) !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fafb 100%);
+            box-shadow: 0 6px 18px rgba(16, 47, 67, 0.05);
+        }
+
+        [data-theme='dark'] .home-service-row:hover {
+            border-color: rgba(35, 91, 120, 0.28) !important;
+            box-shadow: 0 12px 28px rgba(16, 47, 67, 0.09);
+        }
+
+        [data-theme='dark'] .home-service-button:hover {
+            border-color: var(--gold) !important;
         }
 
         [data-theme='dark'] .home-service-row:last-child {
-            border-bottom-color: rgba(42, 82, 104, .18) !important;
-        }
-
-        [data-theme='dark'] .home-service-icon {
-            color: var(--gold) !important;
-            background: rgba(255, 255, 255, .44) !important;
-            border-color: rgba(35, 91, 120, .18) !important;
+            border-bottom-color: rgba(16, 47, 67, 0.1) !important;
         }
 
         [data-theme='dark'] .home-service-copy h3 {
-            color: #15384d !important;
+            color: #102f43 !important;
             text-shadow: none !important;
         }
 
         [data-theme='dark'] .home-service-copy p {
-            color: #586e79 !important;
+            color: #566c78 !important;
         }
 
         [data-theme='dark'] .home-content-lead .showcase-card {
@@ -3078,23 +3088,23 @@
 
             <div class="home-service-list">
                 <article class="home-service-row">
-                    <div class="home-service-meta"><span class="home-service-icon" aria-hidden="true"><i class="fas fa-robot"></i></span></div>
+                    <img class="home-service-art" src="images/about-ai.svg" alt="" width="240" height="170" loading="lazy" decoding="async">
                     <div class="home-service-copy"><h3>企业 AI 落地服务</h3><p>业务诊断 · 方案设计 · AI 生产落地</p><span class="service-price">根据具体需求报价</span></div>
                 </article>
 
                 <article class="home-service-row">
-                    <div class="home-service-meta"><span class="home-service-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></span></div>
+                    <img class="home-service-art" src="images/about-code.svg" alt="" width="240" height="170" loading="lazy" decoding="async">
                     <div class="home-service-copy"><h3>软件定制开发</h3><p>网站 · 小程序 · APP · AI 工具</p><span class="service-price">根据需求难度专项报价</span></div>
                 </article>
 
                 <article class="home-service-row">
-                    <div class="home-service-meta"><span class="home-service-icon" aria-hidden="true"><i class="fas fa-chalkboard-user"></i></span></div>
+                    <img class="home-service-art" src="images/about-class.svg" alt="" width="240" height="170" loading="lazy" decoding="async">
                     <div class="home-service-copy"><h3>AI 线下培训</h3><p>AI 工具 · 工作流 · 智能体实战</p><span class="service-price">2000–5000 元 / 次</span></div>
                 </article>
 
                 <button class="home-service-row home-service-button" type="button" aria-haspopup="dialog" aria-controls="communityQRModal" onclick="openCommunityQRModal()">
-                    <div class="home-service-meta"><span class="home-service-icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span></div>
-                    <div class="home-service-copy"><h3>知识星球</h3><p>一人公司 · AI 实践 · 产品经营</p><span class="service-price">299 元 / 年</span><span class="service-action">点击弹窗，扫码加入星球</span></div>
+                    <img class="home-service-art" src="images/about-planet.svg" alt="" width="240" height="170" loading="lazy" decoding="async">
+                    <div class="home-service-copy"><h3>知识星球</h3><p>一人公司 · AI 实践 · 产品经营</p><span class="service-price">299 元 / 年</span><span class="service-action">查看加入方式 ↗</span></div>
                 </button>
 
             </div>
