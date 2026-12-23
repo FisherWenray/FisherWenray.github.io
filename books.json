@@ -1,0 +1,10 @@
+{
+  "books": [
+    {
+      "id": "xingsi-wujie",
+      "title": "《行思无界》",
+      "url": "books.html",
+      "cover": "images/xingsi-wujie-cover.svg"
+    }
+  ]
+}
