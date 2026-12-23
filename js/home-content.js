@@ -41,13 +41,38 @@
         ]);
         return result;
     }
+    function syncEntryMedia(img, src) {
+        const media = img && img.closest('.home-content-entry-media');
+        if (!media) return;
+        const coverUrl = src || img.getAttribute('src') || '';
+        if (coverUrl) {
+            let backdrop = media.querySelector('.home-content-entry-backdrop');
+            if (!backdrop) {
+                backdrop = document.createElement('img');
+                backdrop.className = 'home-content-entry-backdrop';
+                backdrop.alt = '';
+                backdrop.setAttribute('aria-hidden', 'true');
+                backdrop.decoding = 'async';
+                backdrop.referrerPolicy = 'no-referrer';
+                media.insertBefore(backdrop, media.firstChild);
+            }
+            if (backdrop.getAttribute('src') !== coverUrl) backdrop.src = coverUrl;
+            media.classList.add('has-backdrop');
+        }
+        const updateAspect = () => {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            media.classList.toggle('is-landscape', (img.naturalWidth / img.naturalHeight) >= 1.5);
+        };
+        img.onload = updateAspect;
+        if (img.complete && img.naturalWidth) updateAspect();
+    }
     function applyCard(kind, item) {
         if (!item) return;
         const article = kind === 'article';
         const card = document.querySelector(article ? '#latestArticleList > a' : `#homeLatest${kind[0].toUpperCase() + kind.slice(1)}`);
         if (!card) return;
         const title = card.querySelector(article ? '.product-name' : 'h3');
-        const img = card.querySelector('img');
+        const img = card.querySelector('img:not(.home-content-entry-backdrop)');
         card.href = item.url;
         card.setAttribute('aria-label', item.title);
         if (title) { title.textContent = item.title; title.title = item.title; }
@@ -55,9 +80,14 @@
             card.querySelectorAll('picture source').forEach(source => source.remove());
             img.removeAttribute('srcset');
             img.removeAttribute('sizes');
-            img.onerror = () => { img.onerror = null; img.src = placeholder; };
+            img.onerror = () => {
+                img.onerror = null;
+                img.src = placeholder;
+                syncEntryMedia(img, placeholder);
+            };
             img.src = item.cover;
             img.alt = `${item.title}封面`;
+            syncEntryMedia(img, item.cover);
         }
         if (article) {
             card.querySelector('.product-desc').textContent = item.description || '';
@@ -89,6 +119,9 @@
     if (typeof module !== 'undefined' && module.exports) module.exports = { latest, loadLatest };
     if (typeof document !== 'undefined') {
         let pending = false;
+        function syncInitialMedia() {
+            document.querySelectorAll('.home-content-entry-media > img:not(.home-content-entry-backdrop)').forEach(img => syncEntryMedia(img));
+        }
         async function refresh() {
             if (pending || document.hidden) return;
             pending = true;
@@ -102,8 +135,12 @@
                 });
             } finally { pending = false; }
         }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refresh, { once: true });
-        else refresh();
+        function start() {
+            syncInitialMedia();
+            refresh();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+        else start();
         root.addEventListener('pageshow', refresh);
         document.addEventListener('visibilitychange', refresh);
         setInterval(refresh, 5 * 60 * 1000);
