@@ -270,6 +270,22 @@
       "image": "articles/wx-921eb28d41ba.assets/000-d5778908468f.jpg",
       "imageWidth": 1017,
       "imageHeight": 432
+    },
+    {
+      "id": "wx-07a273f90eaf",
+      "title": "马斯克、李飞飞点赞！2027年AI将迎来十倍加速",
+      "description": "AI 领域的一切都在持续加速。Elad Gil 对 2027 年 AI 发展趋势的深度预测：认知与部署鸿沟、智能体集群、网络安全债务、弱与强 RSI、生物制药与时间错位。",
+      "author": "Elad Gil",
+      "date": "2026-12-20",
+      "category": "随笔",
+      "tags": [],
+      "markdown": "articles/wx-07a273f90eaf.md",
+      "sourceUrl": "https://mp.weixin.qq.com/s/QJtP0394bMpLFKN_gWGklA",
+      "sourcePlatform": "微信公众号",
+      "readTime": 23,
+      "image": "articles/wx-07a273f90eaf.assets/000-0dfecec8cdc5.jpg",
+      "imageWidth": 1128,
+      "imageHeight": 480
     }
   ]
 }
