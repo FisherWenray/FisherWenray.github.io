@@ -614,3 +614,42 @@ body .blog-layout .content-card:hover img {
     object-fit: contain;
     transform: none;
 }
+
+/* Home content cards show the corresponding work instead of category icons. */
+body .home-content-lead .showcase-card {
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    justify-content: flex-start;
+}
+body .home-content-lead .showcase-card::before,
+body .home-content-lead .showcase-card::after { display: none !important; }
+.home-content-feature-media {
+    width: 100%;
+    aspect-ratio: 2.35 / 1;
+    flex: 0 0 auto;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .06);
+}
+.home-content-feature-media picture { display: block; width: 100%; height: 100%; }
+.home-content-feature-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+body .home-content-lead .product-info { padding: 24px 28px; flex: 1; justify-content: flex-start; }
+body .home-content-lead .product-name { font-size: clamp(23px, 2.3vw, 33px); }
+body .home-content-lead .home-content-action { margin-top: auto; padding-top: 20px; }
+body .home-content-rail .home-content-entry { padding: 0; gap: 0; overflow: hidden; }
+.home-content-entry-media { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: rgba(35, 91, 120, .07); flex: 0 0 auto; }
+.home-content-entry-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.home-content-entry-media-book { background: linear-gradient(135deg, #d2dfe5, #edf2f3); }
+body .home-content-entry > div { padding: 16px 18px 18px; }
+body .home-content-entry h3 { font-size: 17px; }
+@media (max-width: 680px) {
+    body .home-content-lead .product-info { padding: 20px; }
+    body .home-content-lead .product-name { font-size: 23px; }
+    body .home-content-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body .home-content-entry h3 { font-size: 15px; }
+    body .home-content-entry > div { padding: 12px; }
+    body .home-content-entry-meta { font-size: 9px; line-height: 1.5; }
+}
+.home-content-entry-media { position: relative; }
+.home-content-entry-media img { position: absolute; inset: 0; }

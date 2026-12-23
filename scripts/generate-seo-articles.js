@@ -492,6 +492,7 @@ function updateArticleSurfaces(articles) {
     const cardEnd = html.indexOf('</a>', cardStart);
     if (start < 0 || cardStart < 0 || cardEnd < 0) throw new Error('Homepage latest article region changed');
     const card = `<a class="product-card showcase-card" href="posts/${escapeHtml(lead.id)}.html">
+                        <div class="home-content-feature-media">${hubImage(lead, false)}</div>
                         <div class="product-info">
                             <span class="home-content-label"><i class="fas fa-pen-nib"></i>LATEST / BLOG</span>
                             <div class="showcase-meta"><span><i class="far fa-calendar"></i>${escapeHtml(lead.date || '')}</span><span><i class="fas fa-tag"></i>${escapeHtml(lead.category || '')}</span></div>

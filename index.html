@@ -2865,7 +2865,7 @@
 
         }
     </style>
-    <link rel="stylesheet" href="css/blue-hour-theme.css?v=4">
+    <link rel="stylesheet" href="css/blue-hour-theme.css?v=6">
 </head>
 
 <body>
@@ -3123,6 +3123,7 @@
             <div class="home-content-layout">
                 <div class="home-content-lead" id="latestArticleList">
                     <a class="product-card showcase-card" href="posts/wx-07a273f90eaf.html">
+                        <div class="home-content-feature-media"><picture><img src="articles/wx-07a273f90eaf.assets/000-0dfecec8cdc5.jpg" alt="马斯克、李飞飞点赞！2027年AI将迎来十倍加速" width="1128" height="480" loading="lazy" decoding="async"></picture></div>
                         <div class="product-info">
                             <span class="home-content-label"><i class="fas fa-pen-nib"></i>LATEST / BLOG</span>
                             <div class="showcase-meta"><span><i class="far fa-calendar"></i>2026-12-20</span><span><i class="fas fa-tag"></i>随笔</span></div>
@@ -3134,22 +3135,22 @@
                 </div>
                 <div class="home-content-rail">
                     <a class="home-content-entry" href="books.html" data-umami-event="homepage_content_entry" data-umami-props='{"target":"book"}'>
-                        <span class="home-content-entry-icon" aria-hidden="true"><i class="fas fa-book-open"></i></span>
+                        <span class="home-content-entry-media home-content-entry-media-book"><img src="images/xingsi-wujie-cover.svg" alt="《行思无界》封面" width="480" height="640" loading="lazy" decoding="async"></span>
                         <div><span class="home-content-entry-meta">BOOK / 书籍</span><h3>《行思无界》</h3></div>
                     </a>
 
                     <a class="home-content-entry" id="homeLatestVideo" href="video.html" aria-label="查看最新视频" data-umami-event="homepage_content_entry" data-umami-props='{"target":"video"}'>
-                        <span class="home-content-entry-icon" aria-hidden="true"><i class="fas fa-clapperboard"></i></span>
-                        <div><span class="home-content-entry-meta">视频 / 最新一期</span><h3 id="homeLatestVideoTitle">最新视频</h3></div>
+                        <span class="home-content-entry-media"><img id="homeLatestVideoImage" data-source="https://i1.hdslb.com/bfs/archive/ca26f700406af1a1034019793450651e4b9b964b.jpg@672w_378h_1c.webp" src="images/home-latest-video.webp" alt="视频封面" width="672" height="378" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+                        <div><span class="home-content-entry-meta">视频 / 最新一期</span><h3 id="homeLatestVideoTitle">Gemini 4 还原《清明上河图》</h3></div>
                     </a>
 
                     <a class="home-content-entry" id="homeLatestPodcast" href="podcast.html" aria-label="查看最新播客" data-umami-event="homepage_content_entry" data-umami-props='{"target":"podcast"}'>
-                        <span class="home-content-entry-icon" aria-hidden="true"><i class="fas fa-podcast"></i></span>
+                        <span class="home-content-entry-media"><img id="homeLatestPodcastImage" src="images/xiaoyuzhou-apple-touch-icon.png" alt="文鳐夜飞播客封面" width="180" height="180" loading="lazy" decoding="async"></span>
                         <div><span class="home-content-entry-meta">播客 / 最新一期</span><h3 id="homeLatestPodcastTitle">最新播客</h3></div>
                     </a>
 
                     <a class="home-content-entry" href="music.html" data-umami-event="homepage_content_entry" data-umami-props='{"target":"music"}'>
-                        <span class="home-content-entry-icon" aria-hidden="true"><i class="fas fa-headphones"></i></span>
+                        <span class="home-content-entry-media"><img src="images/haikuo-yuxiang-netease.webp" alt="《海阔余响》音乐封面" width="512" height="512" loading="lazy" decoding="async"></span>
                         <div><span class="home-content-entry-meta">MUSIC / 原创音乐</span><h3>《海阔余响》</h3></div>
                     </a>
                 </div>
@@ -3217,6 +3218,12 @@
                     const episodeId = latestEpisode.trackId || latestEpisode.episodeGuid;
                     title.textContent = latestEpisode.trackName;
                     title.title = latestEpisode.trackName;
+                    const podcastImage = document.getElementById('homeLatestPodcastImage');
+                    const cover = latestEpisode.artworkUrl600 || latestEpisode.artworkUrl160 || latestEpisode.artworkUrl100 || data.results[0]?.artworkUrl600;
+                    if (podcastImage && cover) {
+                        podcastImage.src = cover;
+                        podcastImage.alt = `${latestEpisode.trackName}封面`;
+                    }
                     card.href = episodeId
                         ? `podcast.html?episode=${encodeURIComponent(String(episodeId))}`
                         : 'podcast.html';
@@ -3265,6 +3272,11 @@
 
             title.textContent = latestVideo.title;
             title.title = latestVideo.title;
+            const videoImage = document.getElementById('homeLatestVideoImage');
+            if (videoImage && latestVideo.cover) {
+                if (videoImage.dataset.source !== latestVideo.cover) videoImage.src = latestVideo.cover;
+                videoImage.alt = `${latestVideo.title}封面`;
+            }
             card.href = latestVideo.bvid
                 ? `video.html?video=${encodeURIComponent(latestVideo.bvid)}`
                 : (latestVideo.watchUrl || 'video.html');

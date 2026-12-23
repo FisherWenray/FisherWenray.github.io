@@ -18,3 +18,8 @@ const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const fallback = homepage.slice(homepage.indexOf('id="latestArticleList"'), homepage.indexOf('id="latestArticleList"') + 2500);
 assert.ok(fallback.includes(`href="posts/${latest[0].id}.html"`), 'Homepage fallback is stale');
 console.log('All article surfaces use current catalog titles, covers and links.');
+const homeRegion = homepage.slice(homepage.indexOf('id="latestArticleList"'), homepage.indexOf('id="latestArticleList"') + 3000);
+assert.ok(homeRegion.includes(`src="${latest[0].image}"`), 'Latest homepage article needs its matching cover');
+for (const id of ['homeLatestVideoImage', 'homeLatestPodcastImage']) {
+  assert.ok(homepage.includes(`id="${id}"`), `Missing live content image: ${id}`);
+}
