@@ -37,10 +37,13 @@ RSS 订阅：https://wenyaoyefei.com/rss.xml
 
 全部文章：[Blog 文章列表](https://wenyaoyefei.com/articles.html) | 内容总览：[我的内容](https://wenyaoyefei.com/content.html)
 
-- [一人公司大神Peter Levels《MAKE》（06）：记录并分享你的想法](https://wenyaoyefei.com/posts/011.html)：建立想法清单，通过市场而非群体思维来验证创意。
-- [一人公司大神Peter Levels《MAKE》（05）：想法先从小开始](https://wenyaoyefei.com/posts/010.html)：通过利基市场切入，从小众需求逐步扩展至平台级产品。
-- [一人公司大神Peter Levels《MAKE》（04）：想法先解决自己的问题](https://wenyaoyefei.com/posts/009.html)：创业想法应始于解决个人痛点。
-- [AI时代，做一个野生知识分子](https://wenyaoyefei.com/posts/003.html)：在 AI 时代保持独立思考、跨学科学习与非学院化探索。
+- [马斯克、李飞飞点赞！2027年AI将迎来十倍加速](https://wenyaoyefei.com/posts/wx-07a273f90eaf.html)（2026-12-20）：AI 领域的一切都在持续加速。Elad Gil 对 2027 年 AI 发展趋势的深度预测：认知与部署鸿沟、智能体集群、网络安全债务、弱与强 RSI、生物制药与时间错位。
+- [我怀念那个相信明天的六十年代](https://wenyaoyefei.com/posts/wx-31dca07fef2b.html)（2026-12-02）：从马世芳、张铁志的文字出发，重访六十年代音乐中的热望、孤独与愤怒，我怀念那个相信明天的年代。
+- [FDE是AI时代的gatekeeper](https://wenyaoyefei.com/posts/wx-459d485863e5.html)（2026-08-05）：从 MIT 学者 Thomas Allen 的 Gatekeeper 理论出发，解析前线部署工程师（FDE）如何在 AI 技术与企业真实业务之间完成需求与技术方案的双向翻译，真正推动企业 AI 落地。
+- [间隔年：我还年轻，我渴望上路-《渡人渡己》专题整理](https://wenyaoyefei.com/posts/wx-60aaae45f1fc.html)（2026-04-27）：整理自《投资悟道，渡人渡己》专题节目，记录一位年轻人通过徒步、打工、搭车与骑行进藏完成间隔年的真实经历，探讨“见天地、见众生、见自己”与自由人生选择。
+- [OPC时代，《make》序言和想法的读后感](https://wenyaoyefei.com/posts/wx-f51eb11032fe.html)（2026-04-23）：结合 AI 与一人公司（OPC）时代背景，从重实践、发挥个人独特性、切入利基市场以及“idea 比 build 更重要”四个维度，分享 Pieter Levels《MAKE》读后思考。
+- [一人公司大神Peter Levels《MAKE》（06）：记录并分享你的想法](https://wenyaoyefei.com/posts/011.html)（2026-03-02）：建立想法清单，通过市场而非群体思维来验证创意，并勇敢分享以获得真实反馈。
+- [AI时代，做一个野生知识分子](https://wenyaoyefei.com/posts/003.html)（2025-02-08）：在 AI 时代重新理解“野生知识分子”：保持独立思考、跨学科学习与非学院化探索，在技术与人文之间建立自己的知识体系。
 - [《行思无界》在线阅读](https://wenyaoyefei.com/books.html)：文鳐夜飞原创长文/电子书（共 6 章）。
 - [文鳐夜飞播客](https://wenyaoyefei.com/podcast.html)：分享一人公司、投资悟道、自我成长、技术与自由生活（Apple Podcasts / 小宇宙）。
 

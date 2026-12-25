@@ -23,3 +23,13 @@ assert.ok(homeRegion.includes(`src="${latest[0].image}"`), 'Latest homepage arti
 for (const id of ['homeLatestVideoImage', 'homeLatestPodcastImage']) {
   assert.ok(homepage.includes(`id="${id}"`), `Missing live content image: ${id}`);
 }
+const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+for (const url of [
+  `https://wenyaoyefei.com/posts/${latest[0].id}.html`,
+  'https://wenyaoyefei.com/posts/wx-459d485863e5.html',
+  'https://wenyaoyefei.com/books.html',
+  'https://wenyaoyefei.com/podcast.html',
+]) {
+  assert.ok(llms.includes(url), `llms.txt is missing ${url}`);
+}
+console.log('llms.txt featured articles and evergreen links verified.');

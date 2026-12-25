@@ -589,6 +589,71 @@ function updateArticleSurfaces(articles) {
   if (fs.existsSync(articleIndex)) fs.writeFileSync(articleIndex, updateSocialPreview(fs.readFileSync(articleIndex, 'utf8'), lead), 'utf8');
 }
 
+const LLMS_PINNED_ARTICLE_IDS = ['wx-459d485863e5', '011', '003'];
+
+function updateLlmsTxt(articles) {
+  const llmsPath = path.join(repoRoot, 'llms.txt');
+  if (!fs.existsSync(llmsPath)) return;
+  const content = fs.readFileSync(llmsPath, 'utf8');
+  const heading = '## 精选内容与原创文章';
+  const start = content.indexOf(heading);
+  if (start < 0) throw new Error('llms.txt is missing "## 精选内容与原创文章" section');
+  const afterHeading = start + heading.length;
+  const nextSection = content.indexOf('\n## ', afterHeading);
+  const sectionEnd = nextSection >= 0 ? nextSection : content.length;
+  const body = content.slice(afterHeading, sectionEnd);
+
+  const lines = body.replace(/^\r?\n/, '').replace(/\r?\n$/, '').split(/\r?\n/);
+  const introLines = [];
+  const otherBullets = [];
+  let inList = false;
+  for (const line of lines) {
+    if (line.startsWith('- ')) {
+      inList = true;
+      if (!/https:\/\/wenyaoyefei\.com\/posts\/[^)]+\.html/.test(line)) {
+        otherBullets.push(line);
+      }
+    } else if (!inList) {
+      introLines.push(line);
+    } else if (line.trim() !== '') {
+      otherBullets.push(line);
+    }
+  }
+  while (introLines.length && introLines[0].trim() === '') {
+    introLines.shift();
+  }
+  while (introLines.length && introLines[introLines.length - 1].trim() === '') {
+    introLines.pop();
+  }
+
+  const sorted = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const selected = sorted.slice(0, 5);
+  const seen = new Set(selected.map((article) => article.id));
+  for (const pinnedId of LLMS_PINNED_ARTICLE_IDS) {
+    if (seen.has(pinnedId)) continue;
+    const found = sorted.find((article) => article.id === pinnedId);
+    if (found) {
+      selected.push(found);
+      seen.add(pinnedId);
+    }
+  }
+
+  const articleBullets = selected.map((article) => {
+    const cleanTitle = stripHtmlTags(article.title || '').replace(/\s+/g, ' ').trim();
+    const cleanDesc = stripHtmlTags(article.description || '').replace(/\s+/g, ' ').trim();
+    const datePart = article.date ? `（${article.date}）` : '';
+    return `- [${cleanTitle}](https://wenyaoyefei.com/posts/${article.id}.html)${datePart}：${cleanDesc}`;
+  });
+
+  const introBlock = introLines.length ? `\n\n${introLines.join('\n')}` : '';
+  const listLines = [...articleBullets, ...otherBullets];
+  const listBlock = listLines.length ? `\n\n${listLines.join('\n')}` : '';
+  const trailing = nextSection >= 0 ? '\n' : '';
+  const updated = content.slice(0, afterHeading) + introBlock + listBlock + trailing + '\n' + (nextSection >= 0 ? content.slice(sectionEnd + 1) : '');
+  fs.writeFileSync(llmsPath, updated, 'utf8');
+  console.log(`Successfully updated llms.txt (${selected.length} featured articles)`);
+}
+
 function main() {
   const raw = fs.readFileSync(articlesJsonPath, 'utf8');
   const data = JSON.parse(raw);
@@ -629,6 +694,7 @@ function main() {
   const safeArticles = prepared.map((entry) => entry.article);
   updateArticleIndex(safeArticles);
   updateArticleSurfaces(safeArticles);
+  updateLlmsTxt(safeArticles);
   generateSitemap(safeArticles, { refreshStatic });
   generateRssFeed(safeArticles);
 }
