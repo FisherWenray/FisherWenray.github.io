@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import urllib.request
 
@@ -24,10 +25,14 @@ if str(REPO) not in sys.path:
 from scripts.optimize_site import optimize  # noqa: E402
 
 # Never served: repository tooling, working notes and editor clutter.
-PRIVATE_DIRS = ('.github', 'work', 'docs', 'scripts', 'tmp-html-shots')
+PRIVATE_DIRS = ('.github', 'work', 'docs', 'scripts', 'tmp-html-shots', 'images/_originals')
 PRIVATE_FILES = (
     '.gitattributes', '.gitignore', 'seo-guide.html', 'update_menu.js',
     'wechat_theme.css', '剪贴板文本.txt',
+    'images/haikuo-yuxiang-netease.png',
+    'images/bookmark-logo.png',
+    'images/stock-logo.png',
+    'articles/article-005.assets/ab7bca8a7a41be0479fdfec0d68c94f.jpg',
 )
 PRIVATE_PATTERNS = (
     '*.md', '*.py', '*.pyc', '*.ps1', '*.code-workspace', '.DS_Store', '._*',
@@ -236,10 +241,91 @@ def prerender(root, episodes_loader=fetch_podcast_episodes):
     print(f'Prerendered {len(douyin)} videos, {len(bilibili)} media videos, {len(episodes)} podcast episodes.')
 
 
+SITE_ORIGIN = 'https://wenyaoyefei.com/'
+SITEMAP_PAGE_SOURCES = {
+    'index.html': ('index.html', 'articles.json', 'videos.json', 'bilibili-videos.json', 'books.json', 'music.json'),
+    'content.html': ('content.html', 'articles.json', 'videos.json', 'bilibili-videos.json', 'books.json', 'music.json'),
+    'articles.html': ('articles.html', 'articles.json'),
+    'video.html': ('video.html', 'videos.json'),
+    'media.html': ('media.html', 'bilibili-videos.json'),
+    'books.html': ('books.html', 'books.json'),
+    'music.html': ('music.html', 'music.json'),
+}
+DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def _is_full_git_repo(repo_dir):
+    if not (repo_dir / '.git').exists():
+        return False
+    try:
+        out = subprocess.check_output(
+            ['git', 'rev-parse', '--is-shallow-repository'],
+            cwd=repo_dir, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        return out == 'false'
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
+def _git_lastmod(repo_dir, rel_paths):
+    existing = [rel for rel in rel_paths if (repo_dir / rel).exists()]
+    if not existing:
+        return ''
+    try:
+        return subprocess.check_output(
+            ['git', 'log', '-1', '--format=%cs', '--', *existing],
+            cwd=repo_dir, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ''
+
+
+def refresh_sitemap(root, repo_dir=REPO):
+    """Update sitemap.xml <lastmod> dates from full git history when available."""
+    sitemap_path = root / 'sitemap.xml'
+    if not sitemap_path.is_file() or not _is_full_git_repo(Path(repo_dir)):
+        return 0
+    repo_dir = Path(repo_dir)
+    article_md = {}
+    articles_json = repo_dir / 'articles.json'
+    if articles_json.is_file():
+        for item in json.loads(articles_json.read_text(encoding='utf-8')).get('articles', []):
+            if item.get('id') and item.get('markdown'):
+                article_md[f'posts/{item["id"]}.html'] = item['markdown']
+
+    updated_count = 0
+    xml = sitemap_path.read_text(encoding='utf-8')
+
+    def replace_entry(match):
+        nonlocal updated_count
+        loc, old_date = match[1].strip(), match[2].strip()
+        if not loc.startswith(SITE_ORIGIN):
+            return match[0]
+        rel = loc[len(SITE_ORIGIN):] or 'index.html'
+        if rel in article_md:
+            # Keep original publication date unless the article markdown itself was edited later.
+            git_date = _git_lastmod(repo_dir, (article_md[rel],))
+        else:
+            sources = SITEMAP_PAGE_SOURCES.get(rel, (rel,))
+            git_date = _git_lastmod(repo_dir, sources)
+        candidates = [d for d in (old_date, git_date) if DATE_RE.match(d)]
+        new_date = max(candidates) if candidates else old_date
+        if new_date != old_date:
+            updated_count += 1
+        return f'<loc>{loc}</loc>\n    <lastmod>{new_date}</lastmod>'
+
+    new_xml = re.sub(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', replace_entry, xml)
+    if new_xml != xml:
+        sitemap_path.write_text(new_xml, encoding='utf-8')
+    print(f'Refreshed {updated_count} sitemap lastmod dates.')
+    return updated_count
+
+
 def build(root, episodes_loader=fetch_podcast_episodes):
     root = Path(root).resolve()
     ensure_export(root)
     prune(root)
+    refresh_sitemap(root)
     prerender(root, episodes_loader)
     optimize(root)
 

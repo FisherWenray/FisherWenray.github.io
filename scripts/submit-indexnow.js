@@ -8,7 +8,10 @@ const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
 async function main() {
   const root = path.resolve(__dirname, '..');
-  const sitemapPath = path.join(root, 'sitemap.xml');
+  const sitemapFlag = process.argv.indexOf('--sitemap');
+  const sitemapPath = sitemapFlag >= 0 && process.argv[sitemapFlag + 1]
+    ? path.resolve(process.argv[sitemapFlag + 1])
+    : path.join(root, 'sitemap.xml');
   const keyFilePath = path.join(root, `${KEY}.txt`);
 
   if (!fs.existsSync(keyFilePath)) {

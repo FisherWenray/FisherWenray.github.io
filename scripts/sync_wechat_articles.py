@@ -214,6 +214,50 @@ def refresh_covers(repo,sources,browser,apply=False):
    print('Cover refresh failed: '+source.get('title','')+' — '+str(exc),flush=True)
  return result
 
+def strip_leading_title(text,title):
+ s=re.sub(r'\s+',' ',text or '').strip()
+ t=re.sub(r'\s+',' ',title or '').strip()
+ if not s or not t:return s
+ if s.startswith(t):
+  s=s[len(t):].lstrip(' \t:：-—–|｜·•,，。.!！?？;；')
+ return s
+
+def truncate_sentence(text,target_len=95,max_first_sentence=120):
+ s=re.sub(r'\s+',' ',text or '').strip()
+ if not s:return ''
+ if len(s)<=target_len and s[-1] in '。！？!?…':return s
+ sentences=re.findall(r'[^。！？!?]+[。！？!?]?',s)
+ acc=''
+ for part in sentences:
+  part=part.strip()
+  if not part:continue
+  if not acc:
+   if len(part)<=max_first_sentence:
+    acc=part
+    if acc[-1] in '。！？!?':
+     if len(acc)>=45:return acc
+   else:
+    break
+  elif len(acc)+len(part)<=target_len:
+   acc+=part
+  else:
+   return acc
+ if acc:
+  return acc if acc[-1] in '。！？!?…' else acc+'…'
+ head=s[:max_first_sentence]
+ m=None
+ for m in re.finditer(r'[，,；;：:、]',head):pass
+ if m and m.start()>=30:
+  return head[:m.start()].rstrip()+'…'
+ return head.rstrip()+'…'
+
+def extract_description(raw_description,body_text,title='',target_len=95):
+ raw=strip_leading_title(raw_description,title)
+ if raw and 20<=len(raw)<=120 and raw[-1] in '。！？!?…':
+  return raw
+ body=strip_leading_title(body_text,title)
+ return truncate_sentence(body or raw,target_len=target_len)
+
 def category_for(title):
  if re.search(r'MAKE|OPC|FDE',title,re.I):return '一人公司'
  if re.search(r'A股|交易|投资|手续费',title):return '投资悟道'
@@ -237,7 +281,7 @@ def import_articles(repo,sources,browser,apply=False):
    key='wx-'+hashlib.sha256(url.encode()).hexdigest()[:12]
    relative=Path('articles')/(key+'.md');md_path=repo/relative
    if md_path.exists():raise ValueError('Uncatalogued article path exists; refused overwrite')
-   metadata={'id':key,'title':a['title'],'description':a['description'] or re.sub(r'\s+',' ',a['text']).strip()[:140], 'author':a['author'] or source.get('account',''),'date':date,'category':category_for(a['title']),'tags':[],'markdown':str(relative),'sourceUrl':url,'sourcePlatform':'微信公众号','readTime':max(1,math.ceil(len(a['text'])/400))}
+   metadata={'id':key,'title':a['title'],'description':extract_description(a.get('description',''),a.get('text',''),a.get('title','')), 'author':a['author'] or source.get('account',''),'date':date,'category':category_for(a['title']),'tags':[],'markdown':str(relative),'sourceUrl':url,'sourcePlatform':'微信公众号','readTime':max(1,math.ceil(len(a['text'])/400))}
    if not apply:result['added'].append(metadata);continue
    assets=repo/'articles'/(key+'.assets');mapping={}
    for i,u in enumerate(dict.fromkeys(a['images']),1):

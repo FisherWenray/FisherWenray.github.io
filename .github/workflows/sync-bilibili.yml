@@ -18,6 +18,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,3 +38,6 @@ jobs:
           path: ${{ runner.temp }}/public-site
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: node scripts/submit-indexnow.js --sitemap "$RUNNER_TEMP/public-site/sitemap.xml"

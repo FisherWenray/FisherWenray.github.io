@@ -45,6 +45,30 @@ class ExportTests(unittest.TestCase):
             self.assertNotEqual(home.read_text(), first)
             self.assertIn('新视频', (root / 'js/videos-data.js').read_text())
 
+    def test_root_images_responsive_and_data_src_untouched(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            for name in ('js', 'images', 'images/_originals', 'articles', 'posts'):
+                (root / name).mkdir(parents=True, exist_ok=True)
+            for name in ('videos', 'bilibili-videos'):
+                (root / (name + '.json')).write_text('{"videos":[]}')
+            shot = root / 'images/shot.png'
+            Image.new('RGB', (1440, 900), 'navy').save(shot, compress_level=0)
+            qr = root / 'images/qr.png'
+            Image.new('RGB', (1125, 1246), 'teal').save(qr, compress_level=0)
+            (root / 'software.html').write_text('<img src="images/shot.png" width="1440" height="900" loading="lazy">')
+            (root / 'business.html').write_text('<img src="images/qr.png" width="1125" height="1246" loading="lazy">')
+            (root / 'index.html').write_text('<img data-src="images/qr.png" width="1125" height="1246" loading="lazy">')
+            optimize(root)
+            sw_html = (root / 'software.html').read_text()
+            biz_html = (root / 'business.html').read_text()
+            idx_html = (root / 'index.html').read_text()
+            self.assertIn('srcset="images/responsive/', sw_html)
+            self.assertIn('sizes="auto, (max-width: 900px) 100vw, 900px"', sw_html)
+            self.assertIn('srcset="images/responsive/', biz_html)
+            self.assertIn('320w', biz_html)
+            self.assertNotIn('srcset=', idx_html)
+
     def test_refuse_working_tree(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

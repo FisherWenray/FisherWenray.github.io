@@ -13,10 +13,30 @@ from PIL import Image, ImageOps
 
 # Match only the local URL shapes emitted by the site's HTML templates.
 ASSET = re.compile(r'(<(?:script src|link rel="stylesheet" href)=")((?:\.\./)*(?:js|css)/[\w.-]+\.(?:css|js))(?:\?v=[\w.-]+)?(")')
-IMAGE = re.compile(r'<(?:source|img)\b[^>]*?\s(?:srcset|src)="((?:\.\./)?(?:articles/|images/wechat-covers/)[^"?,]+\.(?:png|jpe?g|webp))"[^>]*>', re.I)
+IMAGE = re.compile(
+    r'<(?:source|img)\b[^>]*?(?<![-\w])(?:srcset|src)="((?:\.\./)*(?:articles/|images/(?!responsive/|_originals/))[^"?,]+\.(?:png|jpe?g|webp))"[^>]*>',
+    re.I,
+)
+ROOT_IMAGE_PAGES = {
+    'index.html', 'about.html', 'software.html', 'business.html', 'content.html',
+    'articles.html', 'video.html', 'media.html', 'podcast.html', 'music.html', 'books.html',
+}
 
 
-def variants(source, output, cover):
+def image_profile(page, root):
+    if page.parent == root:
+        if page.name == 'business.html':
+            return (320, 480, 800), 84, '(max-width: 780px) 100vw, 240px'
+        if page.name == 'articles.html':
+            return (480, 800, 1280), 84, '(max-width: 720px) 100vw, 420px'
+        if page.name in ROOT_IMAGE_PAGES:
+            return (480, 800, 1280), 84, '(max-width: 900px) 100vw, 900px'
+    if page.parent == root / 'posts' or (root / 'books') in page.parents:
+        return (800, 1280, 1920), 90, '(max-width: 900px) 100vw, 900px'
+    return None
+
+
+def variants(source, output, widths, quality):
     """Reuse identical files across cards. Keep fine detail in inline illustrations."""
     original_size = source.stat().st_size
     if original_size < 12_000:
@@ -26,12 +46,11 @@ def variants(source, output, cover):
         if getattr(image, 'is_animated', False):
             return []
         image = ImageOps.exif_transpose(image)
-        widths = (480, 800, 1280) if cover else (800, 1280, 1920)
         for width in sorted({min(image.width, width) for width in widths}):
             height = round(image.height * width / image.width)
             scaled = image.resize((width, height), Image.Resampling.LANCZOS)
             data = io.BytesIO()
-            scaled.save(data, format='WEBP', quality=84 if cover else 90, method=4)
+            scaled.save(data, format='WEBP', quality=quality, method=4)
             payload = data.getvalue()
             if len(payload) >= original_size * 0.95:
                 choices.append((source, image.width))
@@ -81,11 +100,11 @@ def optimize(root):
             before = match.string[:match.start()].rstrip()
             if ' srcset=' in tag or re.search(r'<source [^>]*>(?:\s*<br>)?$', before):
                 return tag
-        cover = page.parent == root
-        key = (source, cover)
+        widths, quality, base_sizes = profile
+        key = (source, widths, quality)
         if key not in images:
             try:
-                images[key] = variants(source, output, cover)
+                images[key] = variants(source, output, widths, quality)
             except (OSError, ValueError, Image.DecompressionBombError) as error:
                 print(f'Keeping original {source.name}: {error}')
                 images[key] = []
@@ -93,9 +112,7 @@ def optimize(root):
             return tag
         candidates = ', '.join(f'{os.path.relpath(path, page.parent) if path != source else url} {width}w'
                                for path, width in images[key])
-        sizes = '(max-width: 720px) 100vw, 420px' if page.name == 'articles.html' else '(max-width: 900px) 100vw, 900px'
-        if 'loading="lazy"' in tag:
-            sizes = 'auto, ' + sizes
+        sizes = ('auto, ' + base_sizes) if 'loading="lazy"' in tag else base_sizes
         if tag.startswith('<source'):
             return tag.replace(f'srcset="{url}"', f'srcset="{candidates}" sizes="{sizes}"')
         return tag[:-1] + f' srcset="{candidates}" sizes="{sizes}">'
@@ -103,7 +120,8 @@ def optimize(root):
     for page in sorted(root.rglob('*.html')):
         html = page.read_text(encoding='utf-8')
         updated = ASSET.sub(version, html)
-        if page.name in ('content.html', 'articles.html') or page.parent == root / 'posts':
+        profile = image_profile(page, root)
+        if profile is not None:
             updated = IMAGE.sub(responsive, updated)
         if updated != html:
             page.write_text(updated, encoding='utf-8')

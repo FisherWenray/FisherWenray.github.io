@@ -45,4 +45,15 @@ class SyncTests(unittest.TestCase):
   self.assertNotIn('imageSmall',updated)
   self.assertEqual(updated['imageWidth'],1280)
   self.assertEqual(old['image'],'old.webp')
+ def test_extract_description_prefers_complete_sentence_and_strips_title(self):
+  self.assertEqual(
+   m.extract_description('完整的一段摘要内容，用来验证二十字以上的完整句会被直接保留下来。','正文内容','测试标题'),
+   '完整的一段摘要内容，用来验证二十字以上的完整句会被直接保留下来。'
+  )
+  truncated='上世纪七十年代，MIT学者发现：人与人之间的物理距离，会'
+  body='FDE是AI时代的gatekeeper 上世纪七十年代，MIT学者发现：人与人之间的物理距离，会显著影响技术交流。两个工程师坐得越远，日常交流的概率往往越低。'
+  desc=m.extract_description(truncated,body,'FDE是AI时代的gatekeeper')
+  self.assertFalse(desc.startswith('FDE是AI时代的gatekeeper'))
+  self.assertTrue(desc.endswith('。'))
+  self.assertIn('显著影响技术交流。',desc)
 if __name__=='__main__':unittest.main()

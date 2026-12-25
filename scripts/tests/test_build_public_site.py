@@ -1,10 +1,11 @@
 """Checks for the public export: private files are dropped and lists are prerendered."""
 import json
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.build_public_site import build, prerender, prune
+from scripts.build_public_site import build, prerender, prune, refresh_sitemap
 
 VIDEO_PAGE = ('<div id="videoCount"><!--prerender:video-count-->加载中...<!--/prerender:video-count--></div>'
               '<div id="videoGrid"><!--prerender:video-grid--><!--/prerender:video-grid--></div>')
@@ -21,8 +22,11 @@ EPISODES = [
 
 
 def make_site(root):
-    for name in ('js', 'images', 'articles', 'posts', 'docs', 'scripts', 'tmp-html-shots'):
-        (root / name).mkdir()
+    for name in ('js', 'images', 'images/_originals', 'articles', 'articles/article-005.assets', 'posts', 'docs', 'scripts', 'tmp-html-shots'):
+        (root / name).mkdir(parents=True, exist_ok=True)
+    for name in ('images/_originals/old.png', 'images/haikuo-yuxiang-netease.png', 'images/bookmark-logo.png',
+                 'images/stock-logo.png', 'articles/article-005.assets/ab7bca8a7a41be0479fdfec0d68c94f.jpg'):
+        (root / name).write_text('redundant', encoding='utf-8')
     (root / 'videos.json').write_text(json.dumps({'videos': [
         {'id': '1', 'platform': 'douyin', 'title': 'AI简史 & 未来', 'summary': '从下棋到对话',
          'publishedAt': '2026-12-17', 'watchUrl': 'https://www.douyin.com/video/1', 'cover': 'images/1.jpg'},
@@ -52,7 +56,9 @@ class BuildTests(unittest.TestCase):
             for name in ('ARCHITECTURE.md', 'articles/article-001.md', 'fix_podcast.py', '.DS_Store',
                          'articles/.DS_Store', '.codex-video-edit.js', '.codex-video-edit.ps1', 'seo-guide.html',
                          '微光标榜数字校园一体化.html', 'docs', 'scripts', 'tmp-html-shots', 'site.code-workspace',
-                         '.gitignore'):
+                         '.gitignore', 'images/_originals', 'images/haikuo-yuxiang-netease.png',
+                         'images/bookmark-logo.png', 'images/stock-logo.png',
+                         'articles/article-005.assets/ab7bca8a7a41be0479fdfec0d68c94f.jpg'):
                 self.assertFalse((root / name).exists(), name)
             for name in ('index.html', 'robots.txt', 'llms.txt', 'CNAME', '.nojekyll', 'articles.json',
                          'videos.json', 'articles', 'posts'):
@@ -92,6 +98,39 @@ class BuildTests(unittest.TestCase):
             prerender(root, offline)
             self.assertIn('skeleton', (root / 'podcast.html').read_text(encoding='utf-8'))
             self.assertIn('AI简史', (root / 'video.html').read_text(encoding='utf-8'))
+
+    def test_refresh_sitemap_updates_static_pages_and_preserves_old_posts(self):
+        with TemporaryDirectory() as repo_dir, TemporaryDirectory() as export_dir:
+            repo, export = Path(repo_dir), Path(export_dir)
+            (repo / 'articles').mkdir()
+            (repo / 'about.html').write_text('about', encoding='utf-8')
+            (repo / 'videos.json').write_text('{"videos":[]}', encoding='utf-8')
+            (repo / 'articles/001.md').write_text('# old', encoding='utf-8')
+            (repo / 'articles.json').write_text(
+                json.dumps({'articles': [{'id': '001', 'markdown': 'articles/001.md'}]}), encoding='utf-8'
+            )
+            env = {
+                'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.com',
+                'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.com',
+                'GIT_AUTHOR_DATE': '2026-12-20T00:00:00Z', 'GIT_COMMITTER_DATE': '2026-12-20T00:00:00Z',
+            }
+            subprocess.check_call(['git', 'init'], cwd=repo, stdout=subprocess.DEVNULL)
+            subprocess.check_call(['git', 'add', '.'], cwd=repo, stdout=subprocess.DEVNULL)
+            subprocess.check_call(['git', 'commit', '-m', 'init'], cwd=repo, env=env, stdout=subprocess.DEVNULL)
+            sitemap = (
+                '<?xml version="1.0" encoding="UTF-8"?>\n<urlset>\n'
+                '  <url>\n    <loc>https://wenyaoyefei.com/about.html</loc>\n    <lastmod>2026-08-27</lastmod>\n  </url>\n'
+                '  <url>\n    <loc>https://wenyaoyefei.com/video.html</loc>\n    <lastmod>2026-08-11</lastmod>\n  </url>\n'
+                '  <url>\n    <loc>https://wenyaoyefei.com/posts/001.html</loc>\n    <lastmod>2026-12-22</lastmod>\n  </url>\n'
+                '</urlset>\n'
+            )
+            (export / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
+            updated = refresh_sitemap(export, repo_dir=repo)
+            result = (export / 'sitemap.xml').read_text(encoding='utf-8')
+            self.assertEqual(updated, 2)
+            self.assertIn('about.html</loc>\n    <lastmod>2026-12-20</lastmod>', result)
+            self.assertIn('video.html</loc>\n    <lastmod>2026-12-20</lastmod>', result)
+            self.assertIn('posts/001.html</loc>\n    <lastmod>2026-12-22</lastmod>', result)
 
     def test_build_refuses_working_tree(self):
         with TemporaryDirectory() as directory:

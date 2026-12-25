@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const repoRoot = path.resolve(__dirname, '..');
 const articlesJsonPath = path.join(repoRoot, 'articles.json');
@@ -23,14 +24,14 @@ function extractTitleFromMarkdown(markdown) {
   return m && m[1] ? m[1].trim() : '';
 }
 
-function extractDescriptionFromMarkdown(markdown) {
+function extractDescriptionFromMarkdown(markdown, title = '') {
   const normalized = markdown.replace(/^---[\s\S]*?---\r?\n*/, '');
   const lines = normalized
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#') && !line.startsWith('![') && !line.startsWith('```') && !line.startsWith('>'));
   if (!lines.length) return '';
-  const plain = lines
+  let plain = lines
     .join(' ')
     .replace(/\*\*/g, '')
     .replace(/\*/g, '')
@@ -39,7 +40,39 @@ function extractDescriptionFromMarkdown(markdown) {
     .replace(/\[([^\]]+)]\([^)]+\)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
-  return plain.slice(0, 140);
+  const cleanTitle = String(title || '').replace(/\s+/g, ' ').trim();
+  if (cleanTitle && plain.startsWith(cleanTitle)) {
+    plain = plain.slice(cleanTitle.length).replace(/^[\s:：\-—–|｜·•,，。.!！?？;；]+/, '').trim();
+  }
+  const targetLen = 95;
+  const maxFirst = 120;
+  if (!plain) return '';
+  if (plain.length <= targetLen && /[。！？!?…]$/.test(plain)) return plain;
+  const sentences = plain.match(/[^。！？!?]+[。！？!?]?/g) || [plain];
+  let acc = '';
+  for (const raw of sentences) {
+    const part = raw.trim();
+    if (!part) continue;
+    if (!acc) {
+      if (part.length <= maxFirst) {
+        acc = part;
+        if (/[。！？!?]$/.test(acc) && acc.length >= 45) return acc;
+      } else {
+        break;
+      }
+    } else if (acc.length + part.length <= targetLen) {
+      acc += part;
+    } else {
+      return acc;
+    }
+  }
+  if (acc) return /[。！？!?…]$/.test(acc) ? acc : `${acc}…`;
+  const head = plain.slice(0, maxFirst);
+  const punct = [...head.matchAll(/[，,；;：:、]/g)];
+  if (punct.length && punct[punct.length - 1].index >= 30) {
+    return `${head.slice(0, punct[punct.length - 1].index).trim()}…`;
+  }
+  return `${head.trim()}…`;
 }
 
 function absoluteSiteUrl(value) {
@@ -376,10 +409,52 @@ function updateArticleIndex(articles) {
   fs.writeFileSync(indexPath, html, 'utf8');
 }
 
+const SITEMAP_PAGE_SOURCES = {
+  'index.html': ['index.html', 'articles.json', 'videos.json', 'bilibili-videos.json', 'books.json', 'music.json'],
+  'content.html': ['content.html', 'articles.json', 'videos.json', 'bilibili-videos.json', 'books.json', 'music.json'],
+  'articles.html': ['articles.html', 'articles.json'],
+  'video.html': ['video.html', 'videos.json'],
+  'media.html': ['media.html', 'bilibili-videos.json'],
+  'books.html': ['books.html', 'books.json'],
+  'music.html': ['music.html', 'music.json']
+};
+
+function isShallowGitRepo() {
+  try {
+    const out = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+    return out === 'true';
+  } catch {
+    return true;
+  }
+}
+
+function gitLastMod(relativePaths) {
+  const existing = relativePaths.filter((rel) => fs.existsSync(path.join(repoRoot, rel)));
+  if (!existing.length) return '';
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...existing], {
+      cwd: repoRoot,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim();
+  } catch {
+    return '';
+  }
+}
+
+function latestDate(...dates) {
+  return dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort().pop() || '';
+}
+
 function generateSitemap(articles, { refreshStatic = false } = {}) {
   const domain = 'https://wenyaoyefei.com';
   const today = new Date().toISOString().split('T')[0];
   const previous = existingSitemapLastmods();
+  const useGitDates = !isShallowGitRepo();
   const staticPaths = [
     '', 'software.html', 'content.html', 'articles.html', 'video.html', 'media.html',
     'business.html', 'podcast.html', 'music.html', 'books.html', 'about.html',
@@ -387,21 +462,27 @@ function generateSitemap(articles, { refreshStatic = false } = {}) {
   ];
   const entries = staticPaths.map((relativePath) => {
     const loc = `${domain}/${relativePath}`;
-    return { loc, lastmod: refreshStatic ? today : (previous.get(loc) || today) };
+    const filePath = relativePath || 'index.html';
+    const sources = SITEMAP_PAGE_SOURCES[filePath] || [filePath];
+    const gitDate = useGitDates ? gitLastMod(sources) : '';
+    const lastmod = refreshStatic ? today : (latestDate(previous.get(loc), gitDate) || today);
+    return { loc, lastmod };
   });
 
   for (const article of articles) {
     if (!article.id) continue;
+    const baseDate = article.updated || article.date || today;
+    const mdGitDate = useGitDates && article.markdown ? gitLastMod([article.markdown]) : '';
     entries.push({
       loc: `${domain}/posts/${article.id}.html`,
-      lastmod: article.updated || article.date || today
+      lastmod: latestDate(baseDate, mdGitDate) || today
     });
   }
 
   const urls = entries.map(({ loc, lastmod }) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`).join('\n');
   const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   fs.writeFileSync(path.join(repoRoot, 'sitemap.xml'), sitemapContent, 'utf8');
-  console.log(`Successfully generated sitemap.xml (${refreshStatic ? 'refreshed static dates' : 'preserved static dates'})`);
+  console.log(`Successfully generated sitemap.xml (${refreshStatic ? 'refreshed static dates' : useGitDates ? 'git lastmod synced' : 'preserved static dates'})`);
 }
 
 function toRssDate(dateStr) {
@@ -525,7 +606,7 @@ function main() {
     const md = fs.readFileSync(mdPath, 'utf8');
     const basePath = article.markdown.slice(0, article.markdown.lastIndexOf('/'));
     const markdownTitle = extractTitleFromMarkdown(md);
-    const markdownDesc = extractDescriptionFromMarkdown(md);
+    const markdownDesc = extractDescriptionFromMarkdown(md, article.title || markdownTitle);
     const safeArticle = {
       ...article,
       title: article.title || markdownTitle || `文章 ${article.id}`,
