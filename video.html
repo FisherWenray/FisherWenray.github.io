@@ -261,7 +261,7 @@
                 document.querySelectorAll('.js-open-modal').forEach(function (node) {
                     node.addEventListener('click', function (event) {
                         var video = findVideo(node.getAttribute('data-bvid'));
-                        if (video && video.platform !== 'douyin') { event.preventDefault(); openModal(video); }
+                        if (video && video.platform !== 'douyin' && !video.includeInVideoGallery) { event.preventDefault(); openModal(video); }
                     });
                 });
             }
@@ -282,7 +282,7 @@
                 var requestedBvid = params.get('video');
                 if (!requestedBvid) return;
                 var requestedVideo = findVideo(requestedBvid);
-                if (requestedVideo && requestedVideo.platform !== 'douyin') openModal(requestedVideo);
+                if (requestedVideo && requestedVideo.platform !== 'douyin' && !requestedVideo.includeInVideoGallery) openModal(requestedVideo);
             }
 
             function openModal(video) {

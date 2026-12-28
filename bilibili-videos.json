@@ -1,6 +1,31 @@
 {
   "videos": [
     {
+      "title": "用 Gemini 4 + Blender 做了一支《荒野大镖客2》4K短片，为亚瑟做一场告别",
+      "bvid": "BV1PeSEziEZs",
+      "platform": "bilibili",
+      "summary": "用 Gemini 4 和 Blender 制作的 4K 动画短片，向《荒野大镖客：救赎2》里的亚瑟·摩根告别。",
+      "publishedAt": "2026-12-26",
+      "publishedTimestamp": 1798278032,
+      "duration": "01:24",
+      "cover": "images/video-covers/BV1PeSEziEZs.webp",
+      "watchUrl": "https://www.bilibili.com/video/BV1PeSEziEZs",
+      "includeInVideoGallery": true
+    },
+    {
+      "title": "GPT 6.3 Astra 制作故宫短片《紫禁城.六百年的清晨》",
+      "bvid": "BV15UUhzDEVY",
+      "platform": "bilibili",
+      "summary": "用 GPT 6.3 Astra、Blender 三维渲染与程序动画，呈现从晨雾、角楼到红墙宫巷的故宫清晨。",
+      "publishedAt": "2026-12-18",
+      "publishedTimestamp": 1797584140,
+      "duration": "01:01",
+      "cover": "images/video-covers/BV15UUhzDEVY.webp",
+      "watchUrl": "https://www.bilibili.com/video/BV15UUhzDEVY",
+      "includeInVideoGallery": true,
+      "douyinId": "7720892577209191699"
+    },
+    {
       "title": "Gemini 4 还原《清明上河图》",
       "bvid": "BV1ReU3zbEN1",
       "summary": "Gemini 4 还原《清明上河图》",

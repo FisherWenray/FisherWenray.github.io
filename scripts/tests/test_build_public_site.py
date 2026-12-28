@@ -5,7 +5,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.build_public_site import build, prerender, prune, refresh_sitemap
+from scripts.build_public_site import build, merge_video_supplements, prerender, prune, refresh_sitemap
 
 VIDEO_PAGE = ('<div id="videoCount"><!--prerender:video-count-->加载中...<!--/prerender:video-count--></div>'
               '<div id="videoGrid"><!--prerender:video-grid--><!--/prerender:video-grid--></div>')
@@ -112,6 +112,20 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(urls, sorted(urls))
             self.assertIn('作品 4 &amp; AI', markup)
             self.assertIn('images/video-covers/douyin-4.jpg', markup)
+
+    def test_video_supplements_include_only_selected_unmatched_bilibili_works(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            make_site(root)
+            (root / 'bilibili-videos.json').write_text(json.dumps({'videos': [
+                {'bvid': 'supplement', 'includeInVideoGallery': True, 'publishedAt': '2026-12-26'},
+                {'bvid': 'duplicate', 'includeInVideoGallery': True, 'publishedAt': '2026-12-18', 'douyinId': '1'},
+                {'bvid': 'unselected', 'publishedAt': '2026-12-19'},
+            ]}))
+            merge_video_supplements(root)
+            merge_video_supplements(root)
+            videos = json.loads((root / 'videos.json').read_text())['videos']
+            self.assertEqual([video.get('bvid') or video['id'] for video in videos], ['supplement', '1'])
 
     def test_podcast_failure_keeps_skeleton(self):
         with TemporaryDirectory() as directory:

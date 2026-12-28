@@ -121,10 +121,11 @@ def video_card(video):
 def content_video_card(video):
     title = esc(video.get('title'))
     summary = esc((video.get('summary') or '')[:90])
+    platform = 'B 站' if video.get('platform') == 'bilibili' else '抖音'
     return (f'<a class="content-card video-card" href="{esc(watch_url(video))}" target="_blank" rel="noopener" '
-            f'aria-label="抖音观看：{title}"><div class="video-media">'
+            f'aria-label="观看：{title}"><div class="video-media">'
             f'<img src="{esc(video.get("cover"))}" alt="{title}" width="960" height="540" loading="lazy" decoding="async">'
-            f'</div><div class="content-card-copy"><div class="content-meta">{esc(video.get("publishedAt"))} · 抖音</div>'
+            f'</div><div class="content-card-copy"><div class="content-meta">{esc(video.get("publishedAt"))} · {platform}</div>'
             f'<h3>{title}</h3><p>{summary}</p></div></a>')
 
 
@@ -220,16 +221,36 @@ def update(path, edits):
     path.write_text(page, encoding='utf-8')
 
 
-def prerender(root, episodes_loader=fetch_podcast_episodes):
+def merge_video_supplements(root):
+    """Add selected Bilibili works to the public feed without changing the sync source."""
+    path = root / 'videos.json'
     douyin = load_videos(root, 'videos.json')
-    if douyin:
-        update(root / 'video.html', [
-            ('video-grid', ''.join(video_card(video) for video in douyin)),
-            ('video-count', f'{len(douyin)} 条视频'),
-        ])
+    douyin_ids = {video.get('id') for video in douyin}
+    supplements = [
+        video for video in load_videos(root, 'bilibili-videos.json')
+        if video.get('includeInVideoGallery') and
+        (not video.get('douyinId') or video['douyinId'] not in douyin_ids)
+    ]
+    if not supplements:
+        return
+    existing_bvids = {video.get('bvid') for video in douyin}
+    additions = [video for video in supplements if video['bvid'] not in existing_bvids]
+    videos = sorted(douyin + additions,
+                    key=lambda video: (video.get('publishedAt', ''), video.get('publishedTimestamp', 0)),
+                    reverse=True)
+    path.write_text(json.dumps({'source': 'mixed', 'videos': videos}, ensure_ascii=False, indent=2) + '\n',
+                    encoding='utf-8')
 
+
+def prerender(root, episodes_loader=fetch_podcast_episodes):
+    gallery = load_videos(root, 'videos.json')
+    if gallery:
+        update(root / 'video.html', [
+            ('video-grid', ''.join(video_card(video) for video in gallery)),
+            ('video-count', f'{len(gallery)} 条视频'),
+        ])
         update(root / 'content.html', [
-            ('content-videos', '\n'.join(content_video_card(video) for video in douyin[:3])),
+            ('content-videos', '\n'.join(content_video_card(video) for video in gallery[:3])),
         ])
 
     bilibili = load_videos(root, 'bilibili-videos.json')[:3]
@@ -252,7 +273,7 @@ def prerender(root, episodes_loader=fetch_podcast_episodes):
         update(root / 'media.html', [
             ('media-podcasts', ''.join(media_podcast_item(ep, i) for i, ep in enumerate(episodes[:3]))),
         ])
-    print(f'Prerendered {len(douyin)} videos, {len(bilibili)} media videos, {len(episodes)} podcast episodes.')
+    print(f'Prerendered {len(gallery)} videos, {len(bilibili)} media videos, {len(episodes)} podcast episodes.')
 
 
 SITE_ORIGIN = 'https://wenyaoyefei.com/'
@@ -260,7 +281,7 @@ SITEMAP_PAGE_SOURCES = {
     'index.html': ('index.html', 'articles.json', 'videos.json', 'bilibili-videos.json', 'books.json', 'music.json'),
     'content.html': ('content.html', 'articles.json', 'videos.json', 'bilibili-videos.json', 'books.json', 'music.json'),
     'articles.html': ('articles.html', 'articles.json'),
-    'video.html': ('video.html', 'videos.json'),
+    'video.html': ('video.html', 'videos.json', 'bilibili-videos.json'),
     'media.html': ('media.html', 'bilibili-videos.json'),
     'books.html': ('books.html', 'books.json'),
     'music.html': ('music.html', 'music.json'),
@@ -340,6 +361,7 @@ def build(root, episodes_loader=fetch_podcast_episodes):
     ensure_export(root)
     prune(root)
     refresh_sitemap(root)
+    merge_video_supplements(root)
     prerender(root, episodes_loader)
     optimize(root)
 
