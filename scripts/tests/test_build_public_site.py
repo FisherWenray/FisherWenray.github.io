@@ -87,6 +87,32 @@ class BuildTests(unittest.TestCase):
             prerender(root, lambda: EPISODES)
             self.assertEqual((root / 'podcast.html').read_text(encoding='utf-8').count('episode-item'), 2)
 
+    def test_content_page_uses_current_top_three_douyin_cards(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            make_site(root)
+            page = root / 'content.html'
+            page.write_text('<div class="video-grid"><!--prerender:content-videos-->'
+                            'old video<!--/prerender:content-videos--></div>', encoding='utf-8')
+            feed = root / 'videos.json'
+            latest = json.loads(feed.read_text(encoding='utf-8'))['videos'][0]
+            videos = [
+                dict(latest, title=f'作品 {i} & AI', watchUrl=f'https://www.douyin.com/video/{i}',
+                     cover=f'images/video-covers/douyin-{i}.jpg')
+                for i in (4, 3, 2, 1)
+            ]
+            feed.write_text(json.dumps({'videos': videos}), encoding='utf-8')
+
+            prerender(root, lambda: [])
+            markup = page.read_text(encoding='utf-8')
+            self.assertEqual(markup.count('class="content-card video-card"'), 3)
+            self.assertNotIn('old video', markup)
+            self.assertNotIn('douyin.com/video/1"', markup)
+            urls = [markup.index(f'douyin.com/video/{i}"') for i in (4, 3, 2)]
+            self.assertEqual(urls, sorted(urls))
+            self.assertIn('作品 4 &amp; AI', markup)
+            self.assertIn('images/video-covers/douyin-4.jpg', markup)
+
     def test_podcast_failure_keeps_skeleton(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

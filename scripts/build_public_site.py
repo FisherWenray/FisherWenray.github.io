@@ -118,6 +118,16 @@ def video_card(video):
             '</div></article>')
 
 
+def content_video_card(video):
+    title = esc(video.get('title'))
+    summary = esc((video.get('summary') or '')[:90])
+    return (f'<a class="content-card video-card" href="{esc(watch_url(video))}" target="_blank" rel="noopener" '
+            f'aria-label="抖音观看：{title}"><div class="video-media">'
+            f'<img src="{esc(video.get("cover"))}" alt="{title}" width="960" height="540" loading="lazy" decoding="async">'
+            f'</div><div class="content-card-copy"><div class="content-meta">{esc(video.get("publishedAt"))} · 抖音</div>'
+            f'<h3>{title}</h3><p>{summary}</p></div></a>')
+
+
 # Mirrors renderMediaVideos() in media.html.
 def media_video_card(video, index):
     first = index == 0
@@ -216,6 +226,10 @@ def prerender(root, episodes_loader=fetch_podcast_episodes):
         update(root / 'video.html', [
             ('video-grid', ''.join(video_card(video) for video in douyin)),
             ('video-count', f'{len(douyin)} 条视频'),
+        ])
+
+        update(root / 'content.html', [
+            ('content-videos', '\n'.join(content_video_card(video) for video in douyin[:3])),
         ])
 
     bilibili = load_videos(root, 'bilibili-videos.json')[:3]

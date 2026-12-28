@@ -40,8 +40,10 @@ jobs:
           base=https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli
           archive=douyin-open-cli-1.0.12-linux-amd64.tar.gz
           cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --location "$base/SHA256SUMS-1.0.12" -o SHA256SUMS
-          curl --fail --silent --show-error --location "$base/$archive" -o "$archive"
+          curl_options=(--fail --silent --show-error --location --connect-timeout 15 --max-time 60
+                        --retry 3 --retry-all-errors --retry-max-time 150)
+          curl "${curl_options[@]}" "$base/SHA256SUMS-1.0.12" -o SHA256SUMS
+          curl "${curl_options[@]}" "$base/$archive" -o "$archive"
           awk -v name="$archive" '$2 == name { print }' SHA256SUMS > selected-checksum
           test "$(wc -l < selected-checksum)" -eq 1
           sha256sum --check selected-checksum

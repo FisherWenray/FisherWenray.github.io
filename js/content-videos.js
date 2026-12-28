@@ -1,6 +1,6 @@
 (async function () {
     var grid = document.querySelector('[aria-labelledby="videoTitle"] .video-grid');
-    if (!grid) return;
+    if (!grid || grid.querySelector('a.video-card')) return;
     var payload = window.VIDEOS_DATA;
     if (!payload || !Array.isArray(payload.videos) || !payload.videos.length) {
         try {

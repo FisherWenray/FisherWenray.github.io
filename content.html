@@ -157,22 +157,8 @@
         .video-card { width: 100%; display: grid; grid-template-rows: 180px auto; padding: 0; appearance: none; font: inherit; text-align: left; cursor: pointer; }
         .video-media { position: relative; overflow: hidden; }
         .video-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0, 8, 16, .54)); }
-        .video-play { position: absolute; z-index: 1; left: 18px; bottom: 16px; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.34); border-radius: 50%; color: #fff; background: rgba(0, 24, 44, .74); backdrop-filter: blur(10px); }
         .video-card h3 { font-size: 18px; }
 
-        .content-video-modal[hidden] { display: none; }
-        .content-video-modal { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 28px; background: rgba(3, 8, 15, .86); }
-        .content-video-backdrop { position: absolute; inset: 0; }
-        .content-video-dialog { position: relative; width: min(1200px, 100%); display: grid; gap: 16px; padding: 18px; border: 1px solid rgba(var(--primary-rgb), .24); border-radius: 24px; background: rgba(5, 14, 24, .96); box-shadow: 0 40px 80px rgba(0, 0, 0, .42); }
-        .content-video-modal-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #fff; }
-        .content-video-modal-header h3 { margin: 0; font: 700 clamp(18px, 2vw, 24px)/1.4 var(--font-serif); }
-        .content-video-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .content-video-modal-btn { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; color: #fff; background: rgba(255,255,255,.06); text-decoration: none; font: 700 13px/1 var(--font-sans); cursor: pointer; transition: transform .25s ease, background .25s ease; }
-        .content-video-modal-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); }
-        .content-video-modal-btn.primary { border-color: transparent; background: #00aeec; }
-        .content-video-stage { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #050b14; }
-        .content-video-stage iframe { width: 100%; height: 100%; display: block; border: 0; }
-        body.content-video-open { overflow: hidden; }
 
         .music-layout { display: grid; grid-template-columns: minmax(300px, 350px) minmax(0, 1fr); gap: 0; min-height: 0; }
         .music-art { position: relative; min-height: 0; aspect-ratio: 1; overflow: hidden; background: var(--navy-dark); }
@@ -235,9 +221,7 @@
             .episode-row p { display: none; }
             .video-grid { grid-template-columns: minmax(0, 1fr); }
             .video-card, .video-card:last-child { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: 180px auto; }
-            .content-video-modal { padding: 14px; }
             .content-video-dialog { padding: 14px; }
-            .content-video-modal-header { align-items: flex-start; flex-direction: column; }
             .music-layout { grid-template-columns: minmax(0, 1fr); }
             .music-art { min-height: 0; aspect-ratio: 1; }
             .music-copy { padding: 28px 22px 32px; }
@@ -339,9 +323,7 @@
                 <a class="category-link" href="video.html" data-umami-event="content_category_more" data-umami-props='{"type":"video"}'><span>观看全部视频</span><i class="fas fa-arrow-right"></i></a>
             </header>
             <div class="video-grid">
-                <button type="button" class="content-card video-card js-content-video" data-bvid="BV1ct6CBsEAM" data-cid="35728526790" data-title="A股交易手续费全解析" data-watch-url="https://www.bilibili.com/video/BV1ct6CBsEAM" data-umami-event="content_recent_click" data-umami-props='{"type":"video","id":"BV1ct6CBsEAM"}' aria-label="播放视频：A股交易手续费全解析"><div class="video-media"><img src="images/video-covers/BV1ct6CBsEAM.webp" alt="A股交易手续费全解析视频封面" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><i class="fas fa-play"></i></span></div><div class="content-card-copy"><div class="content-meta"><span><i class="far fa-calendar"></i>2026-01-31</span><span>06:38</span></div><h3>A股交易手续费全解析</h3><p>用六分钟梳理交易成本的构成。</p></div></button>
-                <button type="button" class="content-card video-card js-content-video" data-bvid="BV1jBKEeHETt" data-cid="28362149443" data-title="什么是通识教育（二）" data-watch-url="https://www.bilibili.com/video/BV1jBKEeHETt" data-umami-event="content_recent_click" data-umami-props='{"type":"video","id":"BV1jBKEeHETt"}' aria-label="播放视频：什么是通识教育（二）"><div class="video-media"><img src="images/video-covers/BV1jBKEeHETt.webp" alt="什么是通识教育（二）视频封面" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><i class="fas fa-play"></i></span></div><div class="content-card-copy"><div class="content-meta"><span><i class="far fa-calendar"></i>2025-02-13</span><span>04:12</span></div><h3>什么是通识教育（二）</h3><p>通识教育，是一种理解知识的学习方法论。</p></div></button>
-                <button type="button" class="content-card video-card js-content-video" data-bvid="BV11h4y1R7MJ" data-cid="1147645488" data-title="什么是通识教育（一）" data-watch-url="https://www.bilibili.com/video/BV11h4y1R7MJ" data-umami-event="content_recent_click" data-umami-props='{"type":"video","id":"BV11h4y1R7MJ"}' aria-label="播放视频：什么是通识教育（一）"><div class="video-media"><img src="images/video-covers/BV11h4y1R7MJ.webp" alt="什么是通识教育（一）视频封面" width="960" height="540" loading="lazy" decoding="async"><span class="video-play"><i class="fas fa-play"></i></span></div><div class="content-card-copy"><div class="content-meta"><span><i class="far fa-calendar"></i>2023-05-31</span><span>02:37</span></div><h3>什么是通识教育（一）</h3><p>理解自由教育如何滋养独立、完整的心灵。</p></div></button>
+                <!--prerender:content-videos--><!--/prerender:content-videos-->
             </div>
         </section>
 
@@ -356,23 +338,6 @@
             </a>
         </section>
     </main>
-
-    <div class="content-video-modal" id="contentVideoModal" hidden>
-        <div class="content-video-backdrop" id="contentVideoBackdrop"></div>
-        <div class="content-video-dialog" role="dialog" aria-modal="true" aria-labelledby="contentVideoTitle">
-            <div class="content-video-modal-header">
-                <h3 id="contentVideoTitle">视频播放</h3>
-                <div class="content-video-modal-actions">
-                    <button type="button" class="content-video-modal-btn" id="contentVideoFullscreen"><i class="fas fa-expand"></i><span>全屏</span></button>
-                    <a class="content-video-modal-btn primary" id="contentVideoOriginal" href="#" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i><span>打开原视频</span></a>
-                    <button type="button" class="content-video-modal-btn" id="contentVideoClose"><i class="fas fa-xmark"></i><span>关闭</span></button>
-                </div>
-            </div>
-            <div class="content-video-stage" id="contentVideoStage">
-                <iframe id="contentVideoFrame" src="about:blank" title="视频播放器" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-        </div>
-    </div>
 
     <div class="footer"></div>
     <script src="js/umami-config.js"></script><script src="js/analytics.js"></script>
@@ -484,60 +449,6 @@
             script.onerror = cleanup;
             timeoutId = window.setTimeout(cleanup, 10000);
             document.body.appendChild(script);
-        }());
-
-        (function initContentVideoPlayer() {
-            const modal = document.getElementById('contentVideoModal');
-            const backdrop = document.getElementById('contentVideoBackdrop');
-            const title = document.getElementById('contentVideoTitle');
-            const frame = document.getElementById('contentVideoFrame');
-            const stage = document.getElementById('contentVideoStage');
-            const original = document.getElementById('contentVideoOriginal');
-            const closeButton = document.getElementById('contentVideoClose');
-            const fullscreenButton = document.getElementById('contentVideoFullscreen');
-            let lastTrigger = null;
-
-            function openVideo(trigger) {
-                const bvid = trigger.dataset.bvid;
-                const cid = trigger.dataset.cid;
-                const videoTitle = trigger.dataset.title;
-                lastTrigger = trigger;
-                title.textContent = videoTitle;
-                frame.title = videoTitle;
-                frame.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid)
-                    + '&cid=' + encodeURIComponent(cid)
-                    + '&page=1&as_wide=1&high_quality=1&danmaku=0&autoplay=1';
-                original.href = trigger.dataset.watchUrl;
-                modal.hidden = false;
-                document.body.classList.add('content-video-open');
-                closeButton.focus();
-            }
-
-            function closeVideo() {
-                modal.hidden = true;
-                frame.src = 'about:blank';
-                document.body.classList.remove('content-video-open');
-                if (document.fullscreenElement) {
-                    document.exitFullscreen().catch(function () {});
-                }
-                if (lastTrigger) lastTrigger.focus();
-            }
-
-            document.querySelectorAll('.js-content-video').forEach(function (trigger) {
-                trigger.addEventListener('click', function () { openVideo(trigger); });
-            });
-            closeButton.addEventListener('click', closeVideo);
-            backdrop.addEventListener('click', closeVideo);
-            fullscreenButton.addEventListener('click', function () {
-                if (!document.fullscreenElement) {
-                    stage.requestFullscreen().catch(function () {});
-                } else {
-                    document.exitFullscreen().catch(function () {});
-                }
-            });
-            document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape' && !modal.hidden) closeVideo();
-            });
         }());
     </script>
     <script src="js/videos-data.js"></script>
