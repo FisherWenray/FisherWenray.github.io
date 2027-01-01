@@ -2,6 +2,16 @@ window.VIDEOS_DATA = {
   "source": "douyin",
   "videos": [
     {
+      "id": "7725259173193174281",
+      "platform": "douyin",
+      "title": "AI 正在改写未来教育：4 块护城河",
+      "summary": "AI 正在改写未来教育：4 块护城河 深夜十点半的台灯、十一点半的自习室、十二点的写字楼——三盏灯，三代人，正在撞上同一堵墙。两百多年前工业革命塑造了「标准答案工厂」，今天 AI 像古登堡印刷术一样，正在打破知识与技能垄断，把人类推向一场「新文艺复兴」。面对未来十年，你最想改变的一件事是什么？ #AI教育 #人工智能 #教育 #家长 #职场成长",
+      "publishedAt": "2026-12-31",
+      "publishedTimestamp": 1798677074,
+      "watchUrl": "https://www.douyin.com/video/7725259173193174281",
+      "cover": "images/video-covers/douyin-7725259173193174281.jpg"
+    },
+    {
       "id": "7720075009632341302",
       "platform": "douyin",
       "title": "AI简史：从下棋到对话",
