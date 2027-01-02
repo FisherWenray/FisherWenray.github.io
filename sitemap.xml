@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://wenyaoyefei.com/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://wenyaoyefei.com/software.html</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://wenyaoyefei.com/content.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://wenyaoyefei.com/articles.html</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://wenyaoyefei.com/video.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://wenyaoyefei.com/media.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://wenyaoyefei.com/business.html</loc>
@@ -135,5 +135,9 @@
   <url>
     <loc>https://wenyaoyefei.com/posts/wx-07a273f90eaf.html</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://wenyaoyefei.com/posts/wx-48a8391893b2.html</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>

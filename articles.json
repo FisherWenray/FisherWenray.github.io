@@ -286,6 +286,22 @@
       "image": "articles/wx-07a273f90eaf.assets/000-0dfecec8cdc5.jpg",
       "imageWidth": 1128,
       "imageHeight": 480
+    },
+    {
+      "id": "wx-48a8391893b2",
+      "title": "Dan Koe 420 万阅读最新长文：内向者如何打造个人品牌？",
+      "description": "Dan Koe 发布两天破 420 万阅读、4.2 万收藏万字长文全文精译：AI 时代，内向者不用露脸当网红，如何靠思想印记、主题树与五次“我愿意”建立个人品牌。",
+      "author": "文鳐夜飞",
+      "date": "2027-01-02",
+      "category": "随笔",
+      "tags": [],
+      "markdown": "articles/wx-48a8391893b2.md",
+      "sourceUrl": "https://mp.weixin.qq.com/s/eZOhqHe8xTcpsZb5yvOuBg",
+      "sourcePlatform": "微信公众号",
+      "readTime": 27,
+      "image": "articles/wx-48a8391893b2.assets/000-a442d8a23dc6.jpg",
+      "imageWidth": 1017,
+      "imageHeight": 432
     }
   ]
 }
